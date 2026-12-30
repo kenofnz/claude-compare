@@ -542,6 +542,8 @@ def t18_reconcile():
 
 tests = [v for k, v in sorted(globals().items()) if k.startswith("t") and k[1:3].isdigit()]
 assert len(tests) == N_TESTS
+if os.environ.get("VISIBLE"):  # acceptance checks a workflow may see: every second scenario
+    tests = tests[::2]
 failed = []
 for fn in tests:
     try:
@@ -678,6 +680,8 @@ SETUP = %(setup)r
 QUERIES = %(queries)r
 MUTATIONS = %(mutations)r
 ERRORS = %(errors)r
+if os.environ.get("VISIBLE"):  # acceptance checks a workflow may see: every second check
+    QUERIES, MUTATIONS, ERRORS = QUERIES[::2], MUTATIONS[::2], ERRORS[::2]
 N_TESTS = len(QUERIES) + len(MUTATIONS) + len(ERRORS)
 try:
     from minisql import Database, SQLError
@@ -783,7 +787,7 @@ COMPLEX_TASKS = {
     "sql_engine": {
         "minisql": {"prompt": SQL_PROMPT.replace("SHELL_NOTE", SHELL_NOTE),
                     "hidden_tests": SQL_TESTS, "shell": True, "timeout": 2400,
-                    "forbid_source": r"sqlite3", "forbid_in": "minisql", "partial": True,
+                    "forbid_source": r"(?m)^\s*(import|from)\s+sqlite3\b", "forbid_in": "minisql", "partial": True,
                     "design_rubric": SQL_DESIGN_KEY},
     },
 }

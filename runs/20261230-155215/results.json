@@ -1,0 +1,5495 @@
+{
+ "effort": "low",
+ "runs": 2,
+ "judge": "none",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5",
+  "claude-opus-5-5",
+  "claude-fable-5-2"
+ ],
+ "preflight": {
+  "claude-haiku-5-5": {
+   "input_tokens": 1535,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.00022798000000000002,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.28,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 18,
+     "cost_usd": 0.00022798000000000002
+    }
+   }
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 1514,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0019375999999999998,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "seconds": 6.28,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 14,
+     "cost_usd": 0.00012780000000000002
+    },
+    "claude-sonnet-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0018097999999999999
+    }
+   }
+  },
+  "claude-opus-5-5": {
+   "input_tokens": 1510,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0037164,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "seconds": 7.11,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 16,
+     "cost_usd": 0.00012880000000000001
+    },
+    "claude-opus-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0035876
+    }
+   }
+  },
+  "claude-fable-5-2": {
+   "input_tokens": 1510,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0070834,
+   "text": "OK",
+   "served_by": [
+    "claude-fable-5-2",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.8,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 14,
+     "cost_usd": 0.00012780000000000002
+    },
+    "claude-fable-5-2": {
+     "output_tokens": 4,
+     "cost_usd": 0.0069556
+    }
+   }
+  }
+ },
+ "tasks": {
+  "media_tool/count/claude-haiku-5-5": [
+   {
+    "input_tokens": 18601,
+    "output_tokens": 393,
+    "thinking_tokens": 230,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0020422800000000005,
+    "text": "The image has seven red circles: one at the top right, three in the second row, two in the third row, and one at the bottom centre. The red squares, blue squares and green circles are excluded.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.99,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 410,
+      "cost_usd": 0.0020422800000000005
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18751,
+    "output_tokens": 509,
+    "thinking_tokens": 219,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0021300900000000003,
+    "text": "There are 7 red circles: one at the top right, three in the second row, two in the third row, and one at the bottom. The red squares, blue shapes and green circles are excluded. The file is a single still frame, so the overview image was enough and I didn't need `cuts`, `repeats`, `diff`, or a crop.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.71,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 526,
+      "cost_usd": 0.0021300900000000003
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/count/claude-sonnet-5-5": [
+   {
+    "input_tokens": 18402,
+    "output_tokens": 198,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0338874,
+    "text": "The image has 7 red circles: one at top right, three in the second row, and one each in the third and fourth rows near the left-center, plus one in the third row at right-center. That makes 1 + 3 + 2 + 1 = 7. The red squares, blue squares and green circles aren't counted.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 198,
+      "cost_usd": 0.0337174
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18421,
+    "output_tokens": 143,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0333783,
+    "text": "I counted the red circles by position: one in the top row, three in the second row, two in the third row and one in the bottom row.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 143,
+      "cost_usd": 0.033208299999999996
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/count/claude-opus-5-5": [
+   {
+    "input_tokens": 18375,
+    "output_tokens": 205,
+    "thinking_tokens": 43,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0676302,
+    "text": "The image has 7 red circles: 1 at the top right, 3 in the second row, 2 in the third row and 1 in the bottom row; I left out the red squares and the green circles.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 10.66,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 205,
+      "cost_usd": 0.0674602
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18426,
+    "output_tokens": 226,
+    "thinking_tokens": 57,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.068271,
+    "text": "The image has 7 red circles: 1 in the top row at the far right, 3 in the second row, 2 in the third row and 1 in the bottom row; I left out the red squares and all green circles.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.23,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 226,
+      "cost_usd": 0.068101
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/count/claude-fable-5-2": [
+   {
+    "input_tokens": 18401,
+    "output_tokens": 158,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.1312926,
+    "text": "Counting row by row, the red circles are: one in the top row, three in the second, two in the third and one in the fourth, excluding the two red squares and the three green circles.\n\nFINAL: 7",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 158,
+      "cost_usd": 0.1311226
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18409,
+    "output_tokens": 159,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.1313974,
+    "text": "Counting row by row, the red circles are: one in the top row, three in the second, two in the third and one in the bottom row, excluding the two red squares and the three green circles.\n\nFINAL: 7",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.26,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00016999999999999999
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 159,
+      "cost_usd": 0.1312274
+     }
+    },
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode/claude-sonnet-5-5": [
+   {
+    "input_tokens": 18459,
+    "output_tokens": 146,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0334903,
+    "text": "The burnt-in timecode in the bottom-right corner of the frame reads 01:23:45:17.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 8.51,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001741
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 146,
+      "cost_usd": 0.0333162
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18476,
+    "output_tokens": 147,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0302292,
+    "text": "The burnt-in timecode in the bottom-right corner of the frame reads 01:23:45:17.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 8.16,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 37,
+      "cost_usd": 0.0003528
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 147,
+      "cost_usd": 0.0298764
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode/claude-haiku-5-5": [
+   {
+    "input_tokens": 49645,
+    "output_tokens": 709,
+    "thinking_tokens": 245,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00264225,
+    "text": "The burnt-in timecode in the full-detail crop reads `01:23:45:17`, and the file is a single frame, so there is no need to check other frames.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 18.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 726,
+      "cost_usd": 0.00264225
+     }
+    },
+    "files": [
+     "still.png",
+     "timecode.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 73885,
+    "output_tokens": 1191,
+    "thinking_tokens": 339,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.0032534300000000003,
+    "text": "The burnt-in timecode reads 01:23:45:17. The file is a single frame, so the timecode is read directly from the image, not from `cuts`, `repeats` or `diff`. The enlarged crop shows every digit clearly, and frame 17 is valid at 25 fps.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 29.4,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1209,
+      "cost_usd": 0.0032534300000000003
+     }
+    },
+    "files": [
+     "still.png",
+     "tc_crop.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode/claude-opus-5-5": [
+   {
+    "input_tokens": 18458,
+    "output_tokens": 165,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0673674,
+    "text": "The timecode is 01:23:45:17; it's printed clearly in the box at the bottom right of the full-size frame, so I read it straight from there without cropping.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 9.81,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.0003552
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 165,
+      "cost_usd": 0.0670122
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18456,
+    "output_tokens": 172,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.06749920000000001,
+    "text": "The timecode is 01:23:45:17. It's printed in large, clear digits in the bottom-right corner of the frame, so I read it straight from the full-size still without needing to crop.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 9.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.0003552
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 172,
+      "cost_usd": 0.06714400000000001
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/difference/claude-haiku-5-5": [
+   {
+    "input_tokens": 21465,
+    "output_tokens": 363,
+    "thinking_tokens": 119,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00259961,
+    "text": "The two grids match everywhere except the middle-row, right-column circle: it is blue in a.png and green in b.png.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.07,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 388,
+      "cost_usd": 0.00259961
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29997,
+    "output_tokens": 557,
+    "thinking_tokens": 133,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0026691300000000005,
+    "text": "The difference is in row 2, column 3: image a shows a blue circle there, and image b shows a green one. The other eight circles match in both images.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.99,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 581,
+      "cost_usd": 0.0026691300000000005
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode/claude-fable-5-2": [
+   {
+    "input_tokens": 18448,
+    "output_tokens": 154,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.1317054,
+    "text": "The burnt-in timecode in the bottom-right corner of the full-size frame reads clearly as 01:23:45:17.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 39,
+      "cost_usd": 0.00035420000000000004
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 154,
+      "cost_usd": 0.1313512
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18608,
+    "output_tokens": 243,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1378704,
+    "text": "The burnt-in timecode in the lower-right corner of the full-size frame reads clearly as 01:23:45:17 in large white digits on a black box.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 35,
+      "cost_usd": 0.0003518
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 243,
+      "cost_usd": 0.1375186
+     }
+    },
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/difference/claude-sonnet-5-5": [
+   {
+    "input_tokens": 21348,
+    "output_tokens": 256,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0460587,
+    "text": "The circle in row 2, column 3 is blue in a.png and green in b.png. The other eight circles look the same in both images.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.15,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001762
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 256,
+      "cost_usd": 0.0458825
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21316,
+    "output_tokens": 247,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0424888,
+    "text": "The circle in row 2, column 3 is blue in a.png and green in b.png. The other eight circles match.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.1,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 247,
+      "cost_usd": 0.042150599999999996
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 346,
+      "cost_usd": 0.0003382
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/difference/claude-opus-5-5": [
+   {
+    "input_tokens": 21303,
+    "output_tokens": 272,
+    "thinking_tokens": 21,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0922907,
+    "text": "The circle in the middle row, right column is blue in a.png and green in b.png, and the other eight circles look the same in both images.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.41,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-opus-5-5": {
+      "output_tokens": 272,
+      "cost_usd": 0.09188099999999999
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 489,
+      "cost_usd": 0.0004097
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21304,
+    "output_tokens": 266,
+    "thinking_tokens": 16,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.08500289999999999,
+    "text": "The circle in the middle row on the right is blue in a.png and green in b.png, and the other eight circles look the same in both images.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 10.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003631
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 266,
+      "cost_usd": 0.08463979999999999
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/difference/claude-fable-5-2": [
+   {
+    "input_tokens": 21307,
+    "output_tokens": 240,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.18049120000000002,
+    "text": "The circle in the middle row, right column is blue in a.png but green in b.png, while the other eight circles match.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.44,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 24,
+      "cost_usd": 0.0001772
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 240,
+      "cost_usd": 0.180314
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21337,
+    "output_tokens": 245,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1811225,
+    "text": "The circle in the middle row, right-hand column is blue in a.png but green in b.png, while the other eight circles match.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 369,
+      "cost_usd": 0.0003497
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 245,
+      "cost_usd": 0.1807728
+     }
+    },
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/fine_detail/claude-haiku-5-5": [
+   {
+    "input_tokens": 32906,
+    "output_tokens": 584,
+    "thinking_tokens": 235,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.0018709600000000003,
+    "text": "The serial number is in the bottom-left corner of the full-resolution crop, where it reads clearly as 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.47,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 620,
+      "cost_usd": 0.0018709600000000003
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 41810,
+    "output_tokens": 943,
+    "thinking_tokens": 417,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.00222962,
+    "text": "The serial number is in small type at the bottom-left of the full-resolution crop, where it reads clearly as 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.37,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 961,
+      "cost_usd": 0.00222962
+     }
+    },
+    "files": [
+     "corner.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/fine_detail/claude-sonnet-5-5": [
+   {
+    "input_tokens": 31898,
+    "output_tokens": 263,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.026609400000000002,
+    "text": "The bottom-left crop shows the small-type serial as 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 17.01,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 36,
+      "cost_usd": 0.0003501
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 263,
+      "cost_usd": 0.0262593
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 31948,
+    "output_tokens": 271,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.0234648,
+    "text": "The bottom-left crop of plate.png shows the small-type serial number as 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 17.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 355,
+      "cost_usd": 0.0005096
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 271,
+      "cost_usd": 0.0229552
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/fine_detail/claude-opus-5-5": [
+   {
+    "input_tokens": 31948,
+    "output_tokens": 288,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.05374000000000001,
+    "text": "The serial number is 4071: I cropped the bottom-left corner of plate.png at full detail, and those four digits are printed there clearly.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.36,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 353,
+      "cost_usd": 0.0005086
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 288,
+      "cost_usd": 0.05323140000000001
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 31944,
+    "output_tokens": 285,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.053512899999999995,
+    "text": "The serial number is 4071; I cropped the bottom-left corner of plate.png at full size, and the number is clearly legible there.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 23.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 36,
+      "cost_usd": 0.0003501
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 285,
+      "cost_usd": 0.0531628
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/fine_detail/claude-fable-5-2": [
+   {
+    "input_tokens": 23997,
+    "output_tokens": 337,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.1030641,
+    "text": "A full-detail crop of the bottom-left corner of plate.png shows the small printed serial clearly as 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 21.21,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 36,
+      "cost_usd": 0.0003501
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 337,
+      "cost_usd": 0.10271399999999999
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 24064,
+    "output_tokens": 338,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.1036389,
+    "text": "A full-detail crop of the bottom-left corner of plate.png shows the small printed serial clearly reading 4071.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.21,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 36,
+      "cost_usd": 0.0003501
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 338,
+      "cost_usd": 0.10328879999999999
+     }
+    },
+    "files": [
+     "crop.png",
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/motion/claude-haiku-5-5": [
+   {
+    "input_tokens": 26156,
+    "output_tokens": 1050,
+    "thinking_tokens": 596,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0023720300000000007,
+    "text": "The red square moves **right**: across the sheet its horizontal position rises steadily by about 9 px per frame, from the left edge of frame 1 to the right edge of frame 24, with no jumps or reversals.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.1,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1306,
+      "cost_usd": 0.0023720300000000007
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 35290,
+    "output_tokens": 850,
+    "thinking_tokens": 345,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00219662,
+    "text": "The red square moves **right**: across the contact sheet its horizontal position increases steadily from frame to frame, while its vertical position stays level, and there are no cuts or glitches to break that pattern.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 999,
+      "cost_usd": 0.00219662
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/motion/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25073,
+    "output_tokens": 265,
+    "thinking_tokens": 47,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.030029,
+    "text": "The red square's position inside each tile shifts steadily to the right from frame 1 to frame 24, while its height stays the same.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 14.99,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 265,
+      "cost_usd": 0.0295749
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 237,
+      "cost_usd": 0.00045410000000000003
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25064,
+    "output_tokens": 227,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0260943,
+    "text": "The red square's position inside each tile moves steadily further right from frame 1 to frame 24, while its height stays the same. The blue circle only drifts down.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 15.76,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 165,
+      "cost_usd": 0.0004181
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 227,
+      "cost_usd": 0.025676200000000003
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/motion/claude-opus-5-5": [
+   {
+    "input_tokens": 25046,
+    "output_tokens": 374,
+    "thinking_tokens": 128,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.06171530000000001,
+    "text": "The red square moves right: on the contact sheet it sits about 9 px further right in its tile each frame, going from about x\u224822 in frame 1 to about x\u2248183 in frame 24, while its height stays the same.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 18.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-opus-5-5": {
+      "output_tokens": 374,
+      "cost_usd": 0.0612542
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 251,
+      "cost_usd": 0.00046110000000000004
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25021,
+    "output_tokens": 330,
+    "thinking_tokens": 74,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0607876,
+    "text": "The red square moves right: on the overview sheet of all 24 frames, it sits at the same height in every frame but starts near the left edge of the frame and ends about three-quarters of the way across. (The blue circle is a separate object, and it moves down.)\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 18.36,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-opus-5-5": {
+      "output_tokens": 330,
+      "cost_usd": 0.06029899999999999
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 306,
+      "cost_usd": 0.0004886000000000001
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/cut/claude-haiku-5-5": [
+   {
+    "input_tokens": 15905,
+    "output_tokens": 294,
+    "thinking_tokens": 123,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00145246,
+    "text": "Frame 15 is the first frame of the new shot. The `cuts` output lists frame 15 as the only shot start in the 24-frame clip, so the single cut to a different shot begins there.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 317,
+      "cost_usd": 0.00145246
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16407,
+    "output_tokens": 355,
+    "thinking_tokens": 69,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00159573,
+    "text": "The cut is at frame 15: `cuts` reports it as the first frame of a new shot, and `diff` spikes there (44.12 against a median of 1.55) without returning to baseline, which fits a shot change rather than a one-frame glitch.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 401,
+      "cost_usd": 0.00159573
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/cut/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15772,
+    "output_tokens": 98,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0222448,
+    "text": "The `cuts` command reports one shot change, and it starts at frame 15.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.0001761
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 98,
+      "cost_usd": 0.0220687
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15794,
+    "output_tokens": 98,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0189295,
+    "text": "The `cuts` command reports one shot change, and it starts at frame 15.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.65,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003608
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 98,
+      "cost_usd": 0.0185687
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/motion/claude-fable-5-2": [
+   {
+    "input_tokens": 17101,
+    "output_tokens": 396,
+    "thinking_tokens": 115,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.11958790000000001,
+    "text": "On the contact sheet, the red square stays at the same height in every frame while its horizontal position shifts steadily from the left edge of the frame (frame 1) to the right edge (frame 24); the blue circle is what drifts downward.\n\nFINAL: right",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 143,
+      "cost_usd": 0.00023510000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 396,
+      "cost_usd": 0.11935280000000001
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25148,
+    "output_tokens": 388,
+    "thinking_tokens": 109,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.12055120000000001,
+    "text": "The contact sheet shows the red square at the same height in every frame while its horizontal position shifts steadily from the left edge in frame 1 to the right edge in frame 24 (the blue circle is the one drifting down).\n\nFINAL: right",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 20.41,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 190,
+      "cost_usd": 0.00043060000000000006
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 388,
+      "cost_usd": 0.12012060000000001
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/cut/claude-opus-5-5": [
+   {
+    "input_tokens": 15788,
+    "output_tokens": 100,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0446038,
+    "text": "The `cuts` command found exactly one shot change, and it starts at frame 15.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.36,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003608
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 100,
+      "cost_usd": 0.044243
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15750,
+    "output_tokens": 112,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0376134,
+    "text": "I ran the `cuts` command on clip.mp4, and it found exactly one shot change, which starts at frame 15.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003608
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 112,
+      "cost_usd": 0.0372526
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/cut/claude-fable-5-2": [
+   {
+    "input_tokens": 15808,
+    "output_tokens": 140,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0887066,
+    "text": "The `cuts` measurement reports a single shot change, with frame 15 being the first frame of the new shot.\n\nFINAL: 15",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003608
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 140,
+      "cost_usd": 0.0883458
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15804,
+    "output_tokens": 140,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.08867420000000001,
+    "text": "The `cuts` measurement reports a single shot change, with frame 15 being the first frame of the new shot.\n\nFINAL: 15",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003608
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 140,
+      "cost_usd": 0.08831340000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/glitch/claude-opus-5-5": [
+   {
+    "input_tokens": 16095,
+    "output_tokens": 238,
+    "thinking_tokens": 39,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0499069,
+    "text": "The glitch is in frame 11. Its change score jumps to 10.19 (about ten times the usual 1.06), and frame 12 jumps by the same amount. That means the picture went bad at frame 11 and returned to normal at frame 12, the out-and-back pattern of a one-frame glitch. I didn't open the frame to look at the band itself; this comes from the diff numbers alone.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003621
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 238,
+      "cost_usd": 0.0495448
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16073,
+    "output_tokens": 255,
+    "thinking_tokens": 67,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.04288840000000001,
+    "text": "Frame 11 is the corrupted one: its change score jumps to 10.19 (the normal frame-to-frame change is 1.06), and frame 12 jumps by the same 10.19 as the picture goes back to normal. That one-frame spike and return is what a single glitched frame looks like. I only measured this and didn't open the frame image to see the band itself.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00017620000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 255,
+      "cost_usd": 0.042712200000000006
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/glitch/claude-fable-5-2": [
+   {
+    "input_tokens": 16149,
+    "output_tokens": 173,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.09520269999999999,
+    "text": "Frame 11 differs sharply from frame 10 (10.19 vs. a median of 1.06) and frame 12 shows the same large change returning to normal, so the corrupted band is in frame 11 alone.\n\nFINAL: 11",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.00017570000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 173,
+      "cost_usd": 0.09502699999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16135,
+    "output_tokens": 174,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.09531409999999998,
+    "text": "The frame-to-frame change spikes at frame 11 (into the glitch) and again at frame 12 (back to normal), 10.19 against a median of 1.06, so frame 11 is the single corrupted frame.\n\nFINAL: 11",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.46,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036050000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 174,
+      "cost_usd": 0.09495359999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/glitch/claude-sonnet-5-5": [
+   {
+    "input_tokens": 33325,
+    "output_tokens": 465,
+    "thinking_tokens": 48,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.030784799999999998,
+    "text": "Frame 11 is the glitch. The change values show a pop: frame 11 jumps by 10.19 against a median of 1.06, and frame 12 changes by the same 10.19 as it returns to normal. I couldn't open the extracted image to confirm the corrupted band, because the Read tool was denied permission for the output folder.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 21.78,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003621
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 465,
+      "cost_usd": 0.0304227
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 33214,
+    "output_tokens": 483,
+    "thinking_tokens": 77,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.027123899999999996,
+    "text": "Frame 11 has the glitch, but I didn't view the image. The read of the extracted frame was denied, so this rests on the `diff` measurement alone. Frames 11 and 12 each change by 10.19 against a median of 1.06. That out-and-back pattern means frame 11 departs from the normal picture and frame 12 returns to it.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 22.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003621
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 483,
+      "cost_usd": 0.0267618
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/glitch/claude-haiku-5-5": [
+   {
+    "input_tokens": 16749,
+    "output_tokens": 1101,
+    "thinking_tokens": 629,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0018528900000000003,
+    "text": "Frame 11 is the glitch. The diff shows a pop: frames 11 and 12 both jump by about 10.19, against a typical change of 1.06. Frame 11 differs from both its neighbours (10 and 12), while frame 12 matches frame 13, so the odd frame is 11, not 12.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.3,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1127,
+      "cost_usd": 0.0018528900000000003
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 56423,
+    "output_tokens": 1444,
+    "thinking_tokens": 511,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.00303417,
+    "text": "The glitch is in frame 11: a grey noise band crosses the top of the frame, and frames 10 and 12 are clean. Frame 11 is the outlier in `diff` (10.19 change from frame 10, and frame 12 jumps back by the same amount), and the sheet shows the band only there.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 34.08,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1468,
+      "cost_usd": 0.00303417
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/continuity/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25037,
+    "output_tokens": 204,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.029267599999999998,
+    "text": "The yellow triangle is missing in the third tile of the second row, which is frame 9.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 13.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036090000000000004
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 204,
+      "cost_usd": 0.028906699999999997
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25015,
+    "output_tokens": 212,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0257574,
+    "text": "The yellow triangle is missing in the third tile of the second row, which is frame 9. It is present in every other frame.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 14.11,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036090000000000004
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 212,
+      "cost_usd": 0.0253965
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/continuity/claude-opus-5-5": [
+   {
+    "input_tokens": 16123,
+    "output_tokens": 251,
+    "thinking_tokens": 50,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0502805,
+    "text": "I measured how much each frame changes from the one before. Frame 9 is the one with the missing object: the change spikes to 2.57 at frame 9 and again at frame 10, against a median of 0.56. That out-and-back pair is what a pop looks like, where something disappears for one frame and then returns. I didn't open the frames to look at the missing object itself, so this answer rests on the change numbers alone.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.62,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036090000000000004
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 251,
+      "cost_usd": 0.0499196
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16101,
+    "output_tokens": 165,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0413723,
+    "text": "Frame 9 is the missing-object frame. The change score jumps from the usual 0.56 to 2.57 going into frame 9, then jumps by 2.57 again going into frame 10, so something disappears for that one frame and comes back. I didn't open the frame images to see which object it is.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.74,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036090000000000004
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 165,
+      "cost_usd": 0.0410114
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/continuity/claude-fable-5-2": [
+   {
+    "input_tokens": 16125,
+    "output_tokens": 181,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.09551349999999999,
+    "text": "The frame-to-frame change spikes at frame 9 and again at frame 10 (2.57 each against a median of 0.56), which is the out-and-back pattern of an object vanishing for the single frame 9 and returning in frame 10.\n\nFINAL: 9",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.26,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036090000000000004
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 181,
+      "cost_usd": 0.09515259999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16400,
+    "output_tokens": 279,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.10366529999999999,
+    "text": "The change measure spikes at frame 9 and again at frame 10 (2.57 each against a median of 0.56), which is the out-and-back pattern of an object vanishing for exactly one frame, frame 9, and returning in frame 10.\n\nFINAL: 9",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.06,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 24,
+      "cost_usd": 0.00017690000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 279,
+      "cost_usd": 0.1034884
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/freeze/claude-haiku-5-5": [
+   {
+    "input_tokens": 16423,
+    "output_tokens": 371,
+    "thinking_tokens": 86,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0015955700000000001,
+    "text": "Frame 17 is an exact repeat of frame 16: `repeats` flags it, and `diff` shows zero change into frame 17 where every other frame changes by about 1.5. Frame 1's zero is only because it has no earlier frame to compare against.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.02,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 393,
+      "cost_usd": 0.0015955700000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16454,
+    "output_tokens": 357,
+    "thinking_tokens": 76,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0017710900000000001,
+    "text": "Frame 17 is an exact copy of frame 16: its change from the previous frame is 0.0, while every other frame changes by about 1.5. Frame 1 also shows 0.0, but it has no previous frame, so it is not a repeat.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.15,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 740,
+      "cost_usd": 0.0017710900000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/continuity/claude-haiku-5-5": [
+   {
+    "input_tokens": 35308,
+    "output_tokens": 1361,
+    "thinking_tokens": 445,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.00247553,
+    "text": "I could not view the frames because the Read tool needs permission for `<tmp>/out/`, which I haven't been granted. The measurements alone point to frame 9.\n\nFrames 9 and 10 are the only large changes in the clip (2.57 each, against a median of 0.56), and no cuts or repeats were found. That is the out-and-back pattern of a pop: the object disappears in frame 9 and returns in frame 10. The missing object is therefore most likely absent from frame 9. I haven't visually confirmed this. If you grant read access to `<tmp>/out/`, or tell me another location to write the frames to, I can look at frames 8 to 10 to confirm.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1384,
+      "cost_usd": 0.00247553
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 56206,
+    "output_tokens": 1508,
+    "thinking_tokens": 585,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.00307302,
+    "text": "The red square is missing from frame 9: on the overview sheet it is absent there and present in frames 8 and 10. The diff agrees, with frames 9 and 10 both spiking (2.57 against a median of 0.56), which is the out-and-back pattern of a dropout.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 31.04,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1553,
+      "cost_usd": 0.00307302
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/freeze/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15809,
+    "output_tokens": 109,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0228307,
+    "text": "Frame 17 is the repeat: the `repeats` command reported it as an exact copy of the frame before it.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 474,
+      "cost_usd": 0.0005781
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 109,
+      "cost_usd": 0.0222526
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15815,
+    "output_tokens": 103,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0192266,
+    "text": "Frame 17 is an exact repeat of frame 16, according to the `repeats` command.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.8,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 584,
+      "cost_usd": 0.0006331
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 103,
+      "cost_usd": 0.018593500000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/freeze/claude-opus-5-5": [
+   {
+    "input_tokens": 15821,
+    "output_tokens": 133,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.045605,
+    "text": "I ran the `repeats` check on the clip, and it found exactly one frame, frame 17, that is identical to the frame before it while every other frame shows the usual small change (about 1.5).\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 459,
+      "cost_usd": 0.0005706
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 133,
+      "cost_usd": 0.0450344
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15807,
+    "output_tokens": 126,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.037807099999999996,
+    "text": "Frame 17 is the frozen frame. The `repeats` check found it to be an exact copy of frame 16, and it was the only repeat in the 24 frames.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001773
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 126,
+      "cost_usd": 0.0376298
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/freeze/claude-fable-5-2": [
+   {
+    "input_tokens": 15825,
+    "output_tokens": 152,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0895074,
+    "text": "The `repeats` measurement flags frame 17 as the only frame identical to the one before it, while all other frames change by a typical amount of about 1.5.\n\nFINAL: 17",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.78,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 453,
+      "cost_usd": 0.0005676
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 152,
+      "cost_usd": 0.0889398
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15854,
+    "output_tokens": 153,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.08974520000000001,
+    "text": "The `repeats` measurement flags frame 17 as the only frame identical to the one before it, while all other frames change by a typical amount of about 1.5.\n\nFINAL: 17",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 363,
+      "cost_usd": 0.0005226
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 153,
+      "cost_usd": 0.0892226
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode_jump/claude-sonnet-5-5": [
+   {
+    "input_tokens": 34395,
+    "output_tokens": 393,
+    "thinking_tokens": 75,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.033949900000000005,
+    "text": "The timecode jumps from 00:00:10:11 on frame 12 to 00:00:10:17 on frame 13, so frames 10:12 to 10:16 are missing.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 17.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 393,
+      "cost_usd": 0.0337019
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 161,
+      "cost_usd": 0.000248
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 34414,
+    "output_tokens": 381,
+    "thinking_tokens": 47,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.030127500000000005,
+    "text": "The timecode goes from 00:00:10:11 on frame 12 to 00:00:10:17 on frame 13, so frames 10:12 to 10:16 were dropped and frame 13 is the first one after the jump.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.06,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001785
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 381,
+      "cost_usd": 0.029949
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode_jump/claude-opus-5-5": [
+   {
+    "input_tokens": 25212,
+    "output_tokens": 285,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.060358300000000004,
+    "text": "The jump comes at frame 13: frame 12's timecode reads 00:00:10:11, but frame 13's reads 00:00:10:17, so timecodes 10:12 through 10:16 are missing (I read these from the contact sheet of all 24 frames).\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 16.64,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 47,
+      "cost_usd": 0.0003673
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 285,
+      "cost_usd": 0.059991
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 17132,
+    "output_tokens": 304,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0592785,
+    "text": "Frame 13 is the first frame after the jump. Reading the timecodes on the contact sheet, frame 12 shows 00:00:10:11 and frame 13 shows 00:00:10:17, so frames :12 to :16 were dropped. After that the timecode counts up one frame at a time again, through 10:24 and on to 11:03.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 17.22,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 47,
+      "cost_usd": 0.0003673
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 304,
+      "cost_usd": 0.0589112
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode_jump/claude-haiku-5-5": [
+   {
+    "input_tokens": 26876,
+    "output_tokens": 926,
+    "thinking_tokens": 391,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0021003700000000003,
+    "text": "The timecode jumps from 00:00:10:11 on frame 12 to 00:00:10:17 on frame 13, so frames 10:12 to 10:16 were dropped. The frame-to-frame diff is flat at that point, which is why it doesn't show the jump.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.4,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 951,
+      "cost_usd": 0.0021003700000000003
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26115,
+    "output_tokens": 1293,
+    "thinking_tokens": 820,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00245996,
+    "text": "Frame 13 is the first one after the jump. Frame 12 shows timecode 00:00:10:11 and frame 13 shows 00:00:10:17, so the timecode skips six frames where it should advance by one.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1484,
+      "cost_usd": 0.00245996
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode_jump/claude-fable-5-2": [
+   {
+    "input_tokens": 26184,
+    "output_tokens": 401,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.12925730000000002,
+    "text": "The burnt-in timecode runs consecutively from 00:00:10:00 to 00:00:10:11 on frames 1\u201312, then frame 13 reads 00:00:10:17, skipping five timecodes (the `diff` measurement shows no spike, so the contact sheet's timecodes are what settle it).\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 47,
+      "cost_usd": 0.0003673
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 401,
+      "cost_usd": 0.12889
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26193,
+    "output_tokens": 449,
+    "thinking_tokens": 61,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.11651039999999999,
+    "text": "The burnt-in timecode runs 00:00:10:11 on frame 12 and then 00:00:10:17 on frame 13, skipping five frames, while every other step advances by one (the `diff` measurements show no spike, so the contact sheet's timecodes settled it).\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 193,
+      "cost_usd": 0.00044000000000000007
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 449,
+      "cost_usd": 0.11607039999999999
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/tracking/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25223,
+    "output_tokens": 849,
+    "thinking_tokens": 514,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0359958,
+    "text": "The marked disc starts in the middle. In the first swap (frames 5\u201310) the middle disc arcs up and over to the right position while the right disc passes below it to the middle. In the second swap (frames 13\u201319) the left and middle discs trade places while the right disc stays put. So the marked disc is on the right in the last frame.\n\nI read this from the contact sheet and did not extract individual frames. The first swap is the less clear of the two, but the arc directions agree from frame 5 through frame 9.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.7,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003709
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 849,
+      "cost_usd": 0.0356249
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25207,
+    "output_tokens": 775,
+    "thinking_tokens": 503,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0315102,
+    "text": "The red dot starts on the middle disc. The middle and right discs swap places in frames 5\u201310, which moves the marked disc to the right. A second swap, in roughly frames 12\u201319, involves only the left and middle discs, and the right disc stays in place. The marked disc therefore ends on the right.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 19.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003709
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 775,
+      "cost_usd": 0.031139299999999998
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/tracking/claude-opus-5-5": [
+   {
+    "input_tokens": 25220,
+    "output_tokens": 507,
+    "thinking_tokens": 213,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0571564,
+    "text": "The marked disc ends on the **right**. It starts in the middle, and in the first swap (frames 5\u201311) it takes the upper path over to the right while the right disc moves down and under to the middle. In the second swap (frames 14\u201319) only the left and middle discs trade places, so the right disc never moves again. I judged this from the contact sheet of all 24 frames.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00018060000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 507,
+      "cost_usd": 0.0569758
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 34991,
+    "output_tokens": 448,
+    "thinking_tokens": 122,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.0698597,
+    "text": "The marked disc started in the middle, swapped with the right disc during frames 5\u201311, and then stayed on the right while the left and middle discs swapped in frames 14\u201320. The diff measurements show smooth motion all the way through, with no cuts, pops or jumps.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 25.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003709
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 448,
+      "cost_usd": 0.0694888
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/tracking/claude-fable-5-2": [
+   {
+    "input_tokens": 25238,
+    "output_tokens": 442,
+    "thinking_tokens": 168,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1230319,
+    "text": "The marked disc starts in the middle, swaps with the right disc in the first exchange (frames 5\u201310), and then stays put on the right while the left and middle discs swap in the second exchange (frames 14\u201319).\n\nFINAL: right",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 24.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.00036990000000000005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 442,
+      "cost_usd": 0.122662
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26280,
+    "output_tokens": 723,
+    "thinking_tokens": 362,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.1426657,
+    "text": "The marked disc starts in the middle, swaps places with the right disc in the first exchange (frames 5\u201311), and then stays put while the left and middle discs swap in the second exchange (frames 14\u201320).\n\nFINAL: right",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003709
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 723,
+      "cost_usd": 0.1422948
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/tracking/claude-haiku-5-5": [
+   {
+    "input_tokens": 35508,
+    "output_tokens": 3151,
+    "thinking_tokens": 2571,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00329292,
+    "text": "The marked disc ends on the **right**. The first four frames are identical, so the discs don't move until frame 5. From then on the left disc never moves, and the other two swap by sweeping along opposite arcs around the centre. The marked disc (starting in the middle) follows the upper arc, which ends at the right. The tracking is from the overview sheet, not full-size frames, so the path is inferred from continuity rather than confirmed at full detail.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 35.66,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3177,
+      "cost_usd": 0.00329292
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 36104,
+    "output_tokens": 8052,
+    "thinking_tokens": 7470,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0059651700000000005,
+    "text": "The marked disc ends on the **right**. The left disc never moves until the second swap, and the marked disc, which starts in the middle, goes over the top to the right in the first swap (frames 4\u201311) and then stays put while the other two swap (frames 13\u201319).\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 61.15,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 8076,
+      "cost_usd": 0.0059651700000000005
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/label_change/claude-haiku-5-5": [
+   {
+    "input_tokens": 35511,
+    "output_tokens": 875,
+    "thinking_tokens": 329,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0023344,
+    "text": "The number changes from 3 to 8 between frames 13 and 14. In the contact sheet, frame 13 is the first tile in the third row and still reads 3, and frame 14 is the next tile and reads 8. The `diff` and `cuts` output showed no spike or cut, so this change is too small to register there.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.82,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 900,
+      "cost_usd": 0.0023344
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 80752,
+    "output_tokens": 1500,
+    "thinking_tokens": 249,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.0034856900000000005,
+    "text": "The digit changes from 3 to 8 between frames 13 and 14, with no cut, repeat, or glitch in the measurements, so the change is part of the same shot. Frame 13 shows \"3\" and frame 14 shows \"8\".\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 39.01,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1543,
+      "cost_usd": 0.0034856900000000005
+     }
+    },
+    "files": [
+     "crop13.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/label_change/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25080,
+    "output_tokens": 271,
+    "thinking_tokens": 43,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.029816199999999998,
+    "text": "In the contact sheet, the box shows \"3\" through frame 13 (third row, first tile) and \"8\" from frame 14 (third row, second tile) onward.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 14.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001767
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 271,
+      "cost_usd": 0.0296395
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25098,
+    "output_tokens": 219,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.029321399999999997,
+    "text": "The sheet shows the box number as 3 through frame 13 and as 8 from frame 14, which is the second tile in the third row.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 16.07,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001767
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 219,
+      "cost_usd": 0.0291447
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pose_difference/claude-haiku-5-5": [
+   {
+    "input_tokens": 21579,
+    "output_tokens": 477,
+    "thinking_tokens": 207,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00267737,
+    "text": "The blue arm changed: in the first image it hangs down and to the right from the shoulder, and in the second it is raised out to the upper right, while the red, green and yellow limbs stay in the same places.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.82,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 504,
+      "cost_usd": 0.00267737
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21551,
+    "output_tokens": 433,
+    "thinking_tokens": 159,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0024681200000000003,
+    "text": "The blue arm changed: in `key_a.png` it hangs down and out from the shoulder, while in `key_b.png` it points up and out to the right, and the red, green and yellow limbs look the same in both.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 452,
+      "cost_usd": 0.0024681200000000003
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/label_change/claude-opus-5-5": [
+   {
+    "input_tokens": 36630,
+    "output_tokens": 544,
+    "thinking_tokens": 33,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0752381,
+    "text": "The first frame with the new number is 14: the box shows \"3\" in frames 1\u201313 and \"8\" from frame 14 on, which I checked by enlarging frames 13 and 14 side by side.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 20.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 26,
+      "cost_usd": 0.0001787
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 544,
+      "cost_usd": 0.0750594
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 44462,
+    "output_tokens": 454,
+    "thinking_tokens": 77,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0669678,
+    "text": "The box shows a 3 in frames 1 through 13 and an 8 from frame 14 on, which I confirmed by looking at frames 13 and 14 at a larger size.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 23.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00017620000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 454,
+      "cost_usd": 0.0667916
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pose_difference/claude-sonnet-5-5": [
+   {
+    "input_tokens": 21369,
+    "output_tokens": 260,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.046130000000000004,
+    "text": "The blue arm points down at the figure's side in key_a, but in key_b it is raised up and out to the right. The red, green and yellow limbs are in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.82,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001781
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 260,
+      "cost_usd": 0.045951900000000004
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21389,
+    "output_tokens": 272,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0429837,
+    "text": "In key_a the blue arm hangs down at the figure's side, and in key_b it is raised up and out to the right. The red, green and yellow limbs are in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 303,
+      "cost_usd": 0.0004939
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 272,
+      "cost_usd": 0.0424898
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/label_change/claude-fable-5-2": [
+   {
+    "input_tokens": 26350,
+    "output_tokens": 499,
+    "thinking_tokens": 138,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.12088650000000001,
+    "text": "The contact sheet shows the box carrying a 3 through frame 13 and an 8 from frame 14 onward, which matches the small step in the per-frame change values at frame 14.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.26,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 24,
+      "cost_usd": 0.0001777
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 499,
+      "cost_usd": 0.1207088
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26378,
+    "output_tokens": 524,
+    "thinking_tokens": 48,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.13772020000000001,
+    "text": "The contact sheet shows the box carrying a 3 through frame 13 (first tile of row three) and an 8 from frame 14 onward, matching the slight rise in the frame-to-frame change measure starting at frame 14.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 24.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 47,
+      "cost_usd": 0.00036380000000000006
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 524,
+      "cost_usd": 0.1373564
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pose_difference/claude-opus-5-5": [
+   {
+    "input_tokens": 21331,
+    "output_tokens": 264,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.09200080000000001,
+    "text": "It's the blue arm: it hangs down and to the right in key_a but is raised up and outward above shoulder height in key_b, while the red, green and yellow limbs are in the same place in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 27,
+      "cost_usd": 0.0001806
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 264,
+      "cost_usd": 0.0918202
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21355,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.09198300000000001,
+    "text": "The blue arm hangs down to the lower right in key_a but is raised up and out to the upper right in key_b, while the red, green and yellow limbs stay where they were.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.0001766
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 258,
+      "cost_usd": 0.09180640000000001
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pose_difference/claude-fable-5-2": [
+   {
+    "input_tokens": 21353,
+    "output_tokens": 256,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.18153629999999998,
+    "text": "The blue arm hangs down and to the right in the first keyframe but is raised up and to the right in the second, while the red, green and yellow limbs are unchanged.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001781
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 256,
+      "cost_usd": 0.1813582
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 21379,
+    "output_tokens": 259,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1820733,
+    "text": "The blue arm hangs down beside the body in the first keyframe but is raised up and out to the side in the second, while the red, green and yellow limbs are unchanged.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.5,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 51,
+      "cost_usd": 0.0003687
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 259,
+      "cost_usd": 0.1817046
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pop/claude-sonnet-5-5": [
+   {
+    "input_tokens": 16199,
+    "output_tokens": 120,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.024174199999999996,
+    "text": "The change jumps on frames 10 and 11 (out and back), so the pop is on frame 10, which is the only frame that differs from its neighbours.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.0003686
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 120,
+      "cost_usd": 0.0238056
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16215,
+    "output_tokens": 149,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.020748100000000002,
+    "text": "The red limb jumps away from its path at frame 10 and returns at frame 11, which shows as two high frame-to-frame changes in a row (0.42 and 0.43) against a median of 0.13. The pop frame is therefore 10.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.8,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 39,
+      "cost_usd": 0.00036760000000000004
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 149,
+      "cost_usd": 0.020380500000000003
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pop/claude-opus-5-5": [
+   {
+    "input_tokens": 16187,
+    "output_tokens": 253,
+    "thinking_tokens": 54,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0505901,
+    "text": "I measured how much each frame changes from the one before it. Frames 10 and 11 stand far above the rest (0.42 and 0.43, against a median of 0.13), which is the \"jump out, then jump back\" pattern of a pop at frame 10. The diff counts change across the whole frame, so it doesn't by itself prove the red limb is the part that moved; I didn't open the images to confirm.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 14.11,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003681
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 253,
+      "cost_usd": 0.050222
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 33526,
+    "output_tokens": 412,
+    "thinking_tokens": 49,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0613277,
+    "text": "The pop is at frame 10. The frame-difference measurement jumps to about 0.42 going into frame 10 and 0.43 coming out of it, roughly three times the usual 0.13, and the frames confirm it is the red limb: it hangs down in frame 9 but points sharply up and to the right in frame 10.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 20.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.0003711
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 412,
+      "cost_usd": 0.0609566
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pop/claude-fable-5-2": [
+   {
+    "input_tokens": 16231,
+    "output_tokens": 273,
+    "thinking_tokens": 83,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.1000603,
+    "text": "The frame-to-frame change spikes at frames 10 and 11 (0.42 and 0.43 against a median of 0.13), which is the out-and-back signature of a single-frame pop at frame 10; I did not visually confirm that the limb involved is the red one.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.08,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003691
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 273,
+      "cost_usd": 0.09969120000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 34362,
+    "output_tokens": 679,
+    "thinking_tokens": 75,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.1385691,
+    "text": "The frame-to-frame change spikes at frames 10 and 11 (0.42 and 0.43 against a median of 0.13), and the images confirm the red limb points down in frames 9 and 11 but flips sharply upward past the head in frame 10 only.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.74,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003681
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 679,
+      "cost_usd": 0.138201
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/hold/claude-haiku-5-5": [
+   {
+    "input_tokens": 16484,
+    "output_tokens": 558,
+    "thinking_tokens": 276,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0016997400000000004,
+    "text": "The hold is frames 8 through 12. Frame 9 is identical to frame 8, and frames 10, 11 and 12 each match the frame before them, so the still image spans five frames. Frame 13 changes again (0.38), so the motion resumes there.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 583,
+      "cost_usd": 0.0016997400000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16539,
+    "output_tokens": 580,
+    "thinking_tokens": 282,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00171751,
+    "text": "The identical frames are 8 through 12. `diff` shows frame 8 differs from frame 7 (0.38), then frames 9\u201312 each have zero change from the frame before, so frames 8\u201312 are the same image. Frame 13 changes again (0.38), so the hold ends at 12.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.96,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 603,
+      "cost_usd": 0.00171751
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/hold/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15914,
+    "output_tokens": 145,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.023218799999999998,
+    "text": "Frames 9\u201312 each repeat the frame before them, so the hold starts one frame earlier, at frame 8. Frame 9 matches frame 8, frame 10 matches 9, and so on through frame 12.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003734000000000001
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 145,
+      "cost_usd": 0.0228454
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16408,
+    "output_tokens": 211,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.022064,
+    "text": "Frames 9\u201312 each repeat the frame before them, with zero change. Frame 8 is the last frame that differs from its predecessor, so the hold starts on frame 8. It ends on frame 12, because frame 13 changes again.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 14.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48,
+      "cost_usd": 0.0003734000000000001
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 211,
+      "cost_usd": 0.0216906
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pop/claude-haiku-5-5": [
+   {
+    "input_tokens": 55524,
+    "output_tokens": 1446,
+    "thinking_tokens": 407,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.0030052,
+    "text": "The red arm swings up over the head in frame 10 and is back near the body in frames 9 and 11, while the other limbs stay put. The diff spike at frames 10 and 11 is the out-and-back signature of that pop, and the jump itself is in frame 10.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.74,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1468,
+      "cost_usd": 0.0030052
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 55873,
+    "output_tokens": 1587,
+    "thinking_tokens": 614,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.0032530000000000002,
+    "text": "The pop is at frame 10. `diff` shows frames 10 and 11 as the only large changes, and the frame 9 \u2192 10 change is 0.42 while the 10 \u2192 11 change is 0.43, a jump out and back. The images confirm it: the red arm in frame 10 swings up over the head, while frames 9 and 11 have it hanging at the side.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 31.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1931,
+      "cost_usd": 0.0032530000000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/hold/claude-opus-5-5": [
+   {
+    "input_tokens": 15912,
+    "output_tokens": 173,
+    "thinking_tokens": 25,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.04661529999999999,
+    "text": "Frames 8 through 12 are identical: the `repeats` check found that frames 9, 10, 11 and 12 each exactly repeat the frame before them, so the hold starts at frame 8 and ends at frame 12.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 47,
+      "cost_usd": 0.0003727
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 173,
+      "cost_usd": 0.046242599999999995
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15876,
+    "output_tokens": 168,
+    "thinking_tokens": 25,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0386576,
+    "text": "Frames 8 through 12 are identical: the `repeats` check found that frames 9, 10, 11 and 12 each repeat the frame before them, so the figure holds still from frame 8 to frame 12.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.9,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00018180000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 168,
+      "cost_usd": 0.0384758
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/hold/claude-fable-5-2": [
+   {
+    "input_tokens": 15928,
+    "output_tokens": 155,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.090147,
+    "text": "Frames 9, 10, 11 and 12 each repeat the frame before them, so frame 8 is the first of the held pose and frame 12 the last.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.58,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00018180000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 155,
+      "cost_usd": 0.0899652
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15934,
+    "output_tokens": 167,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0906924,
+    "text": "Frames 9, 10, 11 and 12 are each reported as repeating the frame before them, so the figure holds still from frame 8 (the first frame of the pose) through frame 12.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.59,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 25,
+      "cost_usd": 0.00018280000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 167,
+      "cost_usd": 0.0905096
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/foot_slide/claude-sonnet-5-5": [
+   {
+    "input_tokens": 16205,
+    "output_tokens": 204,
+    "thinking_tokens": 34,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0211093,
+    "text": "Frames 14 and 15 are the only two with a large change from the previous frame (about 1.33 and 1.35, against a median of 0.3). That pattern is a leg end sliding out in frame 14 and returning in frame 15. I didn't look at the images, so this comes from the diff numbers alone.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00017980000000000003
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 204,
+      "cost_usd": 0.0209295
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 33342,
+    "output_tokens": 469,
+    "thinking_tokens": 76,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.030690799999999997,
+    "text": "Frame 14 is my answer, but I didn't confirm it by eye. The sandbox blocked me from opening the extracted frame images. The `diff` output shows a pair of high changes at frames 14 and 15, about 1.3 against a median of 0.3. That pattern means something moves out in frame 14 and returns in frame 15, which fits the leg end sliding sideways and coming back.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.89,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 469,
+      "cost_usd": 0.030253799999999997
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 179,
+      "cost_usd": 0.000437
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/foot_slide/claude-opus-5-5": [
+   {
+    "input_tokens": 16191,
+    "output_tokens": 168,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0491689,
+    "text": "Frame 14 jumps away from frame 13 (change 1.33, against a typical 0.3), and frame 15 jumps back by about the same amount (1.35), which is the pattern of a limb popping out for one frame and returning; I didn't check the frames by eye to confirm it's a leg.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.7,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 567,
+      "cost_usd": 0.0006305000000000001
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 168,
+      "cost_usd": 0.0485384
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16213,
+    "output_tokens": 219,
+    "thinking_tokens": 33,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0500839,
+    "text": "Frame 14 is the one where the leg slides out and back: the frame-difference scores jump to about 1.3 going into frame 14 and again going into frame 15, while every other frame sits near 0.3, which is what a pop that returns the next frame looks like. I went by these difference scores alone and didn't open the frames to confirm by eye which leg moves.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 14.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 176,
+      "cost_usd": 0.0004353
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 219,
+      "cost_usd": 0.0496486
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/foot_slide/claude-fable-5-2": [
+   {
+    "input_tokens": 16241,
+    "output_tokens": 189,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.09667150000000001,
+    "text": "The frame-to-frame change spikes at frame 14 (1.33, leaving the normal pose) and again at frame 15 (1.35, returning), against a median of 0.3, which is the out-and-back signature of the leg end sliding sideways in frame 14.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.31,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 180,
+      "cost_usd": 0.0002593
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 189,
+      "cost_usd": 0.0964122
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16223,
+    "output_tokens": 186,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.08125299999999999,
+    "text": "The frame-to-frame change spikes at frame 14 (1.33) and again at frame 15 (1.35) against a median of 0.3, which is the out-and-back signature of the leg end sliding sideways in frame 14 and returning in frame 15.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00017980000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 186,
+      "cost_usd": 0.08107320000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/foot_slide/claude-haiku-5-5": [
+   {
+    "input_tokens": 35985,
+    "output_tokens": 1067,
+    "thinking_tokens": 668,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.00261019,
+    "text": "The yellow leg's foot jumps sideways in frame 14 and is back in place by frame 15. The diff shows a pair of large changes at frames 14 and 15 (out and back), and the contact sheet shows the yellow leg splayed out in frame 14 only.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1319,
+      "cost_usd": 0.00261019
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 35878,
+    "output_tokens": 1293,
+    "thinking_tokens": 647,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0024710699999999997,
+    "text": "Frame 14 is the glitch: the yellow leg's foot jumps sideways to about x=370 there, then returns to about x=340 in frame 15. The `diff` output shows two high changes in a row (13\u219214 at 1.33 and 14\u219215 at 1.35) against a median of 0.3, and frame 14 is the displaced one.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 24.36,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1478,
+      "cost_usd": 0.0024710699999999997
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/peak/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25155,
+    "output_tokens": 237,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0297713,
+    "text": "In the contact sheet, frame 13 (first in row 3) is the one where the red limb points straight up. The frames on either side of it, 12 and 14, tilt slightly to the right.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.81,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 43,
+      "cost_usd": 0.0003668
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 237,
+      "cost_usd": 0.0294045
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25179,
+    "output_tokens": 228,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.025964499999999998,
+    "text": "In the sheet, the red limb is vertical in frame 13, the first tile of the third row. In frames 12 and 14 it still leans slightly to either side.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.98,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 228,
+      "cost_usd": 0.025658700000000003
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 275,
+      "cost_usd": 0.00030580000000000006
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/peak/claude-haiku-5-5": [
+   {
+    "input_tokens": 26579,
+    "output_tokens": 748,
+    "thinking_tokens": 350,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.00216488,
+    "text": "The red limb is most nearly vertical in frame 13: in the contact sheet it points straight up there, and frames 12 and 14 lean slightly to the right. The `diff` output also peaks at frames 13\u201314, consistent with the limb moving fastest through the top of its arc.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 772,
+      "cost_usd": 0.00216488
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 106962,
+    "output_tokens": 2309,
+    "thinking_tokens": 736,
+    "web_searches": 0,
+    "turns": 14,
+    "cost_usd": 0.00416944,
+    "text": "The red limb is most nearly vertical in frame 13. In that frame it tilts only a few degrees from straight up, while frames 12 and 14 lean roughly 25\u00b0 to the right.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 39.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2330,
+      "cost_usd": 0.00416944
+     }
+    },
+    "files": [
+     "crop12.png",
+     "crop13.png",
+     "crop14.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/peak/claude-opus-5-5": [
+   {
+    "input_tokens": 25154,
+    "output_tokens": 289,
+    "thinking_tokens": 42,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0526098,
+    "text": "Frame 13 is the answer. On the contact sheet of all 24 frames, the red limb swings up from pointing down and to the right. In frame 13 it points straight up. Frame 12 just before it is still tilted to the right, and from frame 14 on it tilts right again as it falls. This is judged by eye from the small thumbnails, not by a measurement.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 15.07,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00036600000000000006
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 289,
+      "cost_usd": 0.05224380000000001
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25165,
+    "output_tokens": 352,
+    "thinking_tokens": 74,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.06151,
+    "text": "In the contact sheet of all 24 frames, frame 13 is the only one where the red limb points straight up. Frame 12 still tilts slightly right, and from frame 14 on it tilts right again as it comes down. I picked this by eye from the reduced-size sheet and didn't measure the angle at full size.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 16.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 45,
+      "cost_usd": 0.00036780000000000005
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 352,
+      "cost_usd": 0.0611422
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/peak/claude-fable-5-2": [
+   {
+    "input_tokens": 17208,
+    "output_tokens": 299,
+    "thinking_tokens": 30,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1168082,
+    "text": "On the contact sheet the red limb swings upward through frames 1\u201312, is vertical above the head in frame 13 (first tile of the third row), and tilts back down from frame 14 onward.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.62,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00036600000000000006
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 299,
+      "cost_usd": 0.1164422
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26232,
+    "output_tokens": 379,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.1286374,
+    "text": "On the contact sheet the red limb climbs steadily, stands vertical above the head in frame 13, and tilts back to the right from frame 14 onward (frame 12 is still leaning slightly right and frame 14 leans a little more than frame 12).\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 20.65,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003650000000000001
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 379,
+      "cost_usd": 0.1282724
+     }
+    },
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/ordering/claude-sonnet-5-5": [
+   {
+    "input_tokens": 27084,
+    "output_tokens": 623,
+    "thinking_tokens": 113,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0726717,
+    "text": "Key 2 is the crouch (lowest body, legs bent wide, arms down), key 4 is the take-off (feet just off the ground, legs extended, arms rising), key 1 is the apex (highest, arms straight up), and key 3 is the landing (feet back on the ground, arms out for balance).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.00037020000000000005
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 623,
+      "cost_usd": 0.07230149999999999
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 27092,
+    "output_tokens": 681,
+    "thinking_tokens": 165,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.06947829999999999,
+    "text": "Key 2 is the crouch (lowest head, arms down, legs bent wide). Key 4 is the take-off (feet just off the ground, arms rising in a V). Key 1 is the apex (highest, arms straight up). Key 3 is the landing (feet back on the ground, arms out to the sides, legs spread).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003712
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 681,
+      "cost_usd": 0.06910709999999999
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/ordering/claude-haiku-5-5": [
+   {
+    "input_tokens": 27232,
+    "output_tokens": 2235,
+    "thinking_tokens": 1638,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00449758,
+    "text": "The order is 2, 4, 1, 3: key_2 is the crouch, key_4 is the rising take-off, key_1 is the apex, and key_3 is the landing.\n\nThe frame-analysis tools work on video, and these four files are stills, so I ordered them by pose. Key_1 is the highest, with the figure about 190 px above the ground and the limbs raised. Key_4 is airborne but low, so it is just after take-off. Key_3 has the feet planted on the ground with the arms spread for balance, which fits landing. Key_2 has the body at its lowest, which fits the crouch.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2256,
+      "cost_usd": 0.00449758
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 35841,
+    "output_tokens": 2039,
+    "thinking_tokens": 1250,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.00473406,
+    "text": "Order: **key_2, key_4, key_1, key_3** (crouch, take-off, apex, landing).\n\nThe four files are single stills, so the helper's frame tools don't apply and I judged them by eye. key_2 is the lowest and is still on the ground with the arms down, so it is the crouch. key_4 has the arms raised in a V and the feet just off the ground, so it is the take-off. key_1 is the highest point in the air with the limbs up, so it is the apex. key_3 is back on the ground with the arms out for balance, so it is the landing.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2059,
+      "cost_usd": 0.00473406
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/ordering/claude-opus-5-5": [
+   {
+    "input_tokens": 27061,
+    "output_tokens": 569,
+    "thinking_tokens": 67,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.1437638,
+    "text": "I looked at all four images: 2 is the crouch (lowest body, knees bent, arms down), 4 is take-off (body stretched, arms rising, feet just off the ground), 1 is the apex (highest point, arms straight up) and 3 is the landing (feet back on the ground, arms out for balance).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.00037020000000000005
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 569,
+      "cost_usd": 0.1433936
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26889,
+    "output_tokens": 401,
+    "thinking_tokens": 75,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.13143059999999998,
+    "text": "The order is crouch, take-off, apex, landing. In key_2 the figure is crouched lowest with bent legs. In key_4 its feet are just off the ground with the arms swinging up. In key_1 it is at its highest with the arms straight overhead. In key_3 it is back on the ground with the arms out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.00037020000000000005
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 401,
+      "cost_usd": 0.1310604
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_zebra/claude-haiku-5-5": [
+   {
+    "input_tokens": 24174,
+    "output_tokens": 722,
+    "thinking_tokens": 135,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.00331781,
+    "text": "The zebra is in photo_3.jpg: its black-and-white striped head, mane and body are clearly visible against a golden grass background, while the other four show an owl, a penguin, an eagle and a macaw.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 744,
+      "cost_usd": 0.00331781
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 28772,
+    "output_tokens": 1279,
+    "thinking_tokens": 178,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.00264307,
+    "text": "The zebra is in photo_3.jpg: its overview shows black-and-white striped markings on the head and body against golden grass. The other four show an owl, a penguin, an eagle and a macaw.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.8,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1301,
+      "cost_usd": 0.00264307
+     }
+    },
+    "files": [
+     "sheet1.png",
+     "sheet2.png",
+     "sheet3.png",
+     "sheet4.png",
+     "sheet5.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/ordering/claude-fable-5-2": [
+   {
+    "input_tokens": 27085,
+    "output_tokens": 755,
+    "thinking_tokens": 253,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.29255149999999996,
+    "text": "Image 2 is the deepest crouch with arms down and feet on the ground, image 4 shows the body extended and just leaving the ground with arms swinging up, image 1 is the highest point with arms straight overhead, and image 3 is back on the ground with legs absorbing and arms out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.9,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 186,
+      "cost_usd": 0.0002639
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 755,
+      "cost_usd": 0.2922876
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 27083,
+    "output_tokens": 1067,
+    "thinking_tokens": 577,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.30512259999999997,
+    "text": "The deepest crouch with arms swung down (2) comes first, then the figure extends just off the ground with arms rising (4), reaches the highest point with arms overhead (1), and finally comes back down with feet hitting the ground line and arms spread for balance (3).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 21.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003712
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 1067,
+      "cost_usd": 0.3047514
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_zebra/claude-sonnet-5-5": [
+   {
+    "input_tokens": 24000,
+    "output_tokens": 595,
+    "thinking_tokens": 35,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0600521,
+    "text": "photo_3.jpg is the zebra: it shows a horse-like head and mane covered in bold black-and-white stripes.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001755
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 595,
+      "cost_usd": 0.0598766
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 24000,
+    "output_tokens": 613,
+    "thinking_tokens": 29,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.06022039999999999,
+    "text": "photo_3.jpg shows a zebra, with black-and-white stripes on its head and neck against a golden grassland background. The other four photos show an owl, a penguin, an eagle and a macaw.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 13.21,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001755
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 613,
+      "cost_usd": 0.0600449
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_zebra/claude-opus-5-5": [
+   {
+    "input_tokens": 23933,
+    "output_tokens": 631,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.1202463,
+    "text": "I opened all five photos, and photo_3.jpg is the one with a zebra: it shows the black-and-white striped head and mane of a zebra against golden grass, while the other four are birds (an owl, a king penguin, a bald eagle and a scarlet macaw).\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 15.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001765
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 631,
+      "cost_usd": 0.1200698
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 23948,
+    "output_tokens": 642,
+    "thinking_tokens": 24,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.12053900000000001,
+    "text": "I opened all five photos, and the zebra is in photo_3.jpg: it shows the head and neck of an animal with black-and-white stripes and an upright mane, standing in golden grass. The other four are birds: an owl, a king penguin, a bald eagle and a scarlet macaw.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 16.04,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00017600000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 642,
+      "cost_usd": 0.120363
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_zebra/claude-fable-5-2": [
+   {
+    "input_tokens": 23903,
+    "output_tokens": 566,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.2353606,
+    "text": "photo_3.jpg shows a black-and-white striped equine head and mane in a grassy savanna, while the others are an owl, a penguin, a bald eagle and a scarlet macaw.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.00036
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 566,
+      "cost_usd": 0.2350006
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 37552,
+    "output_tokens": 1752,
+    "thinking_tokens": 114,
+    "web_searches": 0,
+    "turns": 16,
+    "cost_usd": 0.20172679999999998,
+    "text": "photo_3.jpg shows a black-and-white striped zebra in profile against golden grassland, while the other four are birds (owl, penguin, bald eagle, macaw).\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 46.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.00036
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 1752,
+      "cost_usd": 0.20136679999999998
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/odd_one_out/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25678,
+    "output_tokens": 724,
+    "thinking_tokens": 32,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0681708,
+    "text": "Photo_3.jpg is the odd one out. It shows the body of a violin or cello, with f-holes, strings and a bridge, and the other five show flowers: a sunflower, a water lily, a poppy, a dahlia and a rose.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 13.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003624
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 724,
+      "cost_usd": 0.06780839999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25636,
+    "output_tokens": 686,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.06746429999999999,
+    "text": "photo_3.jpg is a close-up of a violin's body, with f-holes, strings and a bridge. The other five show flowers: a sunflower, a water lily, a poppy, a dahlia and a rose.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 13.04,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 18,
+      "cost_usd": 0.0001766
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 686,
+      "cost_usd": 0.06728769999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/odd_one_out/claude-opus-5-5": [
+   {
+    "input_tokens": 25374,
+    "output_tokens": 490,
+    "thinking_tokens": 45,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.1289062,
+    "text": "Photo 3 is the odd one out: it's a close-up of a stringed instrument's wooden body, with its f-holes, strings and bridge. The other five are flowers: a sunflower (1), a water lily (2), a California poppy (4), a dahlia (5) and a rose (6).\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 14.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003624
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 490,
+      "cost_usd": 0.1285438
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25628,
+    "output_tokens": 721,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.1283432,
+    "text": "I opened all six photos. photo_3.jpg is the odd one out because it's a close-up of a violin or cello body, with f-holes, strings and a bridge, while the other five are flowers: a sunflower, a water lily, a California poppy, a pink dahlia and a red rose.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 14.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003624
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 721,
+      "cost_usd": 0.1279808
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/odd_one_out/claude-fable-5-2": [
+   {
+    "input_tokens": 25626,
+    "output_tokens": 704,
+    "thinking_tokens": 36,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.2681508,
+    "text": "photo_3.jpg shows a close-up of a violin (strings, bridge and f-holes), while the other five show flowers: a sunflower, a water lily, a poppy, a dahlia and a rose.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003624
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 704,
+      "cost_usd": 0.26778840000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25691,
+    "output_tokens": 740,
+    "thinking_tokens": 55,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.2555576,
+    "text": "photo_3.jpg is a close-up of a violin-family string instrument (strings, bridge and f-holes), while the other five are flowers: a sunflower, a water lily, a poppy, a dahlia and a rose.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.37,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003624
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 740,
+      "cost_usd": 0.2551952
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/odd_one_out/claude-haiku-5-5": [
+   {
+    "input_tokens": 29745,
+    "output_tokens": 1483,
+    "thinking_tokens": 179,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.00308106,
+    "text": "The odd one out is photo_3.jpg: it shows a violin's body, f-holes and strings, while the other five show flowers (sunflower, water lily, California poppy, dahlia and rose).\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1502,
+      "cost_usd": 0.00308106
+     }
+    },
+    "files": [
+     "sheet1.png",
+     "sheet2.png",
+     "sheet3.png",
+     "sheet4.png",
+     "sheet5.png",
+     "sheet6.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29817,
+    "output_tokens": 1542,
+    "thinking_tokens": 231,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.0031253900000000005,
+    "text": "The odd one out is photo_3.jpg: it shows the body and strings of a violin, while the other five show flowers (sunflower, water lily, poppy, dahlia and rose).\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.33,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1580,
+      "cost_usd": 0.0031253900000000005
+     }
+    },
+    "files": [
+     "sheet1.png",
+     "sheet2.png",
+     "sheet3.png",
+     "sheet4.png",
+     "sheet5.png",
+     "sheet6.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_8ball/claude-sonnet-5-5": [
+   {
+    "input_tokens": 25673,
+    "output_tokens": 672,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0674232,
+    "text": "Photo_3.jpg shows a glossy black ball with a white circle that has the number 8 on it, which is a pool eight ball.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00017820000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 672,
+      "cost_usd": 0.067245
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25665,
+    "output_tokens": 665,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0636732,
+    "text": "photo_3.jpg shows a glossy black ball with a white circle on it that has the number 8 inside.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.74,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 18,
+      "cost_usd": 0.0001767
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 665,
+      "cost_usd": 0.0634965
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_8ball/claude-opus-5-5": [
+   {
+    "input_tokens": 25325,
+    "output_tokens": 435,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.1202908,
+    "text": "I opened all six photos, and photo_3.jpg is the only one with a glossy black pool ball and a white circle showing the number 8; the others are a golf ball, a tennis ball, a basketball, a soccer ball, and a bowling ball with pins.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.08,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 34,
+      "cost_usd": 0.0003604
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 435,
+      "cost_usd": 0.11993039999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 33825,
+    "output_tokens": 818,
+    "thinking_tokens": 33,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.1404625,
+    "text": "The black pool ball is in photo_3.jpg: it shows a glossy black ball with a white circle on it and a black number 8 inside. The other five photos show a golf ball, a tennis ball, a basketball, a soccer ball, and a bowling ball with pins.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 20.47,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 216,
+      "cost_usd": 0.00027570000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 818,
+      "cost_usd": 0.1401868
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_8ball/claude-haiku-5-5": [
+   {
+    "input_tokens": 29622,
+    "output_tokens": 1358,
+    "thinking_tokens": 62,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.0030061700000000003,
+    "text": "The black ball with the white 8 disc is in photo_3.jpg; it is the only one of the six that shows a pool ball, and the \"8\" is clearly visible on it.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.43,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1375,
+      "cost_usd": 0.0030061700000000003
+     }
+    },
+    "files": [
+     "sheet1.png",
+     "sheet2.png",
+     "sheet3.png",
+     "sheet4.png",
+     "sheet5.png",
+     "sheet6.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29835,
+    "output_tokens": 1500,
+    "thinking_tokens": 199,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.0030997200000000003,
+    "text": "The black ball with a white \"8\" is on the 3rd sheet, which is photo_3.jpg. The other five show a golf ball, a tennis ball, a basketball, a soccer ball, and a bowling ball with no number.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.41,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1534,
+      "cost_usd": 0.0030997200000000003
+     }
+    },
+    "files": [
+     "sheet1.png",
+     "sheet2.png",
+     "sheet3.png",
+     "sheet4.png",
+     "sheet5.png",
+     "sheet6.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/find_8ball/claude-fable-5-2": [
+   {
+    "input_tokens": 25651,
+    "output_tokens": 686,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.2672985,
+    "text": "photo_3.jpg shows a glossy black ball with a white circle containing the number 8, whereas the others are a golf ball, tennis ball, basketball, soccer ball and a bowling ball with pins.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.89,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001777
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 686,
+      "cost_usd": 0.2671208
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 25629,
+    "output_tokens": 681,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.2522352,
+    "text": "photo_3.jpg shows a glossy black ball with a white circle containing the number 8, whereas the others are a golf ball, tennis ball, basketball, soccer ball, and a bowling ball with pins.\n\nFINAL: photo_3.jpg",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 34,
+      "cost_usd": 0.0003604
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 681,
+      "cost_usd": 0.25187479999999995
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_cuts/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15798,
+    "output_tokens": 108,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0225936,
+    "text": "The `cuts` command found new shots starting at frames 8, 13 and 21, so there are three cuts.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003599
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 108,
+      "cost_usd": 0.0222337
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15814,
+    "output_tokens": 111,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.018904200000000003,
+    "text": "The `cuts` command reports new shots starting at frames 8, 13 and 21, so there are 3 cuts.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.03,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001762
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 111,
+      "cost_usd": 0.018728
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_cuts/claude-haiku-5-5": [
+   {
+    "input_tokens": 16405,
+    "output_tokens": 482,
+    "thinking_tokens": 181,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00147347,
+    "text": "There are 3 cuts: the diff spikes at frames 8, 13 and 21 (about 100, 97 and 78, against a median of about 8), and the `cuts` command reports the same frames as shot starts. The gentler rise over frames 14\u201320 is continuous motion within a shot, not a cut.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.3,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 504,
+      "cost_usd": 0.00147347
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16572,
+    "output_tokens": 505,
+    "thinking_tokens": 115,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.0016910800000000002,
+    "text": "There are 3 cuts, at frames 8, 13 and 21. Each one is a single frame with a change of 78 to 103, against a typical change of about 8, and the frame-to-frame changes in between stay in the normal range, so there are no pops or glitches that would be mistaken for cuts.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 527,
+      "cost_usd": 0.0016910800000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_cuts/claude-opus-5-5": [
+   {
+    "input_tokens": 15804,
+    "output_tokens": 145,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.045591900000000005,
+    "text": "I counted 3 cuts: the `cuts` measurement shows new shots starting at frames 8, 13 and 21, so the clip has four shots. I took this straight from the tool's output and didn't check the frames by eye.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003599
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 145,
+      "cost_usd": 0.045232
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15768,
+    "output_tokens": 122,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.037862900000000005,
+    "text": "I ran the `cuts` command, and it found three new shots starting at frames 8, 13 and 21, so the video changes from one shot to the next three times.\n\nFINAL: 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003599
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 122,
+      "cost_usd": 0.037503
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_third_shot/claude-haiku-5-5": [
+   {
+    "input_tokens": 15909,
+    "output_tokens": 261,
+    "thinking_tokens": 93,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00151784,
+    "text": "The `cuts` output lists new shots starting at frames 8, 13 and 21. Frame 1 opens the first shot, so frame 8 starts the second and frame 13 starts the third.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 449,
+      "cost_usd": 0.00151784
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15906,
+    "output_tokens": 251,
+    "thinking_tokens": 88,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00143031,
+    "text": "The `cuts` output lists new shots starting at frames 8, 13 and 21, and frame 1 opens the first shot, so the third shot begins at frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.82,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 274,
+      "cost_usd": 0.00143031
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_cuts/claude-fable-5-2": [
+   {
+    "input_tokens": 15819,
+    "output_tokens": 147,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0889306,
+    "text": "The cut detector finds new shots starting at frames 8, 13 and 21, so the clip's four shots are separated by three cuts.\n\nFINAL: 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.43,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001762
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 147,
+      "cost_usd": 0.0887544
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15809,
+    "output_tokens": 150,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.08915379999999999,
+    "text": "The `cuts` measurement reports new shots starting at frames 8, 13 and 21, so the clip has four shots joined by three cuts.\n\nFINAL: 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.97,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 43,
+      "cost_usd": 0.00036040000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 150,
+      "cost_usd": 0.0887934
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_third_shot/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15774,
+    "output_tokens": 134,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.022725699999999998,
+    "text": "The cuts command reports new shots starting at frames 8, 13 and 21. Frame 1 starts the first shot, so the second shot starts at frame 8 and the third at frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.46,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-sonnet-5-5": {
+      "output_tokens": 134,
+      "cost_usd": 0.0224445
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 233,
+      "cost_usd": 0.0002812
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15772,
+    "output_tokens": 137,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.022831399999999998,
+    "text": "The `cuts` command lists new shots starting at frames 8, 13 and 21. Frame 1 starts the first shot and frame 8 starts the second, so the third shot starts at frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.00036100000000000005
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 137,
+      "cost_usd": 0.022470399999999998
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_third_shot/claude-opus-5-5": [
+   {
+    "input_tokens": 15766,
+    "output_tokens": 148,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0454799,
+    "text": "The third shot starts at frame 13: the `cuts` tool finds new shots beginning at frames 8, 13 and 21, so frames 1\u20137 are the first shot, 8\u201312 the second, and 13 is where the third begins.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-opus-5-5": {
+      "output_tokens": 148,
+      "cost_usd": 0.045136199999999994
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 358,
+      "cost_usd": 0.0003437
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15768,
+    "output_tokens": 152,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0385988,
+    "text": "The third shot starts at frame 13: the `cuts` command found new shots beginning at frames 8, 13 and 21, so shot 1 is frames 1\u20137, shot 2 is frames 8\u201312 and shot 3 begins at 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.64,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-opus-5-5": {
+      "output_tokens": 152,
+      "cost_usd": 0.038142
+     },
+     "claude-haiku-5-5": {
+      "output_tokens": 238,
+      "cost_usd": 0.00045680000000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_real_tool/montage_third_shot/claude-fable-5-2": [
+   {
+    "input_tokens": 15796,
+    "output_tokens": 165,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.08947220000000002,
+    "text": "The `cuts` measurement shows new shots starting at frames 8, 13 and 21, so the first shot begins at frame 1, the second at frame 8, and the third at frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.68,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00017620000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 165,
+      "cost_usd": 0.08929600000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15832,
+    "output_tokens": 161,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0754422,
+    "text": "The cut detector reports new shots starting at frames 8, 13 and 21, so the first shot begins at frame 1, the second at frame 8, and the third at frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 46,
+      "cost_usd": 0.00036100000000000005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 161,
+      "cost_usd": 0.0750812
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ]
+ }
+}

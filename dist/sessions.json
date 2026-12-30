@@ -1,0 +1,31 @@
+[
+  {
+    "session": "Orchestrator",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "window": 100000,
+    "basis": "measured"
+  },
+  {
+    "session": "Engineering, 3D, media, or any mix",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "window": 100000,
+    "basis": "measured"
+  },
+  {
+    "session": "Roleplay",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "window": "default",
+    "basis": "measured on panel scores; provisional on taste"
+  },
+  {
+    "session": "Fiction write-up",
+    "model": "claude-opus-5-5",
+    "label": "Opus 5.5 or Sonnet 5.5",
+    "effort": "low",
+    "window": "default",
+    "basis": "provisional"
+  }
+]

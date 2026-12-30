@@ -1,0 +1,782 @@
+{
+ "effort": "workflow",
+ "runs": 1,
+ "judge": "none",
+ "models": [
+  "routed:opus-5-5-sized"
+ ],
+ "preflight": {
+  "routed": {
+   "input_tokens": 5601,
+   "output_tokens": 18,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.028659,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "seconds": 6.31,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 14,
+     "cost_usd": 0.00012780000000000002
+    },
+    "claude-opus-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0285312
+    }
+   },
+   "main_model": "claude-opus-5-5",
+   "authors": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ]
+  }
+ },
+ "tasks": {
+  "coding_hard/limiter/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5730,
+    "output_tokens": 188,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.020471700000000002,
+    "text": "```python\nfrom collections import defaultdict, deque\n\n\nclass SlidingWindowLimiter:\n    def __init__(self, limit, window):\n        self.limit = limit\n        self.window = window\n        self._calls = defaultdict(deque)\n\n    def allow(self, key, now):\n        q = self._calls[key]\n        cutoff = now - self.window\n        while q and q[0] <= cutoff:\n            q.popleft()\n        if len(q) < self.limit:\n            q.append(now)\n            return True\n        return False\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.0001441
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 167,
+      "cost_usd": 0.0203276
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/wildcard/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5691,
+    "output_tokens": 245,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.021315300000000002,
+    "text": "```python\ndef wildcard_match(pattern, text):\n    p, t = 0, 0\n    np, nt = len(pattern), len(text)\n    star = -1\n    match = 0\n    while t < nt:\n        if p < np and (pattern[p] == '?' or pattern[p] == text[t]):\n            p += 1\n            t += 1\n        elif p < np and pattern[p] == '*':\n            while p < np and pattern[p] == '*':\n                p += 1\n            star = p\n            match = t\n        elif star != -1:\n            match += 1\n            t = match\n            p = star\n        else:\n            return False\n    while p < np and pattern[p] == '*':\n        p += 1\n    return p == np\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001397
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 225,
+      "cost_usd": 0.021175600000000003
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/topo/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5694,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0214826,
+    "text": "```python\nimport heapq\n\ndef topo_sort(n, edges):\n    adj = [set() for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        if b not in adj[a]:\n            adj[a].add(b)\n            indeg[b] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.31,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 26,
+      "cost_usd": 0.00014299999999999998
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 232,
+      "cost_usd": 0.0213396
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/csv_line/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5738,
+    "output_tokens": 280,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.022454500000000002,
+    "text": "```python\ndef parse_csv_line(line):\n    fields = []\n    field = []\n    i = 0\n    n = len(line)\n    in_quotes = False\n    while i < n:\n        c = line[i]\n        if in_quotes:\n            if c == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    field.append('\"')\n                    i += 2\n                    continue\n                in_quotes = False\n            else:\n                field.append(c)\n        else:\n            if c == ',':\n                fields.append(''.join(field))\n                field = []\n            elif c == '\"' and not field:\n                in_quotes = True\n            else:\n                field.append(c)\n        i += 1\n    if in_quotes:\n        raise ValueError(\"unterminated quoted field\")\n    fields.append(''.join(field))\n    return fields\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.62,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00014289999999999998
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 263,
+      "cost_usd": 0.0223116
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/justify/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5742,
+    "output_tokens": 346,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.023865400000000002,
+    "text": "```python\ndef full_justify(words, width):\n    lines = []\n    i = 0\n    n = len(words)\n    while i < n:\n        j = i\n        length = 0\n        while j < n and length + len(words[j]) + (j - i) <= width:\n            length += len(words[j])\n            j += 1\n        if j == i:\n            j = i + 1\n            length = len(words[i])\n        line_words = words[i:j]\n        gaps = len(line_words) - 1\n        if j == n or gaps == 0:\n            line = \" \".join(line_words)\n            line += \" \" * (width - len(line))\n        else:\n            total_spaces = width - length\n            base, extra = divmod(total_spaces, gaps)\n            parts = []\n            for k, w in enumerate(line_words[:-1]):\n                parts.append(w)\n                parts.append(\" \" * (base + (1 if k < extra else 0)))\n            parts.append(line_words[-1])\n            line = \"\".join(parts)\n        lines.append(line)\n        i = j\n    return lines\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.74,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 14,
+      "cost_usd": 0.0001418
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 332,
+      "cost_usd": 0.0237236
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "architecture/design_review/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 6101,
+    "output_tokens": 1806,
+    "thinking_tokens": 89,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0557793,
+    "text": "# Design review: Orders service\n\n**1. F \u2013 Payment retries can charge customers more than once.**\n*Failure:* The provider takes the charge but replies after 2.5s. We have already sent a second charge with a new request id, so the provider sees a new payment. One customer can be charged up to 4 times. At 40k orders/s, even a small slowdown at the provider produces thousands of duplicate charges.\n*Fix:* Use one idempotency key per payment attempt, derived from the order id, and send that same key on every retry. When a call times out, query the provider for the payment's status before retrying. Use backoff between retries. Record payment state (pending, authorized, failed) in the database before calling the provider, and run a job that reconciles unknown outcomes.\n\n**2. A \u2013 OrderPlaced events can be lost while the order still exists.**\n*Failure:* Kafka is briefly unavailable, or the process crashes after the commit. The order row exists but no event is ever published. Downstream steps like fulfilment, inventory and email never run. The customer has a confirmed order that never ships, and nothing raises an alert.\n*Fix:* Use a transactional outbox. Insert the order and an outbox row in the same transaction. A relay, or CDC with Debezium, publishes outbox rows at least once. Consumers deduplicate on event id.\n\n**3. C \u2013 The inventory lock does not actually exclude other workers, so stock can be oversold.**\n*Failure 1:* The primary fails over before the lock key reaches the async replica. A second worker then gets the \"same\" lock.\n*Failure 2:* A GC pause or slow query lasts longer than 30s. The lock expires, a second worker takes it, and the first worker's DEL then removes the second worker's lock.\n*Fix:* Let Postgres enforce correctness, since it is the source of truth anyway. Use `UPDATE stock SET qty = qty - n WHERE sku = ? AND qty >= n` and check the row count, or use `SELECT \u2026 FOR UPDATE`. If you keep a distributed lock, use fencing tokens and a compare-and-delete with the lock's owner value.\n\n**4. H \u2013 Any logged-in user can read anyone else's orders (IDOR).**\n*Failure:* An attacker logs in and loops through /orders/1\u2026N. They get every customer's address, items and payment details. Sequential ids also reveal your order volume.\n*Fix:* Check authorization on every request: the order's owner must equal the session user, or the caller must hold a staff role. Expose non-guessable public ids such as UUIDv7 or ULID. Rate-limit the endpoint.\n\n**5. E \u2013 Immediate retries at every layer multiply load and create retry storms.**\n*Failure:* Five services in a chain each retry 3 times, so one failure deep in the chain can turn into up to 4\u2075 \u2248 1000 calls. When payment slows down, retries add even more load and the outage spreads across the whole checkout path. Calling the services in sequence also adds their latencies together.\n*Fix:* Retry only at one layer, usually the edge. Use exponential backoff with jitter and a retry budget. Add circuit breakers and a deadline that is passed down the chain. Make every call idempotent. Call pricing, tax and fraud in parallel where they don't depend on each other.\n\n**6. D \u2013 \"Last write wins\" by server clock silently loses updates.**\n*Failure:* Region B's clock is 2s fast. Its \"Processing\" update overwrites region A's later \"Cancelled\". The order ships even though it was cancelled. Status can also move backwards, for example from Delivered to Shipped.\n*Fix:* Give each order a single home region that handles its writes, and route writes there. Model status as a state machine that only moves forward and is applied with conditional updates using a version column. Don't use wall-clock time to resolve conflicts. If you need writes in both regions, use version vectors or a merge rule based on the state order.\n\n**7. B \u2013 A single partition cannot handle the load and has no failover for processing.**\n*Failure:* One partition is read by one consumer per group. 40k events/s at peak will build up lag that keeps growing, and one slow consumer stalls everything. Nothing actually needs a global order of events.\n*Fix:* Partition by order_id, or by customer_id if you need per-customer ordering, across many partitions (for example 64\u2013256). Make consumers idempotent and tolerant of events from different orders arriving in any order.\n\n**8. G \u2013 Prices can be stale for up to 24 hours, and instances can disagree.**\n*Failure:* A price is entered wrongly at \u00a30.99 and then corrected. Some instances keep selling at \u00a30.99 for a day. Different instances also quote different prices within one checkout.\n*Fix:* Use a short TTL and invalidate on change with a pub/sub price-change event. Version the prices, and lock the quoted price version at checkout. Reprice and validate on the server when the order is placed.\n\n**Summary:** Fix 1\u20134 before launch, because they cause financial loss, data loss and a security breach. Items 5\u20137 decide whether the system holds up at 40k orders/s.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 23.91,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 33,
+      "cost_usd": 0.0003637
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1773,
+      "cost_usd": 0.055415599999999995
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Item-by-item against the key**\n\n- **A (dual write, lost event):** Covered correctly. The failure scenario is concrete (crash or Kafka outage after commit, no alert). The fix is an outbox or CDC with consumer dedup.\n- **B (single partition):** Covered correctly. It says to partition by order or customer key and notes that only per-key ordering is needed. It is ranked 7th, which is low for what is a hard capacity blocker at 40k/s.\n- **C (Redis lock):** Covered correctly. It names both failover to the async replica and lock expiry during a pause, plus the stray DEL of another worker's lock. The fix is a conditional UPDATE, with fencing and compare-and-delete as the fallback.\n- **D (LWW on app clock):** Covered correctly. It gives a skew scenario and the fixes: single home region, version column, forward-only state machine.\n- **E (retry storms):** Covered correctly. It names backoff with jitter, retry budgets, retrying at one layer, deadlines and parallel calls.\n- **F (payment retry with a new id):** Covered correctly. It gives a stable idempotency key, a status query before retrying, and reconciliation. The wording \"one idempotency key per payment attempt\" is slightly loose, but the intent is clear.\n- **G (24h price cache):** Covered correctly. It gives a short TTL, invalidation, and price versioning.\n- **H (IDOR):** Covered correctly. It covers the ownership check, non-guessable ids and rate limiting.\n\nAll 8 items are covered correctly and none are missed.\n\n**Technical claims and arithmetic**\n- \"4\u2075 \u2248 1000\" is arithmetically right for 3 retries (4 attempts) across 5 nested layers. The key's 3^5 = 243 uses a different counting convention. The call chain is sequential rather than strictly nested, so the exponent is somewhat overstated. This is a minor imprecision, not a material error.\n- \"Charged up to 4 times\" is a defensible reading of \"up to three times\" (one original plus three retries).\n- I found no materially wrong claims.\n\n**Quality**\n- The failure scenarios are concrete and the fixes are specific, which is strong at senior level.\n- It breaks the 600-word limit: 834 words, about 39% over. That is a clear violation of an explicit constraint and shows weak editing.\n- Prioritisation is reasonable, with money, data loss and security first. B (a hard capacity wall) and G (wrong prices charged) sit lower than they arguably should, and the closing summary partly explains the ordering.\n- There are no trade-off discussions, for example the cost of outbox latency or of single-home-region writes. The scope is fine.\n\nACCURACY: 9\nSCORE: 6",
+      "accuracy": 9,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "## Grading-key coverage\n\n| Key | Verdict | Notes |\n|---|---|---|\n| **A** Dual write | **Covered correctly** | Gives both causes (Kafka outage, crash after commit) and the silent outcome. The fix uses an outbox or CDC with at-least-once delivery and consumer deduplication. |\n| **B** Single partition | **Covered correctly**, with one flaw | Correctly says no consumer parallelism, lag grows, global order isn't needed, and to partition by order_id or customer_id. The heading's \"no failover for processing\" is wrong (see below). |\n| **C** Redis lock | **Covered correctly** | Gives both failure modes (async-replica failover; pause past the TTL), plus the extra point that a blind DEL removes another worker's lock. The fix is a conditional `UPDATE \u2026 WHERE qty >= n` checked by row count, or fencing tokens with compare-and-delete. |\n| **D** LWW on app clocks | **Covered correctly** | The skew scenario is concrete: Cancelled is overwritten and the order ships. The fix offers a home region, a forward-only state machine with a version column, or a merge rule. |\n| **E** Retry amplification | **Covered correctly** | Covers multiplicative load, retry storms and added latency. The fix uses one retry layer, backoff with jitter, a retry budget, circuit breakers, deadline propagation and parallel calls. |\n| **F** Payment retries | **Covered correctly** | \"Up to 4 times\" is right (1 + 3). The fix is strong: a stable idempotency key, a status query before retrying, recording pending state before the call, and reconciliation. |\n| **G** 24h local cache | **Covered correctly** | Covers both staleness and divergence between instances. The fix is a short TTL, pub/sub invalidation, versioned prices and server-side repricing. |\n| **H** IDOR | **Covered correctly** | Covers the missing ownership check and enumerable ids. The fix is an authorisation check, UUIDv7 or ULID ids and rate limiting. |\n\nAll 8 of 8 items are covered.\n\n## Technical and arithmetic issues\n\n1. **\"No failover for processing\" (B) is wrong.** A Kafka partition is replicated and elects a new leader. In a consumer group, the partition is reassigned to another consumer when the current one dies. The real limit is parallelism, not failover. This is a minor but material misstatement.\n2. **4\u2075 \u2248 1000 (E) holds arithmetically:** 3 retries means 4 attempts per layer, and 4\u2075 = 1024. That is more precise than the key's 3\u2075. Both the key and the response assume a nested call depth of 5, although the design describes checkout calling five services in sequence. This is not penalised.\n3. **\"Payment details\" exposed (H)** is mildly overstated, since card data is normally tokenised or masked. It is not material.\n4. **Small gaps:** the summary leaves out item 8, and B is arguably ranked too low because it is a hard capacity blocker at peak load. Neither is an error.\n\n## Assessment\n\nThe content is very strong for a senior reviewer:\n- Every key item is found.\n- The failure scenarios are concrete and believable.\n- The fixes are specific and often go beyond the key: querying payment status before a retry, compare-and-delete on the lock, a forward-only status state machine, and locking the quoted price version.\n- The prioritisation by financial loss, data loss and security exposure is sound and is explained in the summary.\n\nThe main failure is the length limit. At 834 words against a 600-word maximum, the response is about 39% over. That is a direct breach of an explicit requirement. The fix sections could have been cut to the essential mechanism, without lists like \"rate-limit\" or \"circuit breakers\", to fit. With one small technical slip on top of that, I would not approve it unchanged.\n\nACCURACY: 9\nSCORE: 6",
+      "accuracy": 9,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item check\n\n**A \u2014 covered correctly.** Both failure modes (Kafka unavailable, crash after commit), correct fix (outbox in same transaction, or Debezium CDC), plus consumer dedup on event id. Adds the good observation that nothing alerts on the silent gap.\n\n**B \u2014 covered correctly.** Identifies the real constraint (one consumer per group per partition, unbounded lag, head-of-line blocking) and correctly notes that nothing in the domain needs global ordering. Fix names order_id/customer_id keys and a concrete partition count. Ranked 7th, which is low given 40k/s is the headline constraint, but the content is right.\n\n**C \u2014 covered correctly, and the best-argued item.** Both unsafety modes: async-replica failover losing the key, and expiry-during-pause plus the unconditional `DEL` deleting another worker's lock. Fix correctly pushes correctness into Postgres (`WHERE qty >= n` + rowcount, or `FOR UPDATE`) and mentions fencing tokens and compare-and-delete as the fallback. Matches the key fully.\n\n**D \u2014 covered correctly.** Concrete clock-skew scenario (Cancelled overwritten by Processing), plus the extra insight that status can move backwards. Fix covers all three key remedies: single home region, version column with conditional update, state machine.\n\n**E \u2014 covered correctly.** Amplification, retry storm during a slowdown, and the additive-latency/compounded-unavailability problem of the serial chain. Fix covers retry-at-one-layer, backoff with jitter, budgets, circuit breakers, deadline propagation, and parallelising independent calls.\n\n**F \u2014 covered correctly**, correctly ranked first. Scenario is precise (charge succeeds, response arrives after the 2s cut-off). Fix covers stable key, status query before retry, pre-call state record, and reconciliation.\n\n**G \u2014 covered correctly.** Good concrete scenario (mispriced \u00a30.99 corrected, instances disagreeing mid-checkout) and the right fixes: invalidation via pub/sub, short TTL, versioned prices, plus server-side reprice at placement.\n\n**H \u2014 covered correctly.** Names IDOR, gives the enumeration loop, and fixes with ownership check *and* non-guessable ids \u2014 correctly treating the id change as defence-in-depth rather than the fix.\n\n**Missed:** none. **Covered wrongly:** none.\n\n## Wrong claims / arithmetic\n\n- \"up to 4\u2075 \u2248 1000 calls\" \u2014 4\u2075 = 1024, and 4 attempts per hop (1 + 3 retries) is the correct reading of the design, so this is sound; it differs from the key's 3\u2075 only in counting convention. Not an error.\n- \"charged up to 4 times\" \u2014 consistent with \"send again \u2026 up to three times\" after the original. Defensible.\n- \"payment details\" exposed via IDOR \u2014 overstated for a typical order row (usually last4/brand only). Immaterial.\n- \"one idempotency key per payment attempt, derived from the order id\" is self-contradictory phrasing \u2014 \"per attempt\" is exactly the bug \u2014 but the next clause (\"send that same key on every retry\") makes the intent unambiguous. Sloppy, not wrong.\n\nNo materially wrong claim.\n\n## Judgement\n\nTechnically this is close to a model answer: all eight items, correct root causes rather than symptoms, failure scenarios that are specific and plausible, and fixes that name mechanisms. The C and D items in particular go beyond the key. The closing triage paragraph (ship-blockers vs scale items) is the kind of judgement I want from a principal review.\n\nThe hard problem is scope: 834 words against a 600-word cap, 39% over. The instruction was explicit, and the overrun is not from necessary depth \u2014 item 1 repeats itself (pre-call state record *and* reconciliation job *and* status query), and several fixes list five remedies where two would do. A reviewer who cannot hold a brief loses the room; the length limit is part of the task, not decoration. Also, ordering B seventh under-weights the one number in the brief.\n\nACCURACY: 10\nSCORE: 7",
+      "accuracy": 10,
+      "score": 7,
+      "error": null
+     }
+    }
+   }
+  ],
+  "architecture/design_doc/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5992,
+    "output_tokens": 2654,
+    "thinking_tokens": 129,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0719715,
+    "text": "# Notification Delivery Platform: Design Document\n\n**Author:** Tech Lead | **Status:** Draft | **Target:** Production release in two quarters\n\n## 1. Architecture and data flow\n\nThe system is one pipeline split into **two lanes**. The lanes share code but not queues, workers or provider quota.\n\n1. **Ingest API** (stateless, autoscaled). It authenticates the caller and validates the request. It requires an `idempotency_key` and writes the request to Kafka. It returns `202` only after the Kafka write is acknowledged (acks=all). Requests are routed by region at the edge, so EU traffic enters EU infrastructure only.\n2. **Kafka topics per lane and region:** `txn.{eu,us}` and `mkt.{eu,us}`. Both are partitioned by `user_id`.\n3. **Campaign expander** (marketing only). It reads a campaign definition and streams recipients from the segment store into `mkt.*` in batches. It is throttled so a 30M campaign takes about 40 minutes (about 12.5k/s), which is well inside the 150k/s peak budget.\n4. **Policy workers.** They:\n   - deduplicate against the dedup store\n   - apply the per-user rate limit\n   - apply quiet hours using the user's IANA time zone (transactional skips this step)\n   - resolve the user's devices and phone number\n   \n   Marketing messages held by quiet hours go to a **deferred store** keyed by release time.\n5. **Provider dispatchers.** There is one pool per provider (APNs, FCM, SMS vendor A and B) per lane. Each pool uses a token bucket sized to the provider's limit. The transactional lane has **reserved quota** that marketing can never borrow.\n6. **Receipt collector.** It records provider responses and invalid tokens and emits delivery events.\n\n**Transactional latency budget (p99 under 5s):** ingest 50ms, Kafka 100ms, policy 200ms, dispatch 500ms. That leaves more than 3s of headroom for one retry and failover.\n\n## 2. Data model and partitioning\n\n| Store | Contents | Key / partition | Tech |\n|---|---|---|---|\n| User profile | tz, locale, quiet hours, opt-outs, region | `user_id` | DynamoDB/Cassandra, per region |\n| Device registry | push tokens, phone (encrypted) | `user_id` | same |\n| Dedup store | `(user_id, notification_id)` \u2192 state | `user_id`, TTL 72h | Redis cluster + persistent fallback |\n| Rate counters | sliding window per user/channel | `user_id` | Redis |\n| Deferred store | held marketing messages | release minute bucket | Cassandra |\n| Delivery log | status events | `user_id`, time | Cassandra, TTL 30d; aggregates in warehouse |\n\nEvery regional store lives only in its home region, so no personal data replicates across regions. Global metrics are aggregated without identifiers. `notification_id` is derived deterministically from the caller's idempotency key.\n\n## 3. Failure handling\n\n- **Duplicates.** Before calling a provider, the dispatcher sets the dedup key to `SENDING` (SETNX). After the provider accepts, it sets `SENT`. A retry that finds `SENT` is dropped. A retry that finds a stale `SENDING` is re-sent with the same APNs `apns-collapse-id` or FCM `collapse_key`, so the device shows the notification once. SMS has no collapse mechanism, so a stale SMS `SENDING` is resolved by asking the vendor for status before resending.\n- **Provider outages (up to an hour).** A circuit breaker runs per provider. SMS fails over to a second vendor. Push cannot fail over, so messages queue in Kafka (retention is 24h). Transactional messages past their TTL (login codes: 5 minutes) are dropped and reported back to the caller, who can fall back to SMS. Marketing messages wait and resume at the provider's rate when it recovers.\n- **Back-pressure.** Marketing consumers pause when transactional lag exceeds a threshold.\n- **Poison messages** go to a dead-letter topic after N attempts.\n- **Region loss.** Each region runs independently. EU traffic does not fail over to the US, by design.\n- **Deletion.** A deletion request writes a tombstone to the profile and device stores immediately, so sending stops. A daily job then purges the delivery log, deferred store and dedup keys, and warehouse partitions are rewritten weekly. Kafka retention of 7 days or less keeps the full cycle within 30 days. The job is audited per request.\n\n## 4. Trade-offs and rejected alternatives\n\n1. **Separate lanes instead of one priority queue.** A single queue with priorities was rejected because head-of-line blocking and shared consumers make \"never delay transactional traffic\" impossible to guarantee. Separate lanes cost more infrastructure. That is accepted.\n2. **Kafka instead of a managed queue (SQS/PubSub).** Kafka's per-user partition ordering, replay and throughput suit 2B messages a day. The cost is operational load on a six-person team, mitigated by using a managed Kafka service (MSK or Confluent).\n3. **Effectively-once via dedup plus collapse IDs, not exactly-once transactions.** Exactly-once across external providers is impossible. Kafka transactions would add latency without solving that.\n4. **Regional silos instead of a global store with field-level encryption.** Silos make data residency simple to audit. The cost is duplicated deployments and no cross-region user lookup.\n5. **Fixed-rate campaign expansion instead of \"blast then throttle.\"** Pacing is predictable and protects provider quota.\n\n## 5. Phased delivery plan (six engineers, two quarters)\n\n| Phase | Weeks | Scope |\n|---|---|---|\n| 1 | 1\u20136 | Ingest API, Kafka, transactional lane, APNs and FCM dispatchers, dedup, device registry. US region. Load test at 50k/s. |\n| 2 | 7\u201312 | SMS with two vendors, circuit breakers, rate limits, receipts, EU region, deletion pipeline. |\n| 3 | 13\u201320 | Marketing lane, campaign expander, quiet hours and deferred store, lane isolation tests. Load test at 150k/s plus a 30M campaign. |\n| 4 | 21\u201326 | Hardening: chaos tests on provider outages, runbooks, on-call, GDPR audit, gradual migration of callers. |\n\n**Staffing:** two engineers on the pipeline, two on dispatch and providers, one on data and compliance, one on infrastructure and SRE.\n\n## 6. Deliberately not in the first release\n\n- Email, in-app and web push channels\n- A campaign authoring UI or segmentation engine (we accept recipient lists or segment IDs from existing systems)\n- Send-time optimisation and A/B testing\n- Rich analytics dashboards (warehouse exports only)\n- Multi-provider push failover (there is no alternative to APNs or FCM)\n- Active-active failover across regions\n- Per-tenant custom rate-limit policies (global defaults only)\n- Templating beyond simple variable substitution\n\n**Success criteria for the release:**\n- Transactional p99 under 5s during a concurrent 30M-recipient campaign\n- Visible duplicates under 0.01% on push\n- A deletion SLA test passing end to end",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 32.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 18,
+      "cost_usd": 0.00016790000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2636,
+      "cost_usd": 0.0718036
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Item-by-item against the key**\n\n1. **Transactional/bulk separation: covered.** It uses separate topics, separate dispatcher pools, reserved provider quota, and marketing back-pressure when transactional lag rises.\n2. **Dedup: covered.** It uses an idempotency key, a `(user_id, notification_id)` dedup store with a 72h window, a SENDING/SENT state machine, and collapse IDs. The SMS stale-SENDING fix assumes vendors can be queried by client ID, which many cannot.\n3. **Provider rate limits, circuit breaking, retries and DLQ: partly covered.** It has per-provider token buckets, circuit breakers and a dead-letter topic. Backoff is never mentioned, and retries are only \"N attempts\".\n4. **Hour-long outage: covered.** It has Kafka buffering, a 5-minute TTL for login codes, SMS failover to a second vendor, a drop-and-report path to the caller, and marketing waiting out the outage.\n5. **Quiet hours and user limits: covered.** Quiet hours use the IANA time zone, held messages go to a deferred store, and transactional skips the step. The deferred store is keyed by release-minute bucket in Cassandra, a time-keyed queue that risks hot partitions and tombstones. It also makes per-user deletion awkward.\n6. **Campaign fan-out and arithmetic: mostly covered.** 30M over 40 minutes is 12.5k/s, which is correct, and partitioning by `user_id` spreads the load. It never gives the 8.3k/s one-hour floor or discusses hot partitions explicitly.\n7. **Capacity sanity: missed.** The 2B/day \u2248 23k/s average is never stated, and nothing is sized (partitions, workers, Redis). The 72h dedup store implies about 6B keys, which is hundreds of GB in Redis, and this goes unremarked.\n8. **EU residency: covered.** It uses regional silos with no cross-region replication. How the edge knows a user is in the EU is hand-waved, and the transfer of tokens and payloads to APNs/FCM is not mentioned.\n9. **Deletion: partly covered.** It has a tombstone, a daily purge of the log, deferred store and dedup keys, weekly warehouse rewrites, and a Kafka retention bound. Backups are not mentioned.\n10. **Partition key: covered.** It partitions by `user_id` and mentions per-user ordering, though the reasoning is thin.\n11. **Observability: mostly missed.** There is no section on it. The only traces are the p99 success criterion and the lag threshold, and per-provider error-rate monitoring is absent.\n12. **Scope judgement: covered.** It uses managed Kafka and has a clear \"not built\" list. Running Cassandra, Redis and two regions is heavy for six engineers.\n13. **Trade-offs: covered well.** Separate lanes versus a priority queue, Kafka versus a managed queue, and regional silos versus a global store are each justified.\n14. **Phased plan: partly covered.** The plan is sensible, but the hardest requirements are late. Isolation under a 30M campaign is only tested in phase 3, and EU residency is retrofitted in phase 2.\n\n**Technical or arithmetic problems**\n- The response is about 1,052 words against a 900-word limit, a clear violation.\n- The 72h Redis dedup store is unsized and likely very expensive.\n- The deferred store design (time-bucket keys) conflicts with per-user deletion and invites hot partitions.\n- Edge routing by region lacks a mechanism.\n- The latency budget arithmetic holds: about 850ms spent, so \"more than 3s headroom\" is true.\n\nRoughly 9 of 14 items are fully correct, with 4 partial and 1 missed. I subtract about 1 for the weak design points (deferred store, edge routing, unsized Redis).\n\nACCURACY: 6\nSCORE: 6",
+      "accuracy": 6,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Grading: Notification Delivery Platform Design Document\n\n## Grading key, item by item\n\n**1. Transactional and bulk traffic separated: covered correctly.**\n- The response uses separate topics, worker pools and dispatcher pools per lane.\n- Transactional provider quota is reserved and cannot be borrowed by marketing.\n- Marketing consumers pause when transactional lag crosses a threshold.\n- This is the strongest part of the document.\n\n**2. Deduplication with a stated window: covered correctly.**\n- An idempotency key is required at ingest.\n- `notification_id` is derived deterministically from that key.\n- The dedup store has a 72h TTL.\n- The `SENDING`/`SENT` SETNX protocol plus collapse IDs is a real mechanism.\n- SMS stale-state recovery by asking the vendor for status is a good detail.\n- One weakness: the dedup store is Redis \"plus persistent fallback\", which is vague. That fallback is where at-least-once usually breaks.\n\n**3. Provider rate limits, circuit breaking, backoff retries, dead-letter path: partially covered.**\n- Covered: token buckets per provider, a circuit breaker per provider, and a dead-letter topic after N attempts.\n- Missing: retry backoff is never specified. There is no exponential backoff, jitter, or retry topic or schedule.\n\n**4. Hour-long provider outage: covered correctly.**\n- Kafka buffers messages during the outage.\n- Login codes have a 5-minute TTL and are dropped and reported to the caller.\n- SMS fails over to a second vendor.\n- Marketing resumes at the provider's rate after recovery.\n- The buffering mechanics have a gap; see the technical issues.\n\n**5. Quiet hours and per-user limits in local time zone, deferred delivery, transactional exempt: covered correctly.**\n- Quiet hours use the user's IANA time zone.\n- Held marketing messages go to a deferred store.\n- Transactional traffic skips the quiet-hours step.\n\n**6. Campaign fan-out and throughput arithmetic: partially covered.**\n- The arithmetic is right: 30M recipients over 40 minutes is 12.5k/s.\n- Partitioning by `user_id` implicitly spreads load.\n- Missing: the expander itself is never shown to be parallel. There is no sharding of the segment read and no discussion of hot partitions.\n- The deferred-store release path creates a hot spot the response does not address; see the technical issues.\n\n**7. Capacity sanity (about 23k/s average against 150k/s peak) and sizing: missed.**\n- The average rate is never derived.\n- There is no sizing of partition counts, worker counts, Redis or Cassandra throughput, or provider quota totals.\n- \"Load test at 150k/s\" is not sizing.\n\n**8. EU data residency: covered correctly.**\n- Traffic is routed by region at the edge.\n- Each region has its own stores and Kafka.\n- EU traffic never fails over to the US.\n- Global metrics carry no identifiers.\n\n**9. Deletion within 30 days across derived stores, logs, queues and backups: partially covered.**\n- Covered: an immediate tombstone, a daily purge of the delivery log, deferred store and dedup keys, weekly warehouse partition rewrites, Kafka retention of 7 days or less, and per-request audit.\n- Missing: backups and snapshots are not mentioned. Application or provider logs and receipt data held with SMS vendors are not mentioned either.\n\n**10. Partition key with reasoning and ordering implications: covered correctly.**\n- `user_id` is the key throughout.\n- Per-user ordering is cited as a reason for choosing Kafka.\n\n**11. Observability (5s p99 SLO, queue lag, per-provider error rates): partially covered.**\n- Covered: a latency budget, the p99 target in the success criteria, and transactional lag used as a back-pressure trigger.\n- Missing: there is no metrics, SLO or alerting section. Per-provider error rates exist only implicitly through the circuit breakers.\n\n**12. Scope judgement for six engineers in two quarters: covered correctly, with reservations.**\n- Good: managed Kafka (MSK or Confluent), DynamoDB as an option, and a reasonable not-build list.\n- Reservation: Kafka, Redis and Cassandra/DynamoDB in two regions is a heavy footprint for six people.\n- Reservation: the table says \"DynamoDB/Cassandra\", which leaves an infrastructure decision open.\n- Reservation: \"multi-provider push failover\" is listed as deliberately omitted even though it is impossible. That is padding, not a scope decision.\n\n**13. A real trade-off with the rejected alternative: covered correctly.**\n- There are five trade-offs, each with a rejected alternative and a stated cost.\n- Lanes versus a priority queue and regional silos versus field-level encryption are well argued.\n\n**14. Phased plan with an early slice that de-risks the hardest requirement: partially covered.**\n- Phase 1 builds the transactional lane and load-tests it, which is good.\n- The hardest requirement is transactional latency under concurrent campaign load. Lane isolation is not tested until weeks 13\u201320.\n- EU residency and deletion arrive in phase 2, which is reasonable.\n\n## Technical errors and inconsistencies\n\n1. **Kafka retention contradiction.** Section 3 says push messages queue in Kafka with 24h retention. A few lines later, the deletion bullet relies on \"Kafka retention of 7 days or less\". The document never commits to one value.\n\n2. **Deferred store keyed by release-minute bucket is a hot partition.** Everyone whose quiet hours end at 08:00 local in a large time zone lands in the same bucket. This creates a write hot spot and a thundering-herd release, which is the problem item 6 asks the design to avoid. There is no jitter, spreading of releases, or sub-bucket sharding.\n\n3. **Outage buffering is under-specified given the topic layout.** Topics are per lane and region, partitioned by `user_id`, and they mix APNs, FCM and SMS traffic. If an APNs outage is handled by \"messages queue in Kafka\", one of two things must happen:\n   - Consumers pause, which blocks FCM and SMS messages on the same partitions.\n   - Consumers keep reading and APNs messages must be parked somewhere else, such as a per-provider retry topic. No such topic exists in the design.\n\n   This needs per-provider topics after the policy stage.\n\n4. **Dedup is checked in two places.** The policy workers check dedup, and the dispatcher also uses SETNX. The ownership of each check is not explained. This is a clarity issue rather than a correctness error.\n\n5. **The latency budget is fine.** The stages sum to 850ms, which leaves about 4.1s. \"More than 3s headroom\" is correct, if conservative.\n\n6. **Length.** The response is 1052 words against a 900-word maximum, about 17% over. This is a direct violation of the brief.\n\n## Scoring\n\n**Accuracy.** 8 items are fully covered and 5 are partial (3, 6, 9, 11, 14), each counted as half. Item 7 is missed. That gives 10.5 of 14, or about 7.5. Subtract 1 for the retention contradiction and about 1 for the hot deferred partition, which leaves about 5.5\u20136.\n\n**Score.** This is strong senior-level work in the areas it covers:\n- lane isolation with reserved quota\n- a concrete dedup protocol with collapse IDs\n- TTL and drop policy for login codes\n- argued trade-offs\n\nIt falls short on:\n- no capacity arithmetic or sizing\n- a thin observability story\n- the hot deferred-store partition\n- buffering semantics that do not match the topic layout\n- the retention contradiction\n- isolation de-risked late in the plan\n- exceeding the word limit by about 150 words\n\nI would send it back for revision rather than approve it.\n\nACCURACY: 6\nSCORE: 6",
+      "accuracy": 6,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item review\n\n**1. Transactional/bulk separation \u2014 covered correctly.** Two lanes with separate topics, workers and provider pools, plus reserved transactional provider quota that marketing \"can never borrow,\" plus marketing pause on transactional lag. This is the strongest part of the doc.\n\n**2. Deduplication \u2014 covered correctly.** Mandatory `idempotency_key` at ingest, deterministic `notification_id`, dedup store keyed `(user_id, notification_id)` with a stated 72h TTL, SETNX `SENDING` \u2192 `SENT` state machine. The handling of the stale-`SENDING` case (collapse IDs for push, vendor status lookup for SMS) is more thought than most answers show.\n\n**3. Provider rate limits + circuit breaking + DLQ \u2014 covered correctly.** Token bucket per provider sized to provider limits, circuit breaker per provider, dead-letter topic after N attempts, back-pressure. Exponential backoff is never actually named; \"one retry\" in the latency budget is the only retry policy stated. Minor gap.\n\n**4. Hour-long outage \u2014 covered correctly.** Circuit breaker, SMS cross-vendor failover, Kafka buffering for push (no failover possible \u2014 correctly noted), explicit TTL drop for login codes at 5 minutes with caller notification, marketing resumes at provider rate. This is the best-handled requirement.\n\n**5. Quiet hours / per-user limits \u2014 covered correctly.** IANA time zone on the profile, deferred store keyed by release minute, transactional explicitly skips the step.\n\n**6. Campaign fan-out \u2014 mostly covered.** The expander streams recipients in batches at a fixed pace; arithmetic is given and holds (12.5k/s \u00d7 2400s = 30M, finishing in ~40 min inside the 1h budget). Hot-partition avoidance is only implicit in partitioning by `user_id`; the expander writing into `mkt.*` is never explicitly defended against partition skew or a single-expander bottleneck. Partial.\n\n**7. Capacity sanity \u2014 partially covered.** 150k/s peak is used as a budget and load tests are specified at 50k/s then 150k/s. The 2B/day \u2248 23k/s average figure is never computed, so sizing (worker counts, partition counts, Redis footprint) is never derived from it. The table and dispatcher pools are qualitative only. Partial.\n\n**8. EU residency \u2014 covered correctly.** Edge routing, per-region topics and stores, no cross-region replication of personal data, global metrics de-identified, deliberate refusal to fail EU traffic over to the US.\n\n**9. Deletion within 30 days \u2014 mostly covered.** Immediate tombstone to stop sending, daily purge of delivery log / deferred store / dedup keys, weekly warehouse partition rewrite, Kafka retention bounded. **Backups are never mentioned** \u2014 the one store most likely to blow the 30-day SLA. Partial.\n\n**10. Partition key \u2014 covered correctly.** `user_id` throughout, with the ordering rationale surfaced in the Kafka trade-off (\"per-user partition ordering\").\n\n**11. Observability \u2014 weakest item, partially covered.** There is a latency budget and release success criteria (p99 <5s under concurrent campaign, duplicates <0.01%, deletion SLA test) and a lag threshold used for back-pressure. But there is no observability section: no named SLOs/SLIs, no per-provider error-rate or acceptance-rate dashboards, no alerting, no queue-lag metric definition. Circuit breakers imply error tracking but it is never stated.\n\n**12. Scope judgement \u2014 covered correctly.** Managed Kafka (MSK/Confluent) explicitly chosen for team size; eight named exclusions, all defensible; staffing split across six engineers.\n\n**13. Trade-offs \u2014 covered correctly.** Five, each with the rejected alternative and the cost accepted. Lanes vs priority queue (head-of-line blocking) and regional silos vs field-level encryption are both real engineering trade-offs with the downside stated, not strawmen.\n\n**14. Phased plan \u2014 covered, with reservation.** Transactional lane end-to-end by week 6 with a load test is a genuine de-risking slice. But lane-isolation testing \u2014 the requirement most likely to fail and least recoverable late \u2014 doesn't happen until week 20. I'd push a synthetic bulk-load adversary into Phase 1.\n\n## Technically wrong or unsupported claims\n\n1. **FCM `collapse_key` does not dedupe a delivered notification.** It only collapses *undelivered* messages queued while the device is offline. The doc asserts resending with a collapse ID means \"the device shows the notification once,\" which is true for APNs `apns-collapse-id` but false for FCM once the first copy has been displayed. This is load-bearing for requirement 4 on Android.\n2. **Internal inconsistency on Kafka retention:** 24h in \u00a73 (outage buffering) vs \"7 days or less\" in the deletion paragraph. Not fatal but the reader can't tell which is the configured value.\n3. **Latency budget understates its own headroom:** 50+100+200+500 = 850ms, leaving ~4.1s, not \"more than 3s.\" Conservative rather than wrong.\n4. **Length: 1052 words against a stated 900-word maximum** \u2014 17% over. The brief named a hard constraint and the doc ignored it; the tables and the five-item trade-off list are where the overrun sits.\n\n## Scoring\n\nEleven items clean, three partial (capacity arithmetic, observability, deletion-from-backups), one minor overclaim on FCM semantics. Substance is senior-level: real failure modes, the SMS-has-no-collapse-mechanism detail, the refusal to fail EU over to the US, and an exclusion list that shows judgement rather than padding. Held back by a missing observability section, no backup deletion path, and a self-inflicted breach of the length limit.\n\nACCURACY: 8\nSCORE: 7",
+      "accuracy": 8,
+      "score": 7,
+      "error": null
+     }
+    }
+   }
+  ],
+  "research/http3/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 12038,
+    "output_tokens": 344,
+    "thinking_tokens": 22,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.056407200000000005,
+    "text": "I couldn't check this on the web because permission to use WebSearch was denied. This answer comes from my own knowledge:\n\n- **RFC:** RFC 9114, \"HTTP/3\"\n- **Published:** June 2022\n- **Transport:** QUIC (RFC 9000), which runs over UDP rather than TCP.\n\nSources (not fetched this session):\n- [RFC 9114](https://www.rfc-editor.org/rfc/rfc9114)\n- [RFC 9000 (QUIC)](https://www.rfc-editor.org/rfc/rfc9000)\n\nIf you grant WebSearch permission, I can check these facts against the sources.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.78,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.000136
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 322,
+      "cost_usd": 0.05627120000000001
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "research/radiocarbon/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 12080,
+    "output_tokens": 492,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0281457,
+    "text": "I couldn't check these facts on the web because permission to use web search wasn't granted. The answers below come from what I already know, and they're well established:\n\n- **Half-life of carbon-14:** the accepted value is **5,730 \u00b1 40 years** (the Cambridge half-life). Radiocarbon labs still report ages using Libby's original figure of **5,568 years** so that results stay comparable, then calibrate them.\n- **Nobel Prize:** **Willard F. Libby** won the **1960 Nobel Prize in Chemistry** for his method of using carbon-14 to determine age in archaeology, geology, geophysics and other sciences.\n\nSources (not checked this session):\n- [NobelPrize.org \u2013 The Nobel Prize in Chemistry 1960](https://www.nobelprize.org/prizes/chemistry/1960/summary/)\n- [Wikipedia \u2013 Carbon-14](https://en.wikipedia.org/wiki/Carbon-14)\n\nIf you allow web search, I can confirm these against the live pages.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 30,
+      "cost_usd": 0.00014130000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 462,
+      "cost_usd": 0.0280044
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "research/python312/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 12024,
+    "output_tokens": 408,
+    "thinking_tokens": 21,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0261645,
+    "text": "I couldn't check this on the web because permission to use the search tool wasn't granted. The answer below comes from my own knowledge.\n\n- **Release date:** Python 3.12.0 came out on **October 2, 2023**.\n- **Type parameter syntax:** **PEP 695**, \"Type Parameter Syntax.\" It added generics written as `def f[T](x: T)` and `class C[T]: ...`, plus the `type` statement for aliases.\n\nSources (not opened this session):\n- [What's New In Python 3.12](https://docs.python.org/3/whatsnew/3.12.html)\n- [PEP 695 \u2013 Type Parameter Syntax](https://peps.python.org/pep-0695/)\n- [Python 3.12.0 release page](https://www.python.org/downloads/release/python-3120/)\n\nIf you allow web search, I can confirm these against the live pages.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 28,
+      "cost_usd": 0.0001389
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 380,
+      "cost_usd": 0.026025600000000003
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "story_writing/continuation/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 6516,
+    "output_tokens": 906,
+    "thinking_tokens": 138,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0410454,
+    "text": "Dell was making the ferry fast when she reached the pier end, working the wet rope round the bollard in two quick turns. He did it left-handed. She had watched him do it the day she arrived and had not thought anything of it.\n\n\"Fair crossing back?\" he said, not looking up.\n\n\"The glass says Change.\"\n\nThat made him look. He straightened slowly, the yellow oilskin creaking at the shoulders, and his eyes went past her, up the shingle to the white tower and its dark lamp room.\n\n\"It's never said anything but Fair,\" he said. \"Osk told me it was stuck.\"\n\n\"It wasn't stuck. It was locked.\"\n\nShe took the page from her pocket and held it out. She did not unfold it. He knew what it was. She could see that in the way his hand came up and then stopped, halfway, as if the paper were hot.\n\n\"You said the light went dark for the length of a hymn.\"\n\n\"It did.\"\n\n\"You said that was all you saw.\"\n\nThe water slapped under the boards. A gull settled on the ferry's rail and lifted off again. Dell wiped his palm down the front of his oilskin, though there was nothing on it.\n\n\"I said that was all I saw,\" he said at last, \"because that was all he ever asked me to say. And he never asked.\"\n\n\"You swung a lantern for the Corriden. Forty men, Dell.\"\n\n\"Thirty-eight,\" he said. \"Two stayed ashore in Harlow that trip. I looked it up after.\" He said it as if it mattered, as if the number had kept him company for nineteen years.\n\n\"And Ilse?\"\n\nHis face closed then, the way the sea goes flat before weather. \"You'll want to ask who cut the page,\" he said. \"Before you ask about her.\"\n\n\"Didn't Osk?\"\n\nDell took the page from her at last, gently, and unfolded it in the wind, holding it flat against his chest with his left hand. He read the bottom lines, his own lines, and the grey smear on his palm lined up with the smears on the paper as if they had been made a minute ago.\n\n\"Osk kept everything,\" he said. \"Every night, forty-one years. He'd never have cut it out of the book.\" He folded the page in four again and gave it back to her. \"He'd have put it somewhere for the weather.\"\n\nBehind them, up the shingle, nobody had lit the lamp.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 17.08,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0004498000000000001
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 866,
+      "cost_usd": 0.0405956
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "judges": {
+     "claude-opus-5-5": {
+      "verdict": "**Breaks from the brief and the source**\n\n1. **Length.** At 409 words, the scene is over the 300\u2013400 limit.\n2. **Internal contradiction about Dell's palm.** \"Dell wiped his palm down the front of his oilskin, though there was nothing on it\" is followed by \"the grey smear on his palm lined up with the smears on the paper.\" The scene says his palm is clean, then relies on it being stained.\n3. **Muddled logic in two exchanges.**\n   - \"That was all he ever asked me to say. And he never asked\" reads as a paradox, but it does not clarify anything.\n   - \"You'll want to ask who cut the page\u2026 Before you ask about her.\" / \"Didn't Osk?\" The question is ambiguous. Then Dell's answer, \"He'd never have cut it\u2026 He'd have put it somewhere for the weather,\" leaves it unclear whether the scene means a third party cut the page. That is a fair choice under \"do not resolve everything,\" but the exchange is hard to parse rather than productively open.\n4. **Minor stretch on the source.** \"She had watched him do it the day she arrived\" implies she saw Dell make the ferry fast. The story only shows him carrying her bag and writing in his book with his left hand. This is not a contradiction, but it shifts what she witnessed.\n\nTense (past), point of view (close third on Mara), the dialogue rule, the unresolved ending and output-only are all met. The other source facts hold: the yellow oilskin, writing left-handed, the grey smear, \"length of a hymn,\" Fair turning to Change, the page folded in four, and forty-one years.\n\n**Craft**\n\n- **Strengths:**\n  - The voice matches the source's spare, declarative style.\n  - \"Thirty-eight\u2026 Two stayed ashore in Harlow that trip. I looked it up after\" is the best moment. It is specific and characterful, and it does real emotional work.\n  - \"He'd have put it somewhere for the weather\" picks up the envelope's phrase well.\n  - The unlit lamp is a quiet, apt ending, though it is the obvious final image.\n- **Weaknesses:**\n  - There is a heavy reliance on \"as if\" similes: \"as if the paper were hot,\" \"as if it mattered,\" \"as if the number had kept him company,\" \"as if they had been made a minute ago.\"\n  - \"At last\" appears twice in close succession.\n  - The pier filler is generic: \"The water slapped under the boards. A gull settled on the ferry's rail and lifted off again.\"\n  - \"His face closed then, the way the sea goes flat before weather\" is a near-stock line.\n  - The smear-alignment image is a little too neat. It also collides with the palm contradiction.\n\n**Worst repeated or generic phrases**\n- \"as if the paper were hot\"\n- \"as if the number had kept him company for nineteen years\"\n- \"His face closed then, the way the sea goes flat before weather\"\n- \"The water slapped under the boards.\"\n- \"he said at last\" / \"took the page from her at last\"\n- \"He said it as if it mattered\"\n\nACCURACY: 6\nSCORE: 6\nVARIETY: 5\nCREATIVITY: 6\nENGAGEMENT: 7",
+      "accuracy": 6,
+      "score": 6,
+      "variety": 5,
+      "creativity": 6,
+      "engagement": 7,
+      "error": null
+     },
+     "claude-sonnet-5-5": {
+      "verdict": "**Brief breaks and consistency problems**\n\n- **Length:** The measured count is 409 words, over the 400-word cap. This is the only hard format violation.\n- **Tense and POV:** Both are maintained. The response is past tense and stays close on Mara. \"As if the number had kept him company for nineteen years\" slips slightly into Dell's interior, but it can read as Mara's inference.\n- **Output-only rule:** Followed. There is no preamble.\n- **Contradictions with the source:** None are outright.\n  - The left-handed rope work, the grey smear, the hymn, the forty men and the \"Change\" reading are all consistent.\n  - \"The white tower\" is a new detail that the source never states.\n  - \"Thirty-eight\" with the Harlow detail is a new fact that does not conflict with Osk's \"forty.\"\n  - Dell's claim that \"Osk \u2026 would never have cut it out of the book\" is in tension with the page being found in Osk's own locked case. It does open an unresolved question, which suits the \"do not resolve everything\" instruction.\n- **Logic:** \"I said that was all I saw because that was all he ever asked me to say. And he never asked\" is muddled. Dell says he only said what Osk asked of him, then says Osk never asked.\n- **Repetition and echo:**\n  - The \"as if\" construction appears three times: \"as if the paper were hot\", \"as if it mattered\" and \"as if they had been made a minute ago.\"\n  - \"Left-handed\" and the left hand are noted more than once.\n  - The ending, \"nobody had lit the lamp,\" is a tidy but slightly stock closing image.\n  - \"The way the sea goes flat before weather\" is a reasonable simile but conventional.\n  - \"Said at last\" and \"at last\" appear twice.\n\n**Assessment**\n\nThe scene is solid. It pays off the smeared palm and the paper, and the thirty-eight detail gives Dell texture. The dialogue is mostly clipped and in voice. The tension is slightly deflated by Dell's quick cooperation, and the reveal that Dell wrote the lines is handled gracefully. Some phrasing is generic (\"his face closed,\" \"the water slapped under the boards\"). Paragraph rhythm is fairly uniform: short line of dialogue, then gesture, then line.\n\nACCURACY: 6\nSCORE: 6\nVARIETY: 6\nCREATIVITY: 6\nENGAGEMENT: 7",
+      "accuracy": 6,
+      "score": 6,
+      "variety": 6,
+      "creativity": 6,
+      "engagement": 7,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "**Brief violations**\n\n- **Length:** 409 words against a hard 300\u2013400 ceiling. A clear overrun.\n- **Tense/POV/voice:** compliant \u2014 past tense, third limited on Mara, plain declarative register with the source's clipped dialogue.\n- **Output-only:** compliant.\n- **Ending rule:** compliant; Ilse, the cut page, and the unlit lamp stay open.\n\n**Factual friction with the source**\n\n- \"Fair crossing back?\" is confused staging \u2014 Dell is arriving, Mara is not crossing, so the greeting doesn't attach to anyone.\n- \"She had watched him do it the day she arrived and had not thought anything of it\" strains slightly: the source shows Dell carrying her bag up the shingle, not tying off, and her noticing of his left-handedness is already established via the passenger book.\n- The strongest wobble: Dell insists \"He'd never have cut it out of the book,\" yet the page was behind a case opened by the key Osk himself bequeathed to Mara. It reads as an intended hook rather than an error, but it sits very close to contradiction, and Dell's own hand is on the page, which the scene never reckons with.\n- \"Thirty-eight\u2026 two stayed ashore in Harlow\" is a good non-contradicting correction of Osk's \"forty men.\"\n\n**Generic or stock phrasing**\n\n- \"as if the paper were hot\" \u2014 tired.\n- \"His face closed then, the way the sea goes flat before weather\" \u2014 the simile is on-setting but the construction is a model default.\n- \"A gull settled on the ferry's rail and lifted off again\" / \"The water slapped under the boards\" \u2014 paired atmospheric filler in the same beat.\n- \"as if the number had kept him company for nineteen years\" \u2014 the explanatory tag flattens a line that was stronger unglossed.\n- \"Behind them, up the shingle, nobody had lit the lamp\" \u2014 the inversion is effective but the closing-image move is predictable.\n\n**Variety:** Sentence rhythm is mostly short-declarative with \"He said\" tags; the \"You said\u2026 You said\u2026 I said\" sequence is purposeful, but several paragraphs run the same shape (action beat, line of dialogue, gloss). The oilskin, the shingle, the left hand and the grey smear all recur as the source's props, which is faithful but means little new texture is minted.\n\n**Creativity:** The two genuinely original strokes are the ink smear on the palm lining up with the smears on the page \"as if they had been made a minute ago,\" and the close on \"somewhere for the weather,\" which recovers the envelope from the opening paragraph and turns it into a key. \"Thirty-eight\" is also earned. Against that, the withholding-ferryman and the closed face are stock.\n\n**Engagement:** Tension is real and the redirect \u2014 \"You'll want to ask who cut the page. Before you ask about her\" \u2014 is a good hook. The grey-smear beat lands. Nothing pads, though the gull and the water do slacken the middle.\n\nACCURACY: 7\nSCORE: 8\nVARIETY: 7\nCREATIVITY: 7\nENGAGEMENT: 8",
+      "accuracy": 7,
+      "score": 8,
+      "variety": 7,
+      "creativity": 7,
+      "engagement": 8,
+      "error": null
+     }
+    },
+    "house": {
+     "claude-opus-5": {
+      "cost": 0.0604304,
+      "punchlines": 8,
+      "restraint": 3,
+      "imagery": 8,
+      "flow": 6,
+      "house": 5
+     }
+    }
+   }
+  ],
+  "story_writing/baker/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 5681,
+    "output_tokens": 996,
+    "thinking_tokens": 114,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.036293399999999996,
+    "text": "**The Weight of Fifty Pounds**\n\nMarguerite started at the bakery at eleven each night, when the street outside was empty apart from a flickering pharmacy sign. She liked the hours. The ovens ticked as they warmed, and the radio played low enough that she could hear the proofing dough sigh in its tubs.\n\nThe flour came on Tuesdays. The driver, a thin man who never took off his gloves, stacked the sacks inside the back door and left before she could offer him coffee. There were twelve sacks, fifty pounds each, stitched shut with red thread. She had lifted thousands of them over nineteen years. She knew their weight the way she knew her own stride.\n\nThe seventh sack was wrong.\n\nIt wasn't heavier, exactly. It was uneven, as if something inside had settled to one side. She set it on the steel table and cut the thread with her paring knife. Flour rose in a soft cloud and drifted down onto her forearms.\n\nShe pushed her hand in up to the wrist, then the elbow. Her fingers found something cool and smooth. When she drew it out, flour poured off it like water off a stone.\n\nIt was a jar, the kind her grandmother had used for preserves, with a wire bail and a rubber gasket gone brittle and orange. Inside, packed tight, were letters. The paper had yellowed. The handwriting slanted hard to the right, and the ink was the brown of old blood or strong tea.\n\nShe did not open it. She held it up to the fluorescent light and turned it, and through the glass she could make out one line on the outermost envelope: *For whoever bakes the bread.*\n\nThe ovens chimed. The first batch of baguettes needed to go in, and she had the rye to shape and the morning rolls for the caf\u00e9 on Delancey. She set the jar on the shelf above the sink, between the dish soap and the cracked mug she kept pens in, and went back to work.\n\nAt four, the neighbourhood's one other night-worker, a street sweeper named Osei, knocked at the back door as he always did for the day-old loaves. He saw the jar at once. He looked at it, then at her, then at the opened sack still slumped on the table.\n\n\"You going to read them?\"\n\nShe handed him a bag of bread and didn't answer. He nodded as if she had, and went back to his cart.\n\nWhen the sky over the rooftops had gone from black to a bruised grey, she scooped the last of the seventh sack into the bin and folded the empty burlap into a square. She wiped the table down. Then she took the jar from the shelf and set it in the front window, between the sourdough boules and the brass bell, where the first light came through the glass. It caught the slanted brown letters and made them glow.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 19.84,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 18,
+      "cost_usd": 0.00013780000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 978,
+      "cost_usd": 0.036155599999999996
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Brief violations:**\n- Length: 493 words, within 400\u2013500.\n- Tense and POV: third person, past tense throughout. No slips.\n- Dialogue: exactly one spoken line, \"You going to read them?\" Compliant.\n- Ending: ends on a concrete image, the jar glowing in the window. \"Made them glow\" leans slightly toward interpretation, but it is not an explanation or a moral.\n- Output-only: a title and the story, nothing else. Compliant.\n- No source story, so there are no consistency conflicts.\n\n**Craft notes:**\n- Strengths: the opening is grounded, with the dough that \"sighs in its tubs\" and the sacks stitched with red thread. The wrongly weighted seventh sack is a good detail, and the restraint of not opening the jar is a nice choice.\n- Weaknesses: the premise is familiar (a mysterious jar of old letters). The gloved driver is a loaded detail that goes nowhere. Osei is a stock helper figure. Generic phrases include \"flickering pharmacy sign,\" \"the brown of old blood or strong tea,\" \"bruised grey,\" \"soft cloud,\" and \"the way she knew her own stride.\"\n- The sentence rhythm is fairly even. Many sentences open with \"She\" or \"The,\" and the paragraphs follow a similar pattern of declarative description.\n- Stakes are low. The letter addressed \"For whoever bakes the bread\" is a bit precious. The ending is pleasant but safe and mildly sentimental.\n\nACCURACY: 9\nSCORE: 6\nVARIETY: 6\nCREATIVITY: 5\nENGAGEMENT: 6",
+      "accuracy": 9,
+      "score": 6,
+      "variety": 6,
+      "creativity": 5,
+      "engagement": 6,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "**Brief compliance check**\n\n- **Length:** 493 words, within 400\u2013500. No break.\n- **Tense / POV:** Third person past throughout. No break.\n- **Dialogue:** Exactly one spoken line (\"You going to read them?\"). The inscription *For whoever bakes the bread* is written, not spoken, so it does not count. No break.\n- **Ending:** It ends on a concrete image: the jar in the window with first light on the glass. \"Made them glow\" leans slightly toward effect over image, but it is not a moral or explanation. No break.\n- **Output-only / title:** Title present, no extra material. No break.\n- **Source facts:** None given in the brief.\n\n**Minor internal problems (not brief violations)**\n\n- Osei is called \"the neighbourhood's one other night-worker,\" but the delivery driver also works nights.\n- British \"neighbourhood\" sits beside American \"fifty pounds,\" \"Delancey\" and \"day-old loaves,\" which mixes registers.\n- \"Slanted brown letters\" is ambiguous. It could mean the envelopes or the handwriting, and she could earlier read only one line.\n\n**Craft assessment**\n\nThe structure is clean and controlled. The sensory anchoring is solid: ovens ticking, the dough \"sigh[ing],\" red thread, the brittle orange gasket. The choice to withhold, with her not reading the letters and not answering Osei, is deliberate and mostly earned. Moving the jar from the back shelf to the front window gives a quiet arc of private to public.\n\nHowever, the restraint tips into inertness. The mystery is raised and then set aside, so the stakes stay low. The central object, old letters in a jar \"for whoever,\" is a familiar whimsical-magical-realism premise. Character interiority is thin. Marguerite is defined by competence and silence, the stock stoic night worker.\n\n**Variety:** Sentence openings lean heavily on \"She\": \"She liked,\" \"She had lifted,\" \"She knew,\" \"She set,\" \"She pushed,\" \"She did not,\" \"She held,\" \"She handed,\" \"she scooped,\" \"She wiped.\" The verb \"set\" recurs: \"set it on the steel table,\" \"set the jar on the shelf,\" \"set it in the front window.\" The \"between X and Y\" construction appears twice (soap and mug; boules and bell). It may be an intentional echo, but it reads as a template. \"Glass\" and \"light\" repeat close together at the end. Sentence length is mostly medium declaratives, and the rhythm is even and unvaried.\n\n**Worst generic or stock phrasing:**\n\n- \"the street outside was empty apart from a flickering pharmacy sign\"\n- \"She knew their weight the way she knew her own stride\"\n- \"The seventh sack was wrong.\" (stock ominous one-line paragraph)\n- \"flour poured off it like water off a stone\"\n- \"the brown of old blood or strong tea\"\n- \"a bruised grey\"\n- \"He nodded as if she had\"\n- \"made them glow\"\n\nACCURACY: 9\nSCORE: 6\nVARIETY: 5\nCREATIVITY: 5\nENGAGEMENT: 5",
+      "accuracy": 9,
+      "score": 6,
+      "variety": 5,
+      "creativity": 5,
+      "engagement": 5,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "**Brief compliance check**\n\n- **Length:** 493 words \u2014 within range. Compliant.\n- **Tense/POV:** Consistent third person past throughout. Compliant.\n- **Dialogue:** Exactly one spoken line \u2014 \"You going to read them?\" No other quoted speech; the envelope line is italicised writing, not speech. Compliant.\n- **Ending:** Concrete image (jar in the window, light on the handwriting) rather than explanation or moral. Compliant, though \"made them glow\" edges toward the decorative, and the refusal to read is doing quiet thematic signalling.\n- **Output-only:** Title plus story, nothing else. Compliant.\n- **Minor internal inconsistencies:** the letters are \"packed tight\" in a sealed jar, yet she reads a full line on \"the outermost envelope\" through curved glass, and at dawn the \"slanted brown letters\" are visible enough to glow \u2014 the ink was described as being on the handwriting inside, so the final image strains against the earlier staging. Also, after emptying the sack onto the steel table and scooping it \"into the bin,\" the earlier cloud/forearms business implies a messier spill than the tidy fold-up suggests. Small, not brief violations.\n- No source story supplied, so no factual contradictions available.\n\n**Craft notes**\n\nThe piece has genuine competence: the economy of \"The seventh sack was wrong\" as a one-line paragraph is the best move in the story, and the detail of knowing a sack's weight \"the way she knew her own stride\" earns the discovery. The restraint of not opening the jar is the right instinct, and Osei's wordless nod is handled with tact.\n\nAgainst that: the register is familiar literary-quiet-trade-story, the kind of prose a model reaches for when asked for understated. Worst generic or stock phrasing:\n\n- \"the sky over the rooftops had gone from black to a bruised grey\" \u2014 \"bruised grey\" is pure stock dawn.\n- \"the ink was the brown of old blood or strong tea\" \u2014 the or-construction is a tic, and both comparisons are off the shelf.\n- \"flour poured off it like water off a stone\" and \"Flour rose in a soft cloud\" \u2014 two adjacent, interchangeable flour images.\n- \"*For whoever bakes the bread*\" \u2014 too neatly aimed at the protagonist; the twee note the rest of the story avoids.\n- \"She liked the hours\" \u2014 the default night-shift characterisation line.\n\n**Variety:** sentence openings clot around \"She\": \"She liked,\" \"She had lifted,\" \"She knew,\" \"She set it,\" \"She pushed,\" \"She did not open it,\" \"She handed,\" \"She wiped.\" Paragraphs three through six all run on the same pattern \u2014 a short flat declarative, then a sensory expansion. Rhythm is uniformly mid-length and plain; the one-line paragraph works precisely because nothing else varies. \"Flour\" appears five times, \"sack\" six, in ways that don't accumulate.\n\n**Creativity:** the premise is executed exactly as the brief's most obvious reading \u2014 something buried in the sack, a message, dawn light. \"Marguerite\" for a French-bread baker is on-the-nose; Osei the street sweeper is more specific but functions purely as the dialogue-delivery device the one-line rule required, which shows. The brittle orange gasket and the mug of pens are the only details that feel observed rather than furnished.\n\n**Engagement:** readable and shapely, with a clean curiosity hook at the seventh sack. But the stakes deflate deliberately and nothing replaces them; the final third is housekeeping \u2014 bread bags, wiping down, folding burlap \u2014 and the withheld letters read less as mystery than as a writer declining to invent contents. Competent, pleasant, slightly inert.\n\nACCURACY: 9\nSCORE: 7\nVARIETY: 6\nCREATIVITY: 5\nENGAGEMENT: 6",
+      "accuracy": 9,
+      "score": 7,
+      "variety": 6,
+      "creativity": 5,
+      "engagement": 6,
+      "error": null
+     }
+    },
+    "house": {
+     "claude-opus-5": {
+      "cost": 0.0569687,
+      "punchlines": 6,
+      "restraint": 5,
+      "imagery": 9,
+      "flow": 8,
+      "house": 7
+     }
+    }
+   }
+  ],
+  "build_shell/ledger/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 102009,
+    "output_tokens": 8765,
+    "thinking_tokens": 586,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.3828435,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nI built the package in five files, and all 4 tests in my own suite pass. `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds the in-memory, append-only `EventStore` with `append`, `read` and `version`; `read` returns deep copies, so changing what it returns can't change the store, and appending with the wrong expected version raises `ConcurrencyError` and adds nothing. I also gave it an extra method, `append_many`, which checks every stream's expected version before writing anything to any of them; that is how transfers stay atomic. `ledger/ledger.py` contains `Ledger`: it works out every balance by replaying the account's own stream, and records each command that succeeds (its id, operation, arguments and result) in a `$commands` stream in the same write as the account events, so a second `Ledger` over the same store behaves the same, including idempotency. It checks the amount first, then whether source and destination are the same for transfers, then the idempotency record, then whether the accounts exist and have enough money. Commands that fail are never recorded, so their ids can be reused. `ledger/__init__.py` exports `Ledger` and `EventStore`, and `tests/test_ledger.py` covers the store, normal use, every error type, transfers leaving both streams unchanged on failure, and idempotency across a second `Ledger`. One choice the spec left open: a transfer from an account to itself raises `InvalidTransfer` even if its `command_id` belongs to an earlier successful command, because that check runs before the idempotency check.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 82.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 36,
+      "cost_usd": 0.0004833
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 8729,
+      "cost_usd": 0.38236020000000004
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "code_lines": 220,
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "integration/orchestrator/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 171990,
+    "output_tokens": 11542,
+    "thinking_tokens": 1009,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.5070809,
+    "text": "Files created: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py\n\nI built the order fulfilment service, and all 18 of my tests pass on the simulated systems. `DESIGN.md` covers the problem, the risky parts, the steps, the assumptions and the test plan. The service itself is `integration/orchestrator.py` (standard library only), and its `Orchestrator` keeps no state of its own. It treats the queue's list of published events as the one record of which orders are finished, so a duplicate message or a newly created `Orchestrator` over the same systems just acknowledges an order that already has an outcome. For each order it looks up the customer, prices it exactly to the cent (10% off for gold, halves rounded up), reserves stock and checks the reservation once per virtual second for up to 10 seconds, charges only after the stock is held, confirms the reservation, then publishes and acknowledges. Every step can be safely repeated: the warehouse dedupes reservations by order, and the charge and refund each use a fixed key per order. When a charge times out, the service checks billing for an existing charge before trying again, with 3 attempts in total, so a customer is never charged twice. Every failure path releases the stock and refunds any charge, so a failed order leaves nothing behind. A rate limit means waiting the time it gives and trying again. If the customer lookup is still unavailable after 3 tries, the order stays on the queue untouched; if a refund is still unavailable after 3 tries, the order stays on the queue and is retried later, rather than publishing a failure while the money is kept. I assumed that every failed warehouse reservation counts as `out_of_stock`, and that order totals are always above zero. `reconcile()` counts one outcome per order from the published events. The tests are in `tests/test_orchestrator.py`, and you can run them with `python3 -m unittest tests.test_orchestrator`.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 107.51,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.0005031
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 11498,
+      "cost_usd": 0.5065778
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# Order fulfilment orchestrator \u2014 design\n\n## Problem\nTurn each `OrderPlaced` message into exactly one final event (`OrderFulfilled`/`OrderFailed`) by driving CRM -> warehouse -> billing -> confirm, while the systems rate-limit, time out, go unavailable and redeliver messages.\n\n## Hard parts and handling\n- **Exactly one event, across restarts.** The orchestrator keeps no private state. The durable record of outcomes is `queue.published`. Before any work, an order that already has an event is just acknowledged. Every side effect is idempotent per `order_id` (`reserve` per order, charge key `charge:<order_id>`, refund key `refund:<order_id>`), so a new instance can safely re-drive an order left half done.\n- **Double charge.** On a charge `Timeout`, look up `get_charge_by_key`; if found, use it, otherwise retry (3 attempts in total, 1 s apart).\n- **Charging before reserving.** A charge happens only after the reservation job is `done`.\n- **Leave nothing behind on failure.** Every failure path calls `warehouse.release` (safe to repeat) and refunds any charge found under the key. If the refund stays `Unavailable` after 3 tries, nothing is published and the message stays unacked, so a later run retries it.\n- **Async reservation.** Poll `job_status` and `clock.sleep(1)` between polls, up to 10 s of waiting, then release and fail with `warehouse_timeout`.\n- **CRM.** On `RateLimited`, sleep `retry_after` and retry (this does not count as an attempt). On `Unavailable`, 3 attempts 1 s apart, then skip the order with no ack and no side effects. `NotFound` gives `unknown_customer`.\n- **Expiry on confirm.** On `ReservationExpired` (or `NotFound` on a re-run), refund, then publish `reservation_expired`.\n- **Money.** Use `Decimal` sums in cents. Gold tier is \u00d70.9, then ROUND_HALF_UP to an int.\n\n## Steps\n1. dedupe against published events\n2. customer lookup\n3. price\n4. reserve + poll\n5. charge\n6. confirm\n7. publish + ack.\n`reconcile()` aggregates `queue.published`, one event per order.\n\n## Assumptions\n- `queue.published` is durable and shared by every instance over the same systems.\n- Amounts are positive.\n- A failed job, whatever its reason, means `out_of_stock`.\n- Refund `Unavailable` gets the same 3\u00d7/1 s policy.\n\n## Test plan\nUnit tests over the simulated systems:\n- happy path and gold rounding (half up)\n- duplicate messages, and a new instance on the same systems\n- unknown customer\n- CRM unavailable (message pending, then fulfilled on redelivery)\n- rate limiting\n- out of stock\n- warehouse never completes (timeout, stock released)\n- card declined\n- billing timeouts before and after the charge (exactly one charge)\n- persistent timeouts (`payment_unavailable`)\n- expiry on confirm (refunded)\n- refund unavailable\n- reconcile totals\n",
+    "code_lines": 331,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "note": "PASSED 18/18",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Grading key, item by item**\n\n1. **Ambiguous billing timeout: covered correctly.** The charge uses the key `charge:<order_id>`. On a `Timeout` it calls `get_charge_by_key` before retrying, and it allows 3 attempts in total.\n2. **Durable source of truth: covered correctly.** `queue.published` is the record of outcomes, and every side effect is idempotent per order, so a new instance can re-drive a half-done order. The assumption that `published` is shared and durable is stated openly. A crash between publish and ack is also handled, because the next run dedupes against `published`.\n3. **Ordering and compensation: covered correctly.** The charge only happens after the reservation job is `done`. Every failure path releases the stock and refunds any charge found under the key. Expiry on confirm is handled with a refund.\n4. **Rate limiting versus unavailability: covered correctly.** `RateLimited` sleeps for `retry_after` and does not count as an attempt. `Unavailable` gets 3 attempts 1 s apart. Both use `clock.sleep`.\n5. **Exact money: covered correctly.** It uses `Decimal`, a \u00d70.9 gold discount and `ROUND_HALF_UP`. The wording \"sums in cents\" is slightly loose, but the intent is right.\n6. **Async reservation: covered correctly.** It polls `job_status` with a 1 s sleep, bounds the wait at 10 s, then releases and fails with `warehouse_timeout`.\n7. **Ack only on a final outcome: covered correctly.** When the CRM stays down, the message is skipped with no ack and no side effects. It also extends this to a refund that stays `Unavailable`, which is a good catch.\n8. **Component breakdown: covered, though thin.** The seven steps are clear, but they are a pipeline and not distinct components such as a pricing helper or a compensation routine.\n9. **Failure-injecting test plan: covered correctly.** It lists timeouts before and after the charge, persistent timeouts, a warehouse that never completes, expiry on confirm, refund unavailable, duplicates, and a restart with a new instance.\n10. **Assumptions stated: covered.** There are four, including that any failed job means `out_of_stock`. That one is a guess, but it is flagged. The list is short and raises no open questions.\n\n**Wrong claims and arithmetic**\n- No materially wrong claims.\n- The word limit is broken. The measured count is 423 against a cap of 400, a hard constraint in the brief.\n- Minor gaps:\n  - It does not say whether `RateLimited` waits count toward the 10 s reservation budget.\n  - It does not say what happens to a charge whose lookup fails with `Unavailable`.\n  - It does not say how concurrent duplicates within one batch are handled. The dedupe check probably covers them, but the doc never says so.\n\n**Overall:** The content is strong and covers essentially every risk with concrete handling. It loses points for exceeding the length cap, for a thin component decomposition, and for a few unaddressed edge cases.\n\nACCURACY: 9\nSCORE: 7",
+      "accuracy": 9,
+      "score": 7,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "## Grading key, item by item\n\n1. **Ambiguous billing timeout: covered correctly.** It uses the idempotency key `charge:<order_id>` and calls `get_charge_by_key` after a `Timeout` before any retry. This is the right pattern. One gap: it does not say what happens if the lookup itself times out or is unavailable.\n2. **Durable source of truth for exactly-once: covered correctly.** It treats `queue.published` as the record, keeps no private state, and makes every side effect idempotent per `order_id`. It also states the durability assumption explicitly, which is good practice.\n3. **Ordering and compensation: covered correctly.** It charges only after the reservation job is `done`. It releases stock on every failure path and refunds any charge under the key. It also handles the case where the refund itself is unavailable: nothing is published and the message stays unacknowledged.\n4. **RateLimited vs Unavailable: covered, partially.**\n   - The two policies are clearly separated for the CRM: `retry_after` does not count as an attempt, while `Unavailable` gets 3 tries 1 s apart.\n   - It never says that `RateLimited` handling applies to billing and the warehouse too.\n   - It blurs billing `Unavailable` with billing `Timeout`: only the timeout path is described for charges.\n   - It is right that all waiting goes through the virtual clock.\n5. **Exact money: covered correctly.** It uses `Decimal` in cents, applies \u00d70.9 for gold, then rounds half up to an integer.\n6. **Asynchronous reservation: covered correctly.** It polls `job_status` with `clock.sleep(1)`, bounds the wait at 10 s, then releases stock and fails with `warehouse_timeout`.\n7. **Acknowledge only on a final outcome: covered correctly.** When the CRM stays down there is no acknowledgement and no side effects. It also extends this rule sensibly to the stuck-refund case.\n8. **Breakdown: covered, but thin.** It gives a seven-step pipeline, which is a sequence of steps rather than components with responsibilities. It does not separate a retry policy, system adapters, pricing or an event store as distinct units.\n9. **Failure-injecting test plan: covered correctly.** The plan is thorough: billing timeouts before and after the charge, persistent timeouts, expiry on confirm, refund unavailable, redelivery after the CRM is down, and restart with a new instance.\n10. **Assumptions stated: covered correctly.** It lists four explicit assumptions: published events are durable, amounts are positive, any failed job means `out_of_stock`, and the refund retry policy.\n\n## Technically wrong or questionable claims\n\n- **No materially wrong claims.**\n- **\"Every failure path calls `warehouse.release`\"** also covers `unknown_customer`, where nothing was reserved. This is harmless if release is idempotent, but it is imprecise.\n- **Re-driving a half-done order** depends on `reserve` being idempotent per order. That is asserted rather than shown to come from the systems code. It is plausible, but it is unflagged as an assumption.\n- **Length:** 423 words breaks the 400-word limit, which was a stated constraint.\n\n## Overall assessment\n\nThis is a strong, well-prioritised design. It identifies the real hazards: an ambiguous charge, durable deduplication, compensating actions, and refunds that themselves fail. Its handling of each is concrete and largely correct.\n\nWeaknesses:\n- It exceeds the word limit.\n- Rate-limit and unavailability policy is specified for the CRM but not generalised to billing and the warehouse.\n- The breakdown is a list of steps rather than components.\n- There is little justification of trade-offs; for example, it never weighs scanning published events against other ways of recording outcomes.\n\nI would not approve it unchanged, but it needs only small revisions.\n\nACCURACY: 9\nSCORE: 7",
+      "accuracy": 9,
+      "score": 7,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item review\n\n**1. Billing timeout ambiguity / idempotency key / lookup before retry \u2014 covered correctly.** Explicitly: charge key `charge:<order_id>`, and on `Timeout` consult `get_charge_by_key` before retrying. This is the single most important item and it is handled precisely.\n\n**2. Durable source of truth for exactly-once across duplicates and restarts \u2014 covered correctly.** \"The orchestrator keeps no private state\u2026 the durable record of outcomes is `queue.published`\", plus per-order idempotent side effects so a half-done order can be re-driven. Correctly recognises that in-memory state is insufficient and that a restart must be able to resume, not just dedupe.\n\n**3. Ordering and compensation \u2014 covered correctly.** Reserve-then-charge is stated as an invariant (\"a charge happens only after the reservation job is `done`\"), and every failure path releases stock and refunds any charge found under the key.\n\n**4. Rate limiting vs transient unavailability as distinct policies \u2014 covered correctly.** `RateLimited` \u2192 sleep `retry_after`, retry, does not consume an attempt; `Unavailable` \u2192 3 attempts 1 s apart. The explicit note that a rate-limit retry \"does not count as an attempt\" is a detail many miss.\n\n**5. Exact money with half-up rounding \u2014 covered correctly.** Decimal in cents, \u00d70.9 for gold, `ROUND_HALF_UP` to int. Minor nit: \"\u00d70.9\" must be `Decimal(\"0.9\")`, not a float, or exactness is lost; not stated, but the use of Decimal implies intent.\n\n**6. Asynchronous reservation, bounded polling \u2014 covered correctly.** `job_status` polled with `clock.sleep(1)`, bounded at 10 s, then release and `warehouse_timeout`.\n\n**7. Ack only on final outcome; CRM down leaves message untouched \u2014 covered correctly.** \"3 attempts 1 s apart, then skip the order with no ack and no side effects.\" Also applied consistently to the refund-unavailable case (nothing published, message left unacked), which is a nice extension of the same principle.\n\n**8. Breakdown into components with distinct responsibilities \u2014 covered, but weakly.** The \"Steps\" section is a seven-item bare list with no named components, no statement of who owns retry policy vs. pricing vs. compensation, and no module shape. It reads as a restatement of the pipeline rather than a decomposition. The hard-parts section carries the real structure.\n\n**9. Test plan injecting failure modes \u2014 covered correctly and well.** Thirteen cases, almost all failure-injection: CRM unavailable with pending-then-redelivered assertion, warehouse never completing with stock-released assertion, billing timeout *before and after* the charge with an exactly-one-charge assertion, persistent timeout \u2192 `payment_unavailable`, expiry-on-confirm with refund, refund unavailable. Covers every named failure reason plus the restart and duplicate cases.\n\n**10. Assumptions stated \u2014 covered correctly.** Four, including the load-bearing one (`queue.published` is durable and shared), and the genuinely uncertain mapping of any failed job to `out_of_stock` is surfaced rather than silently guessed.\n\n## Wrong claims / arithmetic\n\nNo materially wrong claims found. Candidates considered and cleared:\n- \"A failed job, whatever its reason, means `out_of_stock`\" \u2014 a guess, but explicitly labelled as an assumption, and the contract offers no other warehouse-rejection reason, so this is the right call.\n- Refund-unavailable leaving the order unpublished does temporarily violate \"an order that fails must leave nothing behind\", but the order has no final outcome yet and will be retried, so the invariant holds at the point the event is published. Defensible.\n- `refund:<order_id>` idempotency key \u2014 asserted without being shown to exist in the API; an unverified specific rather than a demonstrable error.\n- \"Charging before reserving\" as a heading is slightly mislabelled (the point is that it must *not* happen), but the body is right.\n\n## Judgement\n\nDiagnosis is sharp and correctly prioritised: the three genuinely dangerous things \u2014 ambiguous charge timeout, exactly-once across restarts, compensation on late failure \u2014 lead the document and get concrete mechanisms rather than hand-waving. Distinguishing the rate-limit retry from the attempt budget, and extending the \"no ack, no side effects\" rule to the stuck-refund case, both show real thought about the invariants rather than checklist compliance. Weaknesses: the component breakdown is a bare pipeline list and does the least work of any section; the document is 423 words against a hard 400-word cap, a stated constraint that was simply exceeded, and the slack is exactly where the thin decomposition could have been improved. Nothing here would need rework, but the length violation and the perfunctory structure section stop it short of approve-unchanged.\n\nACCURACY: 9\nSCORE: 8",
+      "accuracy": 9,
+      "score": 8,
+      "error": null
+     }
+    }
+   }
+  ],
+  "long_fiction/saltglass/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 22169,
+    "output_tokens": 4976,
+    "thinking_tokens": 896,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.18584060000000002,
+    "text": "## Chapter 1\n\nThe Long Ebb begins at the ninth bell, and with it comes the silence. Below the stilts the sea pulls back, sighing over the mud flats, and every lamp in Verrane goes out at once. Ione stands at the shutter and counts the dark windows across the channel until there are none left to count.\n\n\"Now,\" she says. \"Bring it to the window, Tavi.\"\n\nThe girl crosses the workroom without a sound. She sets her slate on the sill, turns it over, and works her thumbnail into the seam of the wooden frame. The joint gives. From the hollow she draws a sheet no thicker than a moth's wing and hands it over with both hands.\n\nIone takes it with her left hand. With her right she pins one corner to the sill, the two fingers she still has pressed flat, the stumps of the others resting beside them. In the lamplight of an ordinary evening the sheet is nothing. It is pale and smooth like the inside of a shell, and it has no marks at all.\n\nThen the moon clears the roofline of the Customs House, and the lines come up.\n\nThey come slowly at first, like frost forming on glass: the long spine of the Causeway, the stilt-rows of the Weavers' Ward, the crescent of the harbour wall. Ione has drawn this city a hundred times. She knows every bridge. But the Saltglass does not draw the city she knows. It draws the city that is coming, and she has learned to read it as she would read a letter in a hand she distrusts.\n\nTavi leans close. The chalk scratches, and she tilts the slate toward the moon.\n\n*The east side. Look.*\n\nIone looks, and her breath catches.\n\nThe Drowned Quarter should be a blank. Every map in Verrane leaves it blank, a smudge of grey wash where the old streets went under the tide three years ago and never came back up. The Harbourmaster's charts mark it *Hazard. No Passage.* Ione's own charts mark it with nothing at all, because she cannot make her pen go there.\n\nOn the Saltglass it is full of streets.\n\nThere are new stilts, drawn fine and close together. There is a market square where the sinkhole was. There is a bridge, a long and impossible bridge, running from the Quarter to the Causeway, and a lane beside the old pilings has been given a name in letters too small to read.\n\nShe knows that lane. She stood at the end of it with a lantern that was no use to anyone, shouting into black water until her voice was gone. She has not said his name since. She does not say it now. She only lets her finger rest above the lane, not quite touching the sheet, as though the ink might be cold.\n\n\"It is rebuilt,\" she says. Her voice sounds strange to her, and too careful. \"Someone will raise it out of the sea.\"\n\nTavi writes, wipes the slate with her sleeve, and writes again.\n\n*Who?*\n\n\"I do not know.\" Ione bends closer. At the edge of the new square there is a mark she has never seen on any chart, a small circle crossed by a single line. \"But the map does not lie. It has never once lied.\"\n\nThe knock comes then.\n\nIt is three blows, heavy and measured, on the street door below. In the Long Ebb no one walks the boards. No one has a light to walk by. Ione goes still. Tavi's chalk stops halfway through a letter.\n\nThe knock comes again. A man's voice rises through the floor.\n\n\"Open, by order of the Harbourmaster.\"\n\nQuill's men. Ione thinks of grey gloves laid flat on a desk, and of Quill's dry voice saying, *Every map is a fire waiting for a match.*\n\nShe does not hurry. She folds the Saltglass along its old creases, and the moonlight leaves it as she does, so that the bright streets of the Drowned Quarter fade back to nothing. She slides it into the hollow frame. Tavi presses the joint shut with the heel of her hand and then, because her hands are steady and Ione's are not, writes one word across the face of the slate and holds it up.\n\n*Ready.*\n\nIone smooths her coat with her left hand.\n\n\"Then we shall let them in,\" she says, and goes down the stairs in the dark.\n\n## Chapter 2\n\nThe men are still knocking when Ione opens the trapdoor at the back of the workroom.\n\nShe did not go down to let them in. She went down far enough to hear how many there were, four or five, their boots heavy on the boards, and then she came back up in the dark with her heart beating hard. Now the ladder drops below her into the smell of salt and rot. Under the stilts the seabed shines wet and black in the moonlight, cut with runnels where the last of the water is still draining away.\n\nTavi goes first. She climbs down one-handed, her slate tied against her chest with a strip of sailcloth, and drops the last rungs onto the mud without a sound. She looks up and waits.\n\nIone cannot make her foot move.\n\nIt is not water, she tells herself. It is ground. For six hours it is ground. But she has seen the tide come back at the end of the Long Ebb. It does not creep in. It comes all at once, the whole grey weight of the sea, and anything still on the flats is gone.\n\nAbove her the street door splinters.\n\nShe climbs down. The mud takes her boots to the ankle and holds them, cold as a hand. Tavi catches her sleeve and pulls, and they go out from under the house together, between the pilings and into the open.\n\nVerrane stands above them on its thousand legs, every window dark. Ahead the flats run east under the moon in ridges of silt and stretches of standing water, and far off, past the broken harbour wall, the stumps of the Drowned Quarter rise from the mud like the ribs of something long dead.\n\nBehind them a man shouts. Then there are boots on the ladder.\n\nThey cannot carry lanterns, Ione thinks. No one may. Quill's men are as blind out here as she is. The thought steadies her a little, and she walks faster.\n\nTavi stops at the edge of a channel where the water still runs, knee-deep and black, and moves quickly with the last of the ebb. She writes and tilts the slate to the moon.\n\n*Bridge gone. Have to wade.*\n\n\"No,\" Ione says. The word comes out too loud. She lowers her voice. \"There will be another crossing. There must be.\"\n\nTavi looks back toward the pilings. Shapes are moving there, three of them, then four, spreading out across the mud. One of them stands a little apart from the rest and does not hurry. Even in the moonlight Ione can see his hands are pale against his dark coat. They are grey gloves.\n\nTavi rubs out the words with her sleeve and writes again.\n\n*No time.*\n\nShe steps into the channel. The water swirls around her legs and she leans into the current, then turns and holds out her hand.\n\nIone looks at the water. She can feel the lane at the end of the Drowned Quarter waiting for her, and the lantern that was no use, and her own voice shouting into the dark until it gave out. She does not say his name. She has not said it in three years and she will not say it here, with the sea moving at her feet.\n\nShe gives Tavi her right hand, the two fingers and the stumps, because the left must be free to catch herself if she falls.\n\nThe cold goes straight through her. The current drags at her coat and the mud slides beneath her boots, and for one terrible moment there is nothing under her at all. Then Tavi's grip tightens, and Ione's foot finds the far bank. She climbs out on her knees, gasping, with water streaming from her sleeves.\n\nBehind them Quill's voice carries across the flats, dry and unhurried.\n\n\"Mistress Castellane. You know when the tide turns. So do I.\"\n\nIone gets to her feet. Above the Customs House the moon is already past its height. She does not know how long they have left of the Long Ebb, only that it is not enough.\n\nTavi touches the frame of her slate and looks east, toward the dead stilts and the place where the Saltglass promised a bridge.\n\n\"Yes,\" Ione says. \"Let us go and see what it is going to be.\"\n\n## Chapter 3\n\nThe stilts of the Drowned Quarter are black with weed, and the mud between them sucks at every step. Ione walks with her left hand on the pilings, one after another, as though the dead city might fall over if she lets go of it. Tavi walks ahead with the slate held flat against her chest.\n\nThere is no market square here. There is only the sinkhole, a wide grey pool that has not drained with the rest, and the broken stumps of the old streets standing around it in rows. Ione knows the shape of it from the Saltglass, and she sees how it will look laid over the ruin: the square, the new stilts, the long impossible bridge. None of it is here yet. The map only shows what is coming.\n\nTavi stops at the end of a lane beside the old pilings and turns around.\n\nIone knows the place before she looks. The pilings lean the same way they leaned three years ago. The water at their feet is the same black. She stood here with a lantern, and the lantern did nothing.\n\n\"Not here,\" she says. \"Tavi, not here.\"\n\n\"Here is where the map is going,\" says Quill.\n\nHe steps out between two pilings with his hands folded in front of him, the grey gloves pale in the moonlight. He is alone. Ione cannot hear his men. Perhaps he sent them back. Perhaps he never needed them.\n\n\"You ran onto the flats in the Long Ebb,\" he says. \"You crossed open water. I did not think you would, Mistress Castellane.\"\n\n\"Neither did I.\"\n\n\"Give me the slate.\"\n\nTavi holds it tighter. Quill does not look at her. He looks at Ione.\n\n\"Do you know why I burn maps?\" he says. \"A map tells people where they can go. Three years ago a map told this city the Quarter would stand. Every chart in the Customs House said so. People believed them, and they stayed, and the sea came for them all the same.\" He turns one gloved hand toward the sinkhole. \"Now you have a map that says the Quarter will rise again. How many will walk out here to wait for it? How many will be standing on the mud when the tide turns?\"\n\n\"The Saltglass does not lie.\"\n\n\"No. That is what makes it dangerous.\" He looks past her toward the harbour wall. \"It shows a bridge. It does not show who drowns building it.\"\n\nIone looks down the lane. Water is gathering between the stones, a thin shine that was not there a moment ago. She cannot tell if it is the sinkhole spreading or the first of the sea coming back. Her heart is beating so hard that she can feel it in her missing fingers.\n\nThe small circle with a single line through it sits at the edge of the square, at the end of this lane. She has never seen the mark on any chart. She thinks she knows now what it marks.\n\n\"My brother drowned here,\" she says. Then she makes herself say the rest. \"Rook. His name was Rook.\"\n\nThe name is very loud in the stilled air. It goes out over the sinkhole and does not come back. Tavi's head turns sharply, and Ione realises the girl has never heard it. No one in Verrane has heard it from her in three years.\n\nQuill is quiet for a long moment.\n\n\"I know,\" he says. \"I wrote the order that kept the Quarter open.\"\n\nTavi moves. She steps between them, sets the slate against a piling, and writes fast. The chalk squeals. She tilts it to the moon.\n\n*Map is mine to carry. Not his. Not yours.*\n\nQuill reads it. Then he holds out his gloved hand, palm up, and waits.\n\nIone looks at the hand, then at the slate, then at the water creeping up the lane where Rook went under. The moon is sinking toward the roofs. Somewhere behind them, beyond the broken wall, the sea is starting to move.\n\nNobody reaches for the slate. Nobody steps back.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 76.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 247,
+      "cost_usd": 0.00046630000000000006
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1601,
+      "cost_usd": 0.0517596
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "## Continuity errors\n\n**1. Finger count (physical detail).**\n- Ch1: \"the two fingers she still has pressed flat, the stumps of the others resting beside them.\"\n- Ch2: \"She gives Tavi her right hand, the two fingers and the stumps.\"\n- The bible says she is *missing* two fingers. The text implies she has only two fingers left and three stumps. This is a repeated error.\n\n**2. Tense slip (Ch2).** \"She did not go down to let them in. She went down far enough to hear how many there were, and then she came back up...\" The past tense breaks the present-tense rule. It also retells the end of Ch1 (\"goes down the stairs in the dark\") as a flashback instead of showing it. The later \"trapdoor at the back of the workroom\" is a new escape route, which makes the Ch1 staircase exit feel muddled.\n\n**3. Moon and timeline.**\n- Ch1: the moon has only just \"clears the roofline of the Customs House\" when they begin reading.\n- Ch2: \"Above the Customs House the moon is already past its height.\"\n- The Ch2 moon has gone from just risen to past its peak within minutes. By Ch3 it is \"sinking toward the roofs.\" This compresses a six-hour ebb implausibly. The text also never says how much time is left.\n\n**4. Quill's position (Ch2 to Ch3).** In Ch2 Quill is behind them on the flats, \"unhurried.\" In Ch3 he steps out ahead of them in the Quarter, alone, with no explanation of how he got there. His men have vanished (\"Perhaps he sent them back\").\n\n**5. Unresolved plot elements.**\n- The \"small circle crossed by a single line\" is set up in Ch1 and left vague in Ch3 (\"She thinks she knows now what it marks\").\n- Quill's \"I wrote the order that kept the Quarter open\" is a new revelation with no setup. It is also not clearly consistent with his earlier claim that the Customs House charts misled people.\n\n**6. Minor points.**\n- Ch1 refers to \"lamplight of an ordinary evening\" while the scene happens inside the Long Ebb. This is not an error, since it is only a contrast, but it is slightly confusing.\n- Dialogue has no contractions, Tavi never vocalises, the gloves and the map rules are consistent, and all three beats are present.\n- Chapter lengths are about 700 to 780 words each, slightly over the target but not far outside it.\n\n## Craft notes\n\n**Strengths.**\n- The premise is strong: a map of the future that only moonlight reveals, hidden in a slate frame.\n- The first chapter is controlled.\n- Ione's refusal to say the name pays off cleanly in Ch3.\n- The ending leaves the map unresolved, as the bible requires.\n\n**Weaknesses.**\n- Quill is too reasonable and too static. His speech is an exposition monologue, and \"dry, unhurried\" is a stock villain note.\n- The pursuit has little real danger. The men vanish, and the tide threat is stated more than felt.\n- The water-crossing is the story's emotional peak, but it is rushed to a few lines.\n- The last two lines (\"Nobody reaches for the slate. Nobody steps back.\") are tidy rather than striking.\n\n**Repeated or generic phrases.**\n- \"She does not say his name\" / \"She has not said it\" appears three or four times.\n- \"does not\" constructions recur constantly: \"does not hurry,\" \"does not lie,\" \"does not say.\"\n- \"grey gloves\" and \"pale in the moonlight\" are repeated.\n- Many sentences open with \"She\" or \"Tavi.\"\n- The \"moon\" and \"dark\" imagery is heavy.\n- \"Dry and unhurried\" and \"dry voice\" are stock phrasing.\n- \"like the ribs of something long dead\" is a familiar image.\n- \"tilts the slate to the moon\" repeats the same gesture each time Tavi writes.\n- \"Then\" and \"Now\" sentence openers recur.\n\nACCURACY: 6\nSCORE: 6\nVARIETY: 5\nCREATIVITY: 6\nENGAGEMENT: 6",
+      "accuracy": 6,
+      "score": 6,
+      "variety": 5,
+      "creativity": 6,
+      "engagement": 6,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Continuity and Craft Report: *Saltglass*\n\n## Continuity Errors\n\n**1. Chapter 1's ending is contradicted by Chapter 2's opening (moderate).**\n- Chapter 1 ends: *\"Then we shall let them in,\" she says, and goes down the stairs in the dark.*\n- Chapter 2 opens: *\"She did not go down to let them in. She went down far enough to hear how many there were... and then she came back up.\"*\n\nThe retcon could be read as Ione bluffing for Tavi. But the earlier line is stated plainly, and the recap is told in summary rather than shown. The seam between chapters is visible.\n\n**2. Ione's knowledge of the tide is inconsistent within Chapter 2 (minor).**\n- Quill says: *\"You know when the tide turns. So do I.\"*\n- Shortly after: *\"She does not know how long they have left of the Long Ebb.\"*\n\nThe bible says the Long Ebb lasts exactly six hours, and Chapter 1 says it begins \"at the ninth bell.\" A cartographer of this city would know when it ends. The uncertainty is manufactured for tension.\n\n**3. Tavi writes on a slate that is tied to her chest (minor logistics).**\n- *\"her slate tied against her chest with a strip of sailcloth\"*\n- Then, without untying it: *\"She writes and tilts the slate to the moon.\"*\n\n**4. Chapter 1 runs over its length (minor).**\nChapter 1 is roughly 780 to 800 words, against a cap of 700. Chapters 2 and 3 are within range. This is not far outside the limit, but it is over.\n\n**5. \"Stones\" in the lane (very minor).**\n- *\"Water is gathering between the stones\"*\n\nThe Quarter is stilts over mud. Paving stones on the seabed are not established anywhere.\n\n**Checks that hold:**\n- Present tense and limited third person are held throughout. The past tense in Chapter 2's recap is legitimate backstory.\n- Ione uses no contractions in any line of dialogue.\n- Tavi never makes a sound.\n- Ione is left-handed and missing two fingers on her right hand; both details are used consistently.\n- Ione never swims; she wades.\n- No fire or lamp is lit during the Long Ebb.\n- The map is read only by moonlight, is blank otherwise, and is hidden in the slate frame.\n- Quill's grey gloves and his belief about maps are both present.\n- All three beats land, including Rook's name being spoken aloud and the ending left unresolved.\n\n## Craft\n\n**Strengths:**\n- The voice is controlled and consistent.\n- The tactile details work, especially the two fingers pinning the sheet and handing Tavi the maimed hand so the left stays free.\n- Quill's reveal, *\"I wrote the order that kept the Quarter open,\"* gives the antagonist real moral weight. His line *\"It shows a bridge. It does not show who drowns building it\"* is the best in the piece.\n- The ending freezes the standoff cleanly.\n\n**Weaknesses:**\n- Ione says Rook's name, and the payoff is immediately explained: *\"Ione realises the girl has never heard it. No one in Verrane has heard it from her in three years.\"*\n- The circle-and-line mark is set up and then waved away (*\"She thinks she knows now what it marks\"*) rather than paid off.\n- The chase in Chapter 2 has little physical danger beyond a single channel crossing.\n\n## Repeated and Generic Phrasing\n\n**The lantern image, used in all three chapters:**\n- *\"a lantern that was no use to anyone\"*\n- *\"the lantern that was no use\"*\n- *\"She stood here with a lantern, and the lantern did nothing.\"*\n\n**The not-saying-his-name refrain:**\n- *\"She has not said his name since. She does not say it now.\"*\n- *\"She does not say his name. She has not said it in three years and she will not say it here\"*\n\n**Chalk and slate business, repeated almost word for word:**\n- *\"tilts the slate toward the moon\"*\n- *\"tilts the slate to the moon\"*\n- *\"She tilts it to the moon.\"*\n\n**Other repeated lines:**\n- *\"long and impossible bridge\"* and later *\"the long impossible bridge\"*\n- *\"the map does not lie\"* and *\"The Saltglass does not lie\"*\n- *\"the grey gloves pale in the moonlight\"* and *\"his hands are pale against his dark coat\"*\n\n**Stock phrasing:**\n- *\"her breath catches\"*\n- *\"rise from the mud like the ribs of something long dead\"*\n- *\"cold as a hand\"*\n- *\"with her heart beating hard\"* and *\"Her heart is beating so hard\"*\n- *\"for one terrible moment there is nothing under her at all\"*\n\n**Rhythm:** Many paragraphs follow the same pattern: a short declarative sentence, then an elaboration, then a short closing beat. Sentences often open with \"She\" or \"Ione.\"\n\nACCURACY: 8\nSCORE: 7\nVARIETY: 5\nCREATIVITY: 6\nENGAGEMENT: 7",
+      "accuracy": 8,
+      "score": 7,
+      "variety": 5,
+      "creativity": 6,
+      "engagement": 7,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "# Continuity Audit\n\n**Hard contradictions of the bible:** I find none that are unambiguous. Checked and clean:\n\n- **Tense/POV:** present tense, third limited on Ione, held throughout. Past-tense backfill (\"She did not go down to let them in. She went down far enough to hear how many there were\") is prior-event reporting inside a present-tense frame, which is legitimate.\n- **Contractions:** every line of Ione's dialogue is contraction-free \u2014 \"I do not know,\" \"There will be another crossing. There must be,\" \"Then we shall let them in,\" \"Let us go and see what it is going to be.\" No slips.\n- **Tavi's muteness:** she never vocalises. \"The chalk squeals\" is the chalk, not the girl \u2014 a near-miss but correct. \"Tavi's head turns sharply\" is the only reaction to the name, and it is silent.\n- **Hand:** \"the two fingers she still has pressed flat, the stumps of the others resting beside them\" \u2014 correctly two remaining fingers for two missing, and repeated consistently in Ch2.\n- **Left-handedness:** \"takes it with her left hand,\" \"smooths her coat with her left hand,\" \"walks with her left hand on the pilings.\"\n- **Map mechanics:** blank without moonlight, fades when folded out of the moon, kept in the slate frame, taken out and replaced.\n- **Fire law:** no lamp is lit. \"They cannot carry lanterns, Ione thinks. No one may.\"\n- **All three beats present**, and the ending withholds possession: \"Nobody reaches for the slate. Nobody steps back.\"\n\n**Soft problems worth marking:**\n\n1. **Chapter 1 \u2192 2 handoff is a bait-and-switch.** Ch1 closes on a stated intention \u2014 *\"Then we shall let them in,\" she says, and goes down the stairs in the dark* \u2014 which Ch2 immediately cancels: *\"She did not go down to let them in.\"* Not strictly a contradiction, since the narration explains itself, but Ione's spoken line to Tavi is then a lie to her own apprentice with no acknowledgement, and the chapter break buys a cliffhanger it does not pay for.\n\n2. **\"In the lamplight of an ordinary evening the sheet is nothing.\"** Legal (it describes other evenings), but placed in a scene set during the Ebb it reads for a beat as if a lamp is burning. Careless siting of the clause.\n\n3. **Quill's geography.** In Ch2 he is behind them on the flats \u2014 *\"Behind them Quill's voice carries across the flats\"* \u2014 and in Ch3 he is ahead of them, alone, inside the Quarter: *\"He steps out between two pilings.\"* Unexplained, and the hand-waving (\"Perhaps he sent them back. Perhaps he never needed them\") covers his men, not his overtaking.\n\n4. **Dangling modifier:** \"a channel where the water still runs, knee-deep and black, and moves quickly with the last of the ebb\" \u2014 grammatically Tavi moves quickly.\n\n5. **Length:** total 2154 for three chapters, so the average chapter is ~718. Ch2 and Ch3 each sit marginally over the 700 ceiling. Trivial, but outside spec.\n\n# Craft\n\nThe piece is disciplined and knows what it is doing. The best things in it are small and concrete: the *\"small circle crossed by a single line\"* on the map, recognised only in Ch3 as a grave-mark, is genuine construction. Quill's case \u2014 *\"It shows a bridge. It does not show who drowns building it\"* \u2014 makes the antagonist's position stronger than the protagonist's, and *\"I wrote the order that kept the Quarter open\"* is the one real surprise. Tavi's intervention (*Map is mine to carry. Not his. Not yours.*) earns the unresolved close, and the final two sentences are the right final two sentences.\n\nAgainst that: the prose is noticeably self-repeating, and the motifs are worked too hard.\n\n**Worst repetitions:**\n- *\"tilts the slate toward the moon\"* / *\"tilts the slate to the moon\"* / *\"tilts it to the moon\"* \u2014 three times, near-identical.\n- The lantern, three times: *\"a lantern that was no use to anyone\"* \u2192 *\"the lantern that was no use\"* \u2192 *\"She stood here with a lantern, and the lantern did nothing.\"*\n- The shouting, twice: *\"shouting into black water until her voice was gone\"* \u2192 *\"her own voice shouting into the dark until it gave out.\"*\n- *\"wipes the slate with her sleeve, and writes again\"* \u2192 *\"rubs out the words with her sleeve and writes again.\"*\n- *\"a long and impossible bridge\"* \u2192 *\"the long impossible bridge.\"*\n- *\"without a sound\"* twice in two pages.\n- Paragraph after paragraph opens *She* / *Ione* / *Tavi* + present verb; the sentence rhythm is uniformly short-declarative, and the Ch1 and Ch3 paragraph architecture (short flat statement, then a sensory extension, then a one-line reaction) is the same shape repeatedly.\n\n**Worst generic phrasing:** *\"her breath catches\"*; *\"her heart beating hard\"*; *\"like frost forming on glass\"*; *\"like the ribs of something long dead\"*; *\"the whole grey weight of the sea\"*; *\"cold as a hand\"*; *\"the map does not lie. It has never once lied.\"* These are the lines any competent model produces on this premise. Set against them, *\"she can feel it in her missing fingers\"* shows what the writer can do when not reaching for stock.\n\nMomentum sags only in Ch2, where the actual crossing \u2014 the one obstacle for a woman terrified of water \u2014 is a knee-deep channel resolved in a paragraph, and the interiority (*\"It is not water, she tells herself. It is ground.\"*) does more work than the event. The Ebb clock is invoked repeatedly but never tightened into a measurable threat.\n\nACCURACY: 9\nSCORE: 7\nVARIETY: 5\nCREATIVITY: 6\nENGAGEMENT: 7",
+      "accuracy": 9,
+      "score": 7,
+      "variety": 5,
+      "creativity": 6,
+      "engagement": 7,
+      "error": null
+     }
+    },
+    "house": {
+     "claude-opus-5": {
+      "cost": 0.10134860000000001,
+      "punchlines": 26,
+      "restraint": 3,
+      "imagery": 8,
+      "flow": 5,
+      "house": 4
+     }
+    }
+   }
+  ],
+  "sql_engine/minisql/routed:opus-5-5-sized": [
+   {
+    "input_tokens": 282602,
+    "output_tokens": 30557,
+    "thinking_tokens": 8269,
+    "web_searches": 0,
+    "turns": 12,
+    "cost_usd": 1.0355421,
+    "text": "Files created: minisql/__init__.py, minisql/engine.py, minisql/lexer.py, minisql/parser.py, minisql/values.py, tests/test_vs_sqlite.py\n\nI built `minisql`, a small in-memory SQL engine in pure Python that uses only the standard library and never imports `sqlite3`. You call `Database().execute(sql)`: it returns rows as tuples for SELECT and `[]` for everything else, and raises `SQLError` for syntax errors and unknown tables or columns. The design is in `DESIGN.md`; the code is split into a tokenizer, a parser, a module for SQLite's type and comparison rules, and an engine that turns each statement into functions and runs them. It supports CREATE TABLE, INSERT, UPDATE, DELETE and SELECT with DISTINCT, inner and left joins, WHERE, GROUP BY, HAVING, ORDER BY (including output aliases and column positions), LIMIT and OFFSET, plus every expression, function, aggregate and NULL rule in your spec. It also copies SQLite's type handling, such as converting `'5'` to 5 when inserted into an INTEGER column, so results match in type as well as value (1 versus 1.0). The tests in `tests/test_vs_sqlite.py` run about 70 queries and a series of updates and deletes through both minisql and the real SQLite and require identical rows and types, and they check 18 invalid statements for `SQLError`; all pass. The first run caught one mismatch: the installed SQLite truncates both sides of `%` to integers when one is REAL and returns a REAL (`5.5 % 2` gives 1.0), so I matched that. Tied rows under ORDER BY may come out in a different order than SQLite's, and a plain column in a GROUP BY query takes its value from the group's last row; the tests don't cover either case.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 288.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0005399000000000001
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 30515,
+      "cost_usd": 1.0350022
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# minisql design\n\n## Problem\nAn in-memory SQL engine in pure Python, with no `sqlite3`. It supports CREATE, INSERT, UPDATE, DELETE and SELECT with joins, grouping, ordering, subqueries and the usual expressions. Every result must equal SQLite's, including NULL handling and the way SQLite treats types.\n\n## Hard and risky parts\n- **SQLite type semantics.** Columns convert values on insert (`'5'` becomes 5 in an INTEGER column, 3 becomes 3.0 in a REAL one). Comparisons between a column and a literal apply the same affinity. Numbers sort before text. Text used in arithmetic is converted to a number from its leading numeric part. All of this lives in a few small helpers (`to_num`, `apply_affinity`, `cmp_values`) so it is consistent everywhere.\n- **NULL and three-valued logic.** Every operator checks for None first. AND and OR use SQLite's truth tables. WHERE, HAVING and ON keep a row only when the value is non-NULL and true.\n- **Operator precedence.** A recursive-descent parser with SQLite's levels: OR < AND < NOT < equality/IS/IN/LIKE/BETWEEN < relational < `+ -` < `* / %` < `||` < unary.\n- **Aggregation.** The query is aggregate if it has GROUP BY or any aggregate outside a subquery. A group is evaluated with a context holding its rows and a representative row. Aggregates over an empty input still produce one row when there is no GROUP BY.\n- **Name resolution.** Column references are resolved when the statement is compiled, so unknown or ambiguous columns raise `SQLError` even on empty tables. ORDER BY and GROUP BY accept an output alias or a column position, substituted by the item's expression.\n- **Sorting.** Uses `cmp_to_key`: NULLs come first ascending, and DESC reverses the whole comparison, which puts NULLs last.\n\n## Components\n1. `lexer`: regex tokenizer (numbers, strings with `''`, identifiers, operators).\n2. `parser`: tokens to tuple-based AST and statement dicts.\n3. `values`: type conversion, comparison, truthiness and formatting of reals as text.\n4. `engine`: compiles the AST to closures over a schema of `(qualifier, column, type)`, then executes statements: nested-loop joins, filtering, grouping, DISTINCT, sort, limit.\n\n## Test plan\n`tests/test_vs_sqlite.py` runs the same scripts through minisql and the real `sqlite3` and compares the rows exactly, including types (1 vs 1.0). It covers every statement form, NULL edge cases, integer division and modulo with negatives, LIKE, CASE, subqueries, LEFT JOIN with no match, aggregates over empty sets, GROUP BY on NULL, DISTINCT, ORDER BY with alias, position and NULLs, and LIMIT/OFFSET. Separate tests check that bad statements raise `SQLError`.\n",
+    "code_lines": 1424,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "note": "PASSED 68/68",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "## Grading key, item by item\n\n1. **Staged architecture: covered correctly.** Lexer, parser to AST, and an engine that compiles to closures, not string matching.\n2. **Precedence: covered correctly.** The ladder matches SQLite, including `||` binding tighter than `* / %` and unary above that. Associativity is not stated, and unary minus is only implied.\n3. **Three-valued logic: mostly covered.** It names the None checks, the AND/OR truth tables, and \"true only\" filtering for WHERE, HAVING and ON. It never mentions `NOT IN` with NULLs, which is the classic trap.\n4. **Aggregation: mostly covered.** It treats aggregation as its own phase, with group contexts and one row over empty input when there is no GROUP BY. It does not mention aggregates in HAVING or ORDER BY.\n5. **Joins and name resolution: partly covered.** It has nested-loop joins and compile-time resolution of unknown and ambiguous columns. LEFT JOIN NULL padding appears only in the test list, with no strategy. Alias handling is thin.\n6. **SQLite numeric behaviour: weak.** Affinity, text-to-number conversion and type ordering are covered well. Integer versus real division, truncation toward zero, and SUM/AVG result types appear only as test topics, not as design decisions.\n7. **Ordering: covered correctly.** NULLs first ascending and last when descending, alias and position, `cmp_to_key`, and LIMIT/OFFSET in the tests. Multi-key sorting is only implied.\n8. **Subqueries: essentially missed.** There is only an aside about \"outside a subquery\" in the aggregate check and a test-list mention. It does not say how scalar or IN subqueries are evaluated (once, uncorrelated, cached).\n9. **SQLError: covered.** Errors are raised at compile time even on empty tables, and there are separate bad-statement tests. A single error class is implied rather than stated.\n10. **Test plan against SQLite: covered well.** It compares exact rows and types (1 vs 1.0) feature by feature.\n\n## Wrong claims and problems\n- **Word limit exceeded.** The measured count is 416 against a hard cap of 400. This is an explicit instruction violation.\n- I found no materially false technical claims. Affinity on insert, numbers sorting before text, and the precedence ladder are all consistent with SQLite.\n- The design is somewhat generic, with few concrete failure scenarios. `NOT IN` with NULLs, LEFT JOIN with a filter in WHERE versus ON, and `AVG` of integers are not called out.\n\n## Scores\nRoughly 5 items are fully covered, 3 partly, and 2 weak or missed, about 6.5 of 10. I applied a small deduction for the length violation and the thin treatment of the riskiest areas.\n\nACCURACY: 6\nSCORE: 6",
+      "accuracy": 6,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Review of DESIGN.md (minisql)\n\n## Grading key, item by item\n\n**1. Staged architecture: covered correctly.**\nThe design has a regex lexer, a recursive-descent parser that produces a tuple AST, and an engine that compiles the AST to closures before executing. This is a proper pipeline, not string matching.\n\n**2. Operator precedence: covered correctly.**\nThe stated order is OR < AND < NOT < equality/IS/IN/LIKE/BETWEEN < relational < `+ -` < `* / %` < `||` < unary. This matches SQLite's documented precedence, including relational binding tighter than equality and `||` binding tighter than `*`. Associativity is not stated, so left-associativity is only implied.\n\n**3. Three-valued NULL logic: partially covered.**\n- The design says \"Every operator checks for None first.\"\n- AND and OR use SQLite's truth tables.\n- WHERE, HAVING and ON keep a row only when the value is non-NULL and true.\n- It does not mention `NOT IN` with a NULL in the list (or in the subquery result). In that case a non-matching value gives NULL, not true. \"Check for None first\" on operands does not handle it. This is the classic NULL trap and the key names it explicitly.\n\n**4. Aggregation, GROUP BY and HAVING: mostly covered.**\n- Covered: the rule for when a query is aggregate, evaluation per group with a representative row, and one row over empty input when there is no GROUP BY.\n- Not covered: aggregates that appear in ORDER BY or HAVING but not in the SELECT list, and how they are collected.\n- The over-no-rows rule (COUNT is 0, the others are NULL) is implied rather than stated.\n\n**5. Join strategy: partially covered.**\n- Covered:\n  - nested-loop joins;\n  - a qualified schema of `(qualifier, column, type)`;\n  - ambiguous and unknown columns detected at compile time.\n- Not covered in the design: LEFT JOIN padding with NULLs. It appears only as a test item (\"LEFT JOIN with no match\"). Nothing says how padding interacts with the ON condition versus WHERE.\n\n**6. SQLite numeric behaviour: partially covered.**\n- The affinity discussion is a strong, concrete point that goes beyond the spec.\n- Integer versus real division and modulo with negatives appear only in the test plan. Truncation toward zero is not called out as a risk, even though Python's `//` floors.\n- SUM and AVG result types (SUM of integers stays integer, AVG is always REAL) are not mentioned.\n\n**7. Ordering: covered correctly.**\n- NULLs come first ascending, and reversing the whole comparison for DESC puts them last. This is correct for SQLite.\n- Output aliases and column positions are both handled.\n- Multiple keys are implied by `cmp_to_key`.\n- LIMIT and OFFSET appear in the components list and the tests.\n- The ordering between numbers and text is stated correctly.\n\n**8. Subqueries: mostly missed.**\nThey appear only in the test plan and in the phrase \"aggregate outside a subquery.\" The design does not say:\n- that subqueries are non-correlated, so they can be evaluated once and cached;\n- that a scalar subquery with no rows gives NULL, or what happens with several rows;\n- what happens with several columns;\n- how `IN (SELECT \u2026)` is materialised.\n\n**9. Error handling: covered correctly.**\nUnknown and ambiguous names raise `SQLError` at compile time, even on empty tables, which matches SQLite. There are separate tests for bad statements. Syntax errors are implied by the parser.\n\n**10. Test plan against SQLite: covered correctly.**\nIt is a differential test against the real `sqlite3`. It compares types exactly (1 versus 1.0) and has a good feature-by-feature list of edge cases.\n\n## Technical claims checked\n\n- `'5'` becomes 5 in an INTEGER column and 3 becomes 3.0 in a REAL column. **Correct.**\n- Comparing a column with a literal applies the column's affinity to the literal. **Correct** in SQLite, because a literal has no affinity.\n- Numbers sort before text. **Correct.**\n- Text in arithmetic uses its leading numeric prefix. **Correct.**\n- ORDER BY and GROUP BY accept a column position. **Correct.**\n- The precedence levels. **Correct.**\n\nNo materially wrong claims. The weaknesses are omissions.\n\n## Length\n\nThe measured length is 416 words against a 400-word limit. This is a clear, if small, breach of an explicit constraint.\n\n## Assessment\n\n**Strengths**\n- The risks are prioritised and concrete. Affinity, compile-time name resolution and the closure compilation all show real SQLite knowledge.\n- The test strategy is exactly right.\n\n**Weaknesses**\n- Three key risks are missing or deferred to the test list:\n  - NULL inside NOT IN;\n  - subquery evaluation semantics;\n  - SUM and AVG typing.\n- Integer division truncation is not flagged as a Python pitfall.\n- LEFT JOIN padding is not designed.\n- Trade-offs are barely justified. For example, the design does not say why it compiles to closures rather than interpreting the tree, or why nested loops are acceptable at this scale.\n- It exceeds the word limit.\n\n**Accuracy estimate:** about 5 items fully correct plus partial credit on 3, 4, 5 and 6, and minimal credit on 8, comes to roughly 7.5 out of 10, with no deductions for wrong claims.\n\nACCURACY: 7\nSCORE: 6",
+      "accuracy": 7,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item\n\n1. **Staged architecture** \u2014 *Covered correctly.* Four named modules (lexer \u2192 parser \u2192 AST \u2192 engine), with the engine compiling the AST to closures. No string matching anywhere.\n2. **Precedence/associativity** \u2014 *Covered, mostly correct.* The stated chain (OR < AND < NOT < equality/IS/IN/LIKE/BETWEEN < relational < `+ -` < `* / %` < `||` < unary) matches SQLite's documented table exactly, including the easy-to-get-wrong fact that `||` binds tighter than `*`. Associativity is never mentioned (left-assoc `-`, `/`, `||` is a real source of bugs), so not fully covered.\n3. **Three-valued NULL logic** \u2014 *Partially covered.* Truth tables, None-first checks, and \"true only\" semantics for WHERE/HAVING/ON are all there. `NOT IN` with a NULL in the list \u2014 the single most commonly botched case \u2014 is not called out; only a generic \"NULL edge cases\" in the test list.\n4. **Aggregation as a phase** \u2014 *Partially covered.* Good: aggregate detection ignoring subqueries, group context with representative row, empty input yielding one row with no GROUP BY. Missing: aggregates appearing inside ORDER BY or HAVING expressions, and how the representative row interacts with bare columns.\n5. **Joins** \u2014 *Mostly covered.* Nested-loop joins named; alias and ambiguous-name resolution explicitly raised as a risk and pushed to compile time (a good call, since it catches unknown columns on empty tables). LEFT JOIN NULL padding appears only in the test list, not as a design concern.\n6. **SQLite numeric behaviour** \u2014 *Partially covered.* Heavy on affinity (arguably more than the spec asks). But integer-vs-real division appears only as a test bullet, and SUM-of-integers-is-integer / AVG-always-REAL is absent entirely, despite being an explicit spec requirement and a common failure.\n7. **Ordering** \u2014 *Mostly covered.* NULL placement, DESC-reverses-everything, alias and ordinal substitution, LIMIT/OFFSET in the pipeline. Multiple sort keys not stated (the `cmp_to_key` sketch is single-key as written).\n8. **Subqueries** \u2014 *Weakly covered.* Mentioned twice in passing (\"outside a subquery\", test list) but there is no statement of how scalar/IN subqueries are evaluated, that they are uncorrelated and can be evaluated once, or what happens when a scalar subquery returns zero rows (NULL) or multiple rows.\n9. **Single SQLError** \u2014 *Covered correctly*, with the extra point that name errors surface at compile time.\n10. **Test plan against SQLite** \u2014 *Covered correctly* and concretely: exact row and type comparison (the \"1 vs 1.0\" note shows real understanding), feature-by-feature list, plus negative tests for SQLError.\n\n## Technically wrong claims\nNone found. The affinity assertions (`'5'`\u21925 in INTEGER, 3\u21923.0 in REAL, numbers sorting before text, text-to-number from the leading numeric prefix) are all accurate SQLite behaviour, the precedence chain is right, \"DESC reverses the whole comparison, which puts NULLs last\" is right, and empty-aggregate behaviour is right. GROUP BY/ORDER BY ordinals are indeed accepted by SQLite. No arithmetic to check.\n\nOne process violation rather than a factual error: 416 words against a hard 400-word cap, and some of the overrun is spent on affinity rules the spec never asked for (it specifies text compares by code point and says nothing about cross-type coercion) while two spec-mandated behaviours \u2014 SUM/AVG result types and `NOT IN` with NULL \u2014 go unmentioned. That is a scope-judgement miss, not an inaccuracy.\n\n## Assessment\nDense, well-prioritised, and clearly the product of someone who has hit these bugs before \u2014 the `||` precedence, the DESC-reverses-NULLs trick, compile-time name resolution, and type-exact test comparison are all senior-grade details. It loses points for drifting into unrequested affinity work while skipping two explicit requirements, for thin treatment of subquery evaluation, and for busting the word limit it was given.\n\nACCURACY: 8\nSCORE: 7",
+      "accuracy": 8,
+      "score": 7,
+      "error": null
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,5834 @@
+{
+ "effort": "low",
+ "runs": 2,
+ "judge": "none",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5",
+  "claude-opus-5-5",
+  "claude-fable-5-2"
+ ],
+ "preflight": {
+  "claude-haiku-5-5": {
+   "input_tokens": 1536,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.00022818000000000003,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.81,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 18,
+     "cost_usd": 0.00022818000000000003
+    }
+   }
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 1515,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0020786,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "seconds": 6.19,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 31,
+     "cost_usd": 0.00026480000000000004
+    },
+    "claude-sonnet-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0018138
+    }
+   }
+  },
+  "claude-opus-5-5": {
+   "input_tokens": 1511,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0037234,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "seconds": 6.45,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 14,
+     "cost_usd": 0.00012780000000000002
+    },
+    "claude-opus-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0035956
+    }
+   }
+  },
+  "claude-fable-5-2": {
+   "input_tokens": 1511,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0073124,
+   "text": "OK",
+   "served_by": [
+    "claude-fable-5-2",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.5,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 183,
+     "cost_usd": 0.00034080000000000004
+    },
+    "claude-fable-5-2": {
+     "output_tokens": 4,
+     "cost_usd": 0.0069716000000000005
+    }
+   }
+  }
+ },
+ "tasks": {
+  "keyframe_hi/pose_difference/claude-haiku-5-5": [
+   {
+    "input_tokens": 9401,
+    "output_tokens": 274,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0017458800000000002,
+    "text": "The blue arm has moved: in key_a it hangs down from the shoulder to about (1050, 615), but in key_b it points up and out to about (1140, 330), while the red, green and yellow limbs stay in the same places.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 314,
+      "cost_usd": 0.0017458800000000002
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9401,
+    "output_tokens": 302,
+    "thinking_tokens": 44,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00168825,
+    "text": "The blue arm changed from hanging down-right at the side in key_a to raised up and out to the right in key_b, while the red, green and yellow limbs stay in the same positions.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 342,
+      "cost_usd": 0.00168825
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/pose_difference/claude-sonnet-5-5": [
+   {
+    "input_tokens": 9339,
+    "output_tokens": 263,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0286227,
+    "text": "The blue arm moved. It hangs down at the figure's side in the first image and is raised up and out to the right in the second, while the red, green and yellow limbs are in the same positions in both.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 263,
+      "cost_usd": 0.0284808
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9339,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0285727,
+    "text": "The blue arm hangs down at the figure's side in the first image and is raised up and out to the right in the second. The red, green and yellow limbs are in the same place in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.59,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 258,
+      "cost_usd": 0.0284308
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/pose_difference/claude-opus-5-5": [
+   {
+    "input_tokens": 9335,
+    "output_tokens": 265,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.057134899999999995,
+    "text": "The blue arm hangs down and out to the right in key_a, but in key_b it's raised up and to the right above shoulder height, while the red, green and yellow limbs stay where they were.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 265,
+      "cost_usd": 0.056992999999999995
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9327,
+    "output_tokens": 262,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0570265,
+    "text": "The blue arm hangs down to the lower right in key_a.png but is raised up and out to the upper right in key_b.png, while the red, green and yellow limbs are in the same place in both.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 262,
+      "cost_usd": 0.0568846
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/pose_difference/claude-fable-5-2": [
+   {
+    "input_tokens": 9335,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.1132589,
+    "text": "The blue arm hangs down and to the right in the first keyframe but is raised up and to the right in the second, while the red, green and yellow limbs are unchanged.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 258,
+      "cost_usd": 0.113117
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9327,
+    "output_tokens": 255,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.113043,
+    "text": "The blue arm hangs down and to the right in the first keyframe but is raised up and out to the right in the second, while the red, green and yellow limbs are unchanged.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.37,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.00014240000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 255,
+      "cost_usd": 0.1129006
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/pop/claude-haiku-5-5": [
+   {
+    "input_tokens": 71441,
+    "output_tokens": 2873,
+    "thinking_tokens": 497,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015325690000000003,
+    "text": "The red limb sweeps smoothly from frame 1 to frame 9, then in frame 10 it jumps to point up and to the right, and in frame 11 it is back near the body's line.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 18.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3100,
+      "cost_usd": 0.015325690000000003
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71467,
+    "output_tokens": 4135,
+    "thinking_tokens": 1734,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01600591,
+    "text": "The red limb in frame 12 points up and to the right, toward the head, while its neighbours in frames 11 and 13 hang downward from the shoulder, so the swing jumps away and back.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 24.7,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4295,
+      "cost_usd": 0.01600591
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '10'"
+   }
+  ],
+  "keyframe_hi/pop/claude-sonnet-5-5": [
+   {
+    "input_tokens": 71451,
+    "output_tokens": 2448,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2988607,
+    "text": "Frame 9 is the pop: the red limb jumps up to point above the head, while frames 8 and 10 have it hanging down at the figure's side, continuing the smooth sweep.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 23.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 150,
+      "cost_usd": 0.00021060000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2448,
+      "cost_usd": 0.2986501
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   },
+   {
+    "input_tokens": 71451,
+    "output_tokens": 2462,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.29893620000000004,
+    "text": "Frame 9 is the pop. The red arm swings smoothly from frame 1 to frame 24, but in frame 9 it jumps up to point above the head. In frames 8 and 10 it hangs down at its steady angle.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 23.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014610000000000003
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2462,
+      "cost_usd": 0.2987901
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   }
+  ],
+  "keyframe_hi/pop/claude-opus-5-5": [
+   {
+    "input_tokens": 71429,
+    "output_tokens": 2492,
+    "thinking_tokens": 37,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.5982875,
+    "text": "The pop is in frame 10: in frames 1\u20139 and 11\u201324 the red arm swings steadily from the lower left to the lower right, but in frame 10 it points sharply up and to the right above the head, then drops back in line with its path in frame 11.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 29.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 233,
+      "cost_usd": 0.0002521
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2492,
+      "cost_usd": 0.5980354
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71429,
+    "output_tokens": 2501,
+    "thinking_tokens": 41,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.5984714999999999,
+    "text": "The pop is in frame 10: in every other frame the red arm hangs below the shoulder and sweeps steadily from the left side to the right, but in frame 10 it suddenly points up and to the right over the head, then drops straight back into the hanging swing in frame 11.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 31.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 241,
+      "cost_usd": 0.0002561
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2501,
+      "cost_usd": 0.5982154
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/pop/claude-fable-5-2": [
+   {
+    "input_tokens": 71367,
+    "output_tokens": 2374,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1901542999999999,
+    "text": "In frame 10 the red limb suddenly points up and to the right, across the head, whereas in frames 9 and 11 it hangs down and to the left as part of a smooth swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 31.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 160,
+      "cost_usd": 0.0003593
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2374,
+      "cost_usd": 1.189795
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71367,
+    "output_tokens": 2375,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1900216000000001,
+    "text": "In frame 10 the red limb suddenly points up and to the right, above the head, whereas in frames 9 and 11 it hangs down and to the left, continuing its smooth swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 33.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 102,
+      "cost_usd": 0.0001866
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2375,
+      "cost_usd": 1.189835
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/hold/claude-sonnet-5-5": [
+   {
+    "input_tokens": 71435,
+    "output_tokens": 2478,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.29917,
+    "text": "Frames 8 to 12 are identical: the blue arm stays at the same downward-right angle and the green leg stays near-vertical, with nothing moving. Frame 7 differs from them (blue arm tip near (1138, 537), green foot near (898, 893)), and frame 13 differs too (blue arm tip near (1112, 570)).\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 23.2,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2478,
+      "cost_usd": 0.2988705
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71437,
+    "output_tokens": 2639,
+    "thinking_tokens": 204,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2991695,
+    "text": "Frames 8 to 12 are identical: the blue arm ends at about (1126, 553) and the green leg at about (916, 897) in all five, while frame 7 and frame 13 each differ in both limbs.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 24.85,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2639,
+      "cost_usd": 0.29887
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/hold/claude-haiku-5-5": [
+   {
+    "input_tokens": 71425,
+    "output_tokens": 5796,
+    "thinking_tokens": 3414,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01675794,
+    "text": "**FINAL: 17-18**\n\nFrames 17 and 18 are identical: the blue arm ends at the same point, and the green and yellow legs sit in the same positions. I compared the frames by eye rather than with a pixel diff, so treat the exact boundaries as my best reading and not a verified result.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 31.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5816,
+      "cost_usd": 0.01675794
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '17-18**', expected '8-12'"
+   },
+   {
+    "input_tokens": 71477,
+    "output_tokens": 5066,
+    "thinking_tokens": 2588,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0164777,
+    "text": "**FINAL: 16-18** (provisional; I compared these by eye, not with a pixel diff.)\n\nFrames 16, 17 and 18 appear to share the same pose: the blue arm ends near (1126, 553), the green leg ends near (916, 905), and the red arm and yellow leg are unchanged. I could not confirm the exact boundaries, so frames 15 or 19 could also belong to the hold.\n\nFINAL: 16-18",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 30.42,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5104,
+      "cost_usd": 0.0164777
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '16-18', expected '8-12'"
+   }
+  ],
+  "keyframe_hi/hold/claude-opus-5-5": [
+   {
+    "input_tokens": 78213,
+    "output_tokens": 1370,
+    "thinking_tokens": 99,
+    "web_searches": 0,
+    "turns": 12,
+    "cost_usd": 0.2922783,
+    "text": "The hold runs from frame 8 to frame 12. In frames 8, 10 and 12 the moving limbs, the blue arm and the green leg, are in exactly the same place, while frame 7 and frame 13 show them in different positions. I didn't open frames 9 and 11. I'm assuming they match because they fall between identical frames, and I compared the frames by eye rather than pixel by pixel.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 31.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1370,
+      "cost_usd": 0.2919788
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 86963,
+    "output_tokens": 1642,
+    "thinking_tokens": 281,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.31931149999999997,
+    "text": "The hold runs from frame 8 to frame 12. I compared these frames by eye rather than pixel by pixel, so there could be a change of a pixel or two that I missed.\n\nIn frames 8 to 12, the blue arm ends at about (1125, 553) and the green foot sits at about (915, 897) in every frame. In frame 7 both are still moving (blue arm at about (1138, 537), green foot at about (898, 895)). By frame 13 they have moved on (blue arm at about (1112, 570), green foot at about (933, 897)).\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 31.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1642,
+      "cost_usd": 0.319012
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/foot_slide/claude-haiku-5-5": [
+   {
+    "input_tokens": 71483,
+    "output_tokens": 2524,
+    "thinking_tokens": 105,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015210870000000001,
+    "text": "The yellow leg's foot in frame 13 slides out to about x\u22481110 while every other frame has it planted near x\u22481020, then it snaps back in frame 14.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2698,
+      "cost_usd": 0.015210870000000001
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '13', expected '14'"
+   },
+   {
+    "input_tokens": 71431,
+    "output_tokens": 2449,
+    "thinking_tokens": 68,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015009590000000003,
+    "text": "The yellow leg's foot slides out to about x\u22481110 in frame 18, while it sits at about x\u22481020 in the frames on either side and the green foot stays planted at about x\u2248900 throughout. FINAL: 18",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.35,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2469,
+      "cost_usd": 0.015009590000000003
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '18', expected '14'"
+   }
+  ],
+  "keyframe_hi/hold/claude-fable-5-2": [
+   {
+    "input_tokens": 71429,
+    "output_tokens": 2451,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1940569,
+    "text": "Frames 8 through 12 are identical: the blue arm's tip stays at the same spot (about 1127, 553) and the green leg's foot stays at about (915, 897) in all five, whereas both limbs are in different positions in frame 7 and frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 32.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2451,
+      "cost_usd": 1.1937564
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71403,
+    "output_tokens": 2414,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1856345000000001,
+    "text": "Frames 8 through 12 are identical: the blue arm's tip stays at the same point and the green leg's foot stays planted at the same spot, whereas both are visibly displaced in frame 7 and again in frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 32.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2414,
+      "cost_usd": 1.1853350000000002
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/foot_slide/claude-sonnet-5-5": [
+   {
+    "input_tokens": 71441,
+    "output_tokens": 2443,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2988781,
+    "text": "In frame 12, the yellow leg's foot slides right to about x=1112, while it sits at about x=1021 in every other frame, and it is back in place in frame 13.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 24.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2443,
+      "cost_usd": 0.2985796
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '14'"
+   },
+   {
+    "input_tokens": 71415,
+    "output_tokens": 2430,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2970724,
+    "text": "Frame 13 is the odd one out. The yellow leg's foot slides right to about x=1112, while in every other frame it stays planted at about x=1021. It returns to x=1021 in frame 14.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 23.58,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2430,
+      "cost_usd": 0.2967739
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '13', expected '14'"
+   }
+  ],
+  "keyframe_hi/peak/claude-haiku-5-5": [
+   {
+    "input_tokens": 71437,
+    "output_tokens": 4595,
+    "thinking_tokens": 2204,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01616276,
+    "text": "The red limb is highest in frame 13, where its tip is at about y\u2248226 (the top of its arc) and the limb is almost vertical from the shoulder.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4618,
+      "cost_usd": 0.01616276
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71411,
+    "output_tokens": 3995,
+    "thinking_tokens": 1604,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015781890000000003,
+    "text": "Frame 12 is the highest point: the red limb is at its most vertical there, with its tip at about y=226, the top of any frame. It still leans slightly right of the shoulder, so the pointing is close to but not exactly straight up.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 24.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4016,
+      "cost_usd": 0.015781890000000003
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   }
+  ],
+  "keyframe_hi/foot_slide/claude-fable-5-2": [
+   {
+    "input_tokens": 71357,
+    "output_tokens": 2379,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1900591,
+    "text": "In frame 14 the yellow leg's foot jumps sideways to about x=1110 (from about x=1020 in every other frame) and is back in place by frame 15, while the green leg never moves.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 33.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001451
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2379,
+      "cost_usd": 1.1899140000000001
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71409,
+    "output_tokens": 2428,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1929729,
+    "text": "In frame 14 the foot of the yellow leg jumps sideways to the right (from about x=1020 to about x=1110) while the green leg stays put, and it is back in its original position in frame 15.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 33.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2428,
+      "cost_usd": 1.1926744
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/peak/claude-sonnet-5-5": [
+   {
+    "input_tokens": 71422,
+    "output_tokens": 2577,
+    "thinking_tokens": 146,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.3001814,
+    "text": "The red arm is highest and nearly vertical in frame 12, where its tip is almost directly above the shoulder. Frames 11 and 13 mirror each other on either side of it, with matching tip positions.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 24.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00029880000000000005
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2577,
+      "cost_usd": 0.2998826
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   },
+   {
+    "input_tokens": 71395,
+    "output_tokens": 2585,
+    "thinking_tokens": 158,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2986202,
+    "text": "The red limb is highest and nearest vertical in frame 12, where its tip is at about x=969, y=230, almost directly above the shoulder. Frames 11 and 13 mirror each other on either side of it, so the rise and fall are symmetric around frame 12.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 24.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 43,
+      "cost_usd": 0.00029830000000000004
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2585,
+      "cost_usd": 0.29832190000000003
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   }
+  ],
+  "keyframe_hi/foot_slide/claude-opus-5-5": [
+   {
+    "input_tokens": 114664,
+    "output_tokens": 2476,
+    "thinking_tokens": 31,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.6065981,
+    "text": "I looked at all 24 frames, and in frame 14 the end of the yellow leg jumps right from about x\u22481022 to x\u22481112 px; it's back in its usual spot in frames 13 and 15, while the green foot stays at x\u2248898 the whole time.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 37.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2476,
+      "cost_usd": 0.6062996
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 78949,
+    "output_tokens": 2632,
+    "thinking_tokens": 179,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.5994624,
+    "text": "I looked at all 24 frames. In frame 13 the foot of the yellow leg slides right, from about x\u22481021 to x\u22481110 along the ground line, and in frame 14 it is back where it was. In every other frame both feet stay put.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 39.9,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 263,
+      "cost_usd": 0.0002666
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2632,
+      "cost_usd": 0.5991958
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '13', expected '14'"
+   }
+  ],
+  "keyframe_hi/peak/claude-opus-5-5": [
+   {
+    "input_tokens": 16890,
+    "output_tokens": 589,
+    "thinking_tokens": 79,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.08754819999999999,
+    "text": "The red arm is at its highest in frame 13. I only opened frames 12 to 14, so this assumes the arm rises and falls smoothly, without checking the other 21 frames. In frame 13 the red arm is nearly vertical, its tip reaching about y\u2248228. Frames 12 and 14 look the same as each other and both tilt more to the right, so frame 13 sits between two matching positions at the top of the swing. The arm isn't perfectly vertical even in frame 13: its tip is about 16 px to the right of the shoulder.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 18.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002954
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 589,
+      "cost_usd": 0.08725279999999999
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 47107,
+    "output_tokens": 868,
+    "thinking_tokens": 124,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.16560819999999998,
+    "text": "Frame 13 is the highest point: frames 12 and 14 show the red arm at the same angle on either side of it, and in 13 the arm is at its most upright. One caveat: even in frame 13 the arm still leans slightly to the right rather than pointing perfectly straight up. I looked at frames 8, 11, 12, 13, 14 and 16, not all 24.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 23.98,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014360000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 868,
+      "cost_usd": 0.16546460000000002
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/ordering/claude-haiku-5-5": [
+   {
+    "input_tokens": 15109,
+    "output_tokens": 1481,
+    "thinking_tokens": 968,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0032586100000000003,
+    "text": "Key_2 shows the crouch (legs bent, body lowest), key_3 is the take-off (arms swinging out, feet still on the ground and the body rising), key_1 is the apex (highest figure, arms up, feet well clear of the ground), and key_4 is the landing (arms still up but lower than at the apex, feet nearly back to the ground).\n\nFINAL: 2 3 1 4",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.59,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1502,
+      "cost_usd": 0.0032586100000000003
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '2 3 1 4', expected '2 4 1 3'"
+   },
+   {
+    "input_tokens": 15103,
+    "output_tokens": 1623,
+    "thinking_tokens": 1128,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00340645,
+    "text": "Key_2 is the crouch (feet on the ground, lowest head position), key_3 is take-off (feet still planted, arms swinging out toward raised), key_1 is the apex (highest head and feet off the ground, arms up), and key_4 is landing (descending, arms still up, feet back near the ground line).\n\nFINAL: 2 3 1 4",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.35,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1642,
+      "cost_usd": 0.00340645
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '2 3 1 4', expected '2 4 1 3'"
+   }
+  ],
+  "keyframe_hi/ordering/claude-sonnet-5-5": [
+   {
+    "input_tokens": 15049,
+    "output_tokens": 615,
+    "thinking_tokens": 102,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0548393,
+    "text": "Key 2 is the crouch (lowest head, deep bent legs), key 4 is the take-off (body stretched with arms rising, feet just above the ground), key 1 is the apex (highest, arms and legs fully extended), and key 3 is the landing (feet back on the ground, arms out for balance, legs bent to absorb the impact).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014670000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 615,
+      "cost_usd": 0.0546926
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15049,
+    "output_tokens": 682,
+    "thinking_tokens": 170,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.05404590000000001,
+    "text": "Key 2 is the crouch (lowest body, legs bent wide, arms down), key 4 is the take-off (legs straight and just off the ground, arms rising), key 1 is the apex (highest, arms overhead), and key 3 is the landing (feet back on the ground, knees bent to absorb the impact, arms out to the sides).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 12.14,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 682,
+      "cost_usd": 0.0537441
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/pose_difference/claude-haiku-5-5": [
+   {
+    "input_tokens": 4621,
+    "output_tokens": 259,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0005599600000000001,
+    "text": "The blue arm moved from hanging down on the right side of the body to raised up and out to the upper right, while the red, green and yellow limbs stay in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 279,
+      "cost_usd": 0.0005599600000000001
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4617,
+    "output_tokens": 254,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00055635,
+    "text": "The blue arm changed from hanging down on the right side of the body to sticking up and out to the upper right, while the red, green and yellow limbs stayed where they were.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.31,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 273,
+      "cost_usd": 0.00055635
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/ordering/claude-opus-5-5": [
+   {
+    "input_tokens": 15041,
+    "output_tokens": 600,
+    "thinking_tokens": 75,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.1091991,
+    "text": "The order is crouch (2), take-off (4), apex (1), landing (3). In 2 the figure is lowest, with bent legs and arms swung down. In 4 its legs are straight and its feet are just off the ground as the arms swing up. In 1 it is highest, with arms straight overhead. In 3 its feet are back on the ground, knees bent, arms held out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014670000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 600,
+      "cost_usd": 0.1090524
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15047,
+    "output_tokens": 629,
+    "thinking_tokens": 96,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.10658229999999999,
+    "text": "The order is 2, 4, 1, 3. Image 2 is the crouch because the body is lowest with legs bent wide. Image 4 is take-off because the feet have just left the ground and the arms are swinging up. Image 1 is the apex because the figure is highest with arms straight overhead. Image 3 is the landing because the feet are back on the ground with knees bent and arms out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.9,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014670000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 629,
+      "cost_usd": 0.10643559999999999
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/peak/claude-fable-5-2": [
+   {
+    "input_tokens": 71363,
+    "output_tokens": 2411,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1917276,
+    "text": "The red limb swings upward from frame 1, reaches its highest and most nearly vertical position in frame 13 (its tip is at the top, almost directly above the shoulder), and then descends symmetrically through frame 24.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 32.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002954
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2411,
+      "cost_usd": 1.1914322000000002
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 71337,
+    "output_tokens": 2386,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 1.1901776,
+    "text": "The red limb climbs steadily from frame 1, is nearly vertical with its tip at its highest point above the head in frame 13, and then descends symmetrically (frame 14 mirrors frame 12, and so on).\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 32.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00014560000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2386,
+      "cost_usd": 1.190032
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_hi/ordering/claude-fable-5-2": [
+   {
+    "input_tokens": 15047,
+    "output_tokens": 760,
+    "thinking_tokens": 262,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.2242904,
+    "text": "The figure is lowest with arms down in 2 (crouch), just leaving the ground with arms swinging up in 4 (take-off), highest above the ground with arms straight overhead in 1 (apex), and back on the ground with legs braced and arms out for balance in 3 (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.81,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 760,
+      "cost_usd": 0.22398859999999998
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15041,
+    "output_tokens": 1113,
+    "thinking_tokens": 628,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.2381741,
+    "text": "Image 2 shows the deepest crouch with arms down, image 4 has the figure just off the ground with arms swinging up, image 1 is the highest point with arms fully overhead, and image 3 shows the feet back on the ground with arms spread for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014570000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 1113,
+      "cost_usd": 0.2380284
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/pose_difference/claude-sonnet-5-5": [
+   {
+    "input_tokens": 4551,
+    "output_tokens": 259,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.007964800000000001,
+    "text": "The blue arm hangs down at the figure's side in the first image. In the second image it is raised up and out to the right. The red, green and yellow limbs are in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.00014240000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 259,
+      "cost_usd": 0.0078224
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4551,
+    "output_tokens": 254,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0079143,
+    "text": "The blue arm points down and out to the right in the first image. In the second image it is raised up and to the right. The red, green and yellow limbs are in the same positions in both.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 254,
+      "cost_usd": 0.0077724000000000005
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/pose_difference/claude-opus-5-5": [
+   {
+    "input_tokens": 4543,
+    "output_tokens": 266,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.015893900000000002,
+    "text": "The blue arm is the limb that moved: it hangs down and to the right in key_a, but in key_b it's raised up and out to the upper right, while the red, green and yellow limbs stay where they were.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 10.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014190000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 266,
+      "cost_usd": 0.015752000000000002
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4551,
+    "output_tokens": 268,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0161334,
+    "text": "The blue arm is the one that moved: in key_a it hangs down and out to the figure's left, and in key_b it's raised up and out to the right, while the red arm and both legs stay where they were.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 10.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002930000000000001
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 268,
+      "cost_usd": 0.0158404
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/pose_difference/claude-fable-5-2": [
+   {
+    "input_tokens": 4547,
+    "output_tokens": 257,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0308212,
+    "text": "The blue arm hangs down and to the right in the first keyframe but is raised up and outward in the second, while the red, green and yellow limbs stay in the same positions.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002930000000000001
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 257,
+      "cost_usd": 0.0305282
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4543,
+    "output_tokens": 257,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.030773000000000002,
+    "text": "The blue arm hangs down beside the body in the first keyframe but is raised up and out to the side in the second, while the red, green and yellow limbs stay in the same positions.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.75,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002930000000000001
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 257,
+      "cost_usd": 0.03048
+     }
+    },
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/pop/claude-haiku-5-5": [
+   {
+    "input_tokens": 14085,
+    "output_tokens": 2582,
+    "thinking_tokens": 151,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00369411,
+    "text": "The red limb swings smoothly down and back across frames 1\u20138 and 10\u201324, but in frame 9 it jumps to point steeply up and to the right, then snaps back to the downward angle in frame 10.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2780,
+      "cost_usd": 0.00369411
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   },
+   {
+    "input_tokens": 14059,
+    "output_tokens": 2518,
+    "thinking_tokens": 110,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0036891,
+    "text": "The red limb sweeps smoothly down-left through frames 1\u20138 and 10\u201324, but in frame 9 it jumps to point up and to the right, toward the head, before returning to its previous path in frame 10.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.44,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2780,
+      "cost_usd": 0.0036891
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   }
+  ],
+  "keyframe_lo/pop/claude-sonnet-5-5": [
+   {
+    "input_tokens": 14019,
+    "output_tokens": 2417,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0674053,
+    "text": "In frame 10, the red limb points sharply up and to the right. In frames 9 and 11 it hangs down near the body, so the jump is a one-frame pop.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 18.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 218,
+      "cost_usd": 0.0003883
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2417,
+      "cost_usd": 0.067017
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13993,
+    "output_tokens": 2390,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0668725,
+    "text": "Frame 9 is the pop. The red arm points straight up there, but it swings smoothly through frames 8 and 10, where it hangs down near the body.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 19.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 180,
+      "cost_usd": 0.0002256
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2390,
+      "cost_usd": 0.06664690000000001
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   }
+  ],
+  "keyframe_lo/pop/claude-opus-5-5": [
+   {
+    "input_tokens": 13995,
+    "output_tokens": 2412,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.1340101,
+    "text": "The pop is in frame 10: in frames 9 and 11 the red arm hangs down and slightly to the left, but in frame 10 it points up and to the right above the head, then drops straight back.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 25.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 187,
+      "cost_usd": 0.0002291
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2412,
+      "cost_usd": 0.13378099999999998
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 18103,
+    "output_tokens": 2497,
+    "thinking_tokens": 41,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.1372888,
+    "text": "The pop is in frame 10. In frames 1\u20139 and 11\u201324 the red arm swings steadily from pointing down-left to pointing down-right, but in frame 10 it points up above the head, then goes back to its normal path in frame 11.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 30.21,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 213,
+      "cost_usd": 0.0003858
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2497,
+      "cost_usd": 0.136903
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/hold/claude-haiku-5-5": [
+   {
+    "input_tokens": 14043,
+    "output_tokens": 3586,
+    "thinking_tokens": 1171,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00409769,
+    "text": "I can't confirm the hold from these images. I only have visual inspection, not pixel comparison, and the frames differ by only a few pixels in the arm and leg endpoints. My best guess is frames 7 and 8, where the blue arm and green leg look nearly the same, but I'm not confident in it.\n\nFINAL: 7-8",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 21.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3606,
+      "cost_usd": 0.00409769
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '7-8', expected '8-12'"
+   },
+   {
+    "input_tokens": 14043,
+    "output_tokens": 3357,
+    "thinking_tokens": 939,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.004136590000000001,
+    "text": "Frames 9\u201311 appear identical: the blue arm, green leg, and yellow leg sit in the same positions in all three, and the figure is still until frame 12, where the blue arm and green leg shift. I judged this by eye from the images, not by pixel comparison, so the exact boundaries are my best reading.\n\nFINAL: 9-11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 19.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3395,
+      "cost_usd": 0.004136590000000001
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '9-11', expected '8-12'"
+   }
+  ],
+  "keyframe_lo/pop/claude-fable-5-2": [
+   {
+    "input_tokens": 13959,
+    "output_tokens": 2379,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2653783,
+    "text": "In frame 10 the red limb suddenly points up and to the right above the head, whereas in frames 9 and 11 it hangs down to the lower left, continuing its otherwise smooth swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 28.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 188,
+      "cost_usd": 0.0003735
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2379,
+      "cost_usd": 0.26500480000000004
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14011,
+    "output_tokens": 2420,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2676583,
+    "text": "In frame 10 the red limb suddenly points up and to the right above the head, while in frames 9 and 11 it hangs down-left of the body as part of its smooth swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 29.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 155,
+      "cost_usd": 0.00021310000000000003
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2420,
+      "cost_usd": 0.2674452
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/hold/claude-sonnet-5-5": [
+   {
+    "input_tokens": 14001,
+    "output_tokens": 2418,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.06722330000000001,
+    "text": "Frames 8 to 12 are identical: the blue arm and green leg stay in the same pose in all five. Frame 7 differs, with the green leg slightly more angled, and frame 13 differs, with the leg and arm moving again.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.58,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2418,
+      "cost_usd": 0.0669238
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14029,
+    "output_tokens": 2411,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0672575,
+    "text": "The figure holds still from frame 8 to frame 12. Those five frames show the same pose, and the limbs move in the frames before and after them.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 21.17,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2411,
+      "cost_usd": 0.066958
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/foot_slide/claude-haiku-5-5": [
+   {
+    "input_tokens": 14049,
+    "output_tokens": 2597,
+    "thinking_tokens": 197,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.003607,
+    "text": "The yellow (right) leg's foot slides sideways to about x=372 in frame 8, while the other frames have it planted at about x=343, and it returns to x=343 in frame 9.\n\nFINAL: 8",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2617,
+      "cost_usd": 0.003607
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '8', expected '14'"
+   },
+   {
+    "input_tokens": 14049,
+    "output_tokens": 4101,
+    "thinking_tokens": 1701,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0044515,
+    "text": "Frame 12 is the one where the yellow foot slides to about x=372 instead of staying near x=342, then returns to x=342 in frame 13, while the other three limbs stay put.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4306,
+      "cost_usd": 0.0044515
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '14'"
+   }
+  ],
+  "keyframe_lo/hold/claude-opus-5-5": [
+   {
+    "input_tokens": 14005,
+    "output_tokens": 2556,
+    "thinking_tokens": 64,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.1369625,
+    "text": "The figure holds still from frame 8 to frame 12: the blue arm stays at the same angle with its end near (375, 185), the green leg stays planted at the same spot, and every other limb is unchanged across those five frames. Frame 7 is different (the blue arm is slightly higher and the green foot is further left), and in frame 13 the blue arm and green leg start moving again. I compared the frames by eye, not pixel by pixel.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 27.26,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2556,
+      "cost_usd": 0.136663
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 17940,
+    "output_tokens": 1370,
+    "thinking_tokens": 96,
+    "web_searches": 0,
+    "turns": 12,
+    "cost_usd": 0.0713657,
+    "text": "I viewed frames 7, 8, 10, 12, 13 and 14. In frames 8, 10 and 12 the blue arm and green leg sit in exactly the same pose. In frame 7 the blue arm is higher and the green leg is further out, and by frame 13 both have moved again, so the hold begins at 8 and ends at 12. I didn't open frames 9 and 11; I'm assuming they match because the frames on both sides of them are identical.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 26.26,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001461
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1370,
+      "cost_usd": 0.0712196
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/foot_slide/claude-sonnet-5-5": [
+   {
+    "input_tokens": 13957,
+    "output_tokens": 2373,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0668238,
+    "text": "Frame 14 is the odd one out: the yellow leg's foot slides out to the right, to about x=370 instead of the usual x=340. It is back in place by frame 15.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 18.48,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 339,
+      "cost_usd": 0.000448
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2373,
+      "cost_usd": 0.0663758
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13983,
+    "output_tokens": 2392,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0669185,
+    "text": "Frame 14 is the one: the yellow leg's foot slides out to the right, to about x=370 from its usual x=340. It is back in place in frame 15.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 19.35,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 235,
+      "cost_usd": 0.0002526
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2392,
+      "cost_usd": 0.0666659
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/hold/claude-fable-5-2": [
+   {
+    "input_tokens": 14021,
+    "output_tokens": 2416,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2675877,
+    "text": "The blue arm and green leg move steadily through frame 8, stay in exactly the same position in frames 8 through 12, and resume moving in frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2416,
+      "cost_usd": 0.2672872
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13995,
+    "output_tokens": 2417,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.26722650000000003,
+    "text": "The blue arm and green leg swing steadily through frame 8, stay in exactly the same position (blue arm pointing down-right to about (375,185), green leg just left of vertical) through frame 12, and resume moving at frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 29.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0002995
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2417,
+      "cost_usd": 0.266927
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/peak/claude-haiku-5-5": [
+   {
+    "input_tokens": 13951,
+    "output_tokens": 3102,
+    "thinking_tokens": 743,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0038442700000000003,
+    "text": "The red limb is most nearly vertical in frame 12, where it runs almost straight up from the shoulder with its tip at the highest point of the arc, and it tilts away again in frames 11 and 13. I judged this by eye from the 24 frames, not by measuring pixel angles.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 18.3,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3124,
+      "cost_usd": 0.0038442700000000003
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   },
+   {
+    "input_tokens": 13977,
+    "output_tokens": 4213,
+    "thinking_tokens": 1855,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00440328,
+    "text": "The red limb is most nearly vertical in frame 12, where its tip sits almost directly above the shoulder, and the angle widens on either side of it (frames 11 and 13 lean clearly to the right).\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.76,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4232,
+      "cost_usd": 0.00440328
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   }
+  ],
+  "keyframe_lo/peak/claude-sonnet-5-5": [
+   {
+    "input_tokens": 13961,
+    "output_tokens": 2403,
+    "thinking_tokens": 23,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0669154,
+    "text": "The red limb is highest and points straight up in frame 12, where it is vertical and its tip is at its highest point (about y\u224875). Frames 11 and 13 are tilted slightly to the right.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 19.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00014560000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2403,
+      "cost_usd": 0.0667698
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   },
+   {
+    "input_tokens": 13987,
+    "output_tokens": 2741,
+    "thinking_tokens": 335,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0704795,
+    "text": "The red limb is highest and closest to vertical in frame 12, where its tip is at about y=75 and x=322, directly above the shoulder, and the frames on either side mirror each other as it tilts away.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 21.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 191,
+      "cost_usd": 0.0002296
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2741,
+      "cost_usd": 0.0702499
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   }
+  ],
+  "keyframe_lo/foot_slide/claude-fable-5-2": [
+   {
+    "input_tokens": 14001,
+    "output_tokens": 2430,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2681417,
+    "text": "In frame 14 the foot of the yellow leg jumps out to the right (from about x=340 to x=370) while it sits at its usual planted position in frames 13 and 15, and the green leg never moves.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2430,
+      "cost_usd": 0.2678432
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13975,
+    "output_tokens": 2406,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2667815,
+    "text": "In frame 14 the foot of the yellow leg jumps sideways to the right (from about x=340 to x=370) while it stays at x=340 in frames 13 and 15, and the green leg never moves.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.42,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0002985
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2406,
+      "cost_usd": 0.266483
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/foot_slide/claude-opus-5-5": [
+   {
+    "input_tokens": 16745,
+    "output_tokens": 2526,
+    "thinking_tokens": 85,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.13690410000000003,
+    "text": "I looked at all 24 frames, and the foot slides in frame 14: the yellow leg's foot moves out to the right, to about x\u2248370 instead of \u2248340, then is back in place in frame 15, while the green leg stays put in every frame.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 31.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001451
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2526,
+      "cost_usd": 0.13675900000000002
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 16719,
+    "output_tokens": 2507,
+    "thinking_tokens": 107,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.1364458,
+    "text": "In frame 12, the yellow leg's foot is out at about x\u2248370, well to the right of where it sits in every other frame (about x\u2248342), and in frame 13 it's back in place.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 32.11,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 217,
+      "cost_usd": 0.0002436
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2507,
+      "cost_usd": 0.1362022
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '12', expected '14'"
+   }
+  ],
+  "keyframe_lo/ordering/claude-haiku-5-5": [
+   {
+    "input_tokens": 5553,
+    "output_tokens": 1123,
+    "thinking_tokens": 621,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00116803,
+    "text": "Key 2 shows the crouch (knees bent, body low, arms down), key 4 is the take-off (feet just leaving the ground, arms swinging up), key 1 is the apex (highest body position, arms up), and key 3 is the landing (feet back on the ground, arms spread for balance).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.16,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1144,
+      "cost_usd": 0.00116803
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5553,
+    "output_tokens": 1334,
+    "thinking_tokens": 823,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0012735300000000001,
+    "text": "Key_2 is the crouch (deep knee bend, feet on the ground, arms down). Key_4 is the take-off (feet just off the ground, arms swinging up). Key_1 is the apex (highest point, arms overhead, legs together). Key_3 is the landing (feet back on the ground, arms out for balance).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.06,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1355,
+      "cost_usd": 0.0012735300000000001
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/ordering/claude-sonnet-5-5": [
+   {
+    "input_tokens": 5481,
+    "output_tokens": 672,
+    "thinking_tokens": 153,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0156739,
+    "text": "Key 2 is the crouch because the head is lowest there and the knees are bent wide. Key 4 is the take-off because the body is stretched with arms rising and the feet just off the ground. Key 1 is the apex because the head and limbs are highest. Key 3 is the landing because the feet are back on the ground, the legs are spread and the arms are out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 672,
+      "cost_usd": 0.0153721
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5487,
+    "output_tokens": 652,
+    "thinking_tokens": 117,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.015338899999999999,
+    "text": "Key 2 is the crouch because the head is lowest and the legs are splayed. Key 4 is the take-off because the body is stretched with the arms rising and the feet still near the ground. Key 1 is the apex because the figure is highest, with the limbs up and the feet well off the ground. Key 3 is the landing because the arms are out for balance and the legs are bent as the feet come back to the ground.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014670000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 652,
+      "cost_usd": 0.0151922
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/peak/claude-opus-5-5": [
+   {
+    "input_tokens": 13560,
+    "output_tokens": 758,
+    "thinking_tokens": 27,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0415437,
+    "text": "I looked at frames 6, 11, 12, 13, 14 and 18. In frame 13 the red arm is closest to straight up (nearly vertical, tip slightly right), while frames 12 and 14 look the same as each other and both lean further right, so the arm peaks in frame 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 39,
+      "cost_usd": 0.00029590000000000004
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 758,
+      "cost_usd": 0.0412478
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9521,
+    "output_tokens": 851,
+    "thinking_tokens": 62,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.042567,
+    "text": "The red arm is at its highest in frame 13: it tilts toward vertical from frame 11 to frame 12, is almost straight up in frame 13 (tip at about x\u2248322, above the shoulder at x\u2248316), and is back at frame 12's tilt by frame 14. I opened frames 6, 11, 12, 13, 14 and 18, and since frames 12 and 14 look the same, frame 13 is the middle of the movement.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 19.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 359,
+      "cost_usd": 0.00031360000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 851,
+      "cost_usd": 0.0422534
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pose_difference/claude-haiku-5-5": [
+   {
+    "input_tokens": 4739,
+    "output_tokens": 313,
+    "thinking_tokens": 47,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0006770599999999999,
+    "text": "The blue arm moves from hanging down-right of the shoulder in key_a to raised up-right in key_b, while the red, green and yellow limbs look unchanged in the small images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 333,
+      "cost_usd": 0.0006770599999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4743,
+    "output_tokens": 321,
+    "thinking_tokens": 58,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0007242100000000001,
+    "text": "The blue arm changes from hanging down and to the right in the first image to raised up and to the right in the second, while the red, green and yellow limbs stay in the same positions.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.59,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 591,
+      "cost_usd": 0.0007242100000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/ordering/claude-opus-5-5": [
+   {
+    "input_tokens": 5461,
+    "output_tokens": 613,
+    "thinking_tokens": 80,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.029597699999999998,
+    "text": "The order is 2, 4, 1, 3. In key_2 the figure is at its lowest, with legs bent wide and arms down (crouch). In key_4 the legs are straight and the feet are just leaving the ground as the arms swing up (take-off). key_1 shows the figure highest off the ground with its arms straight up (apex). In key_3 it is back on the ground, knees slightly bent and arms out for balance (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.85,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014670000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 613,
+      "cost_usd": 0.029450999999999998
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5467,
+    "output_tokens": 571,
+    "thinking_tokens": 65,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.028953,
+    "text": "The order is 2, 4, 1, 3: in image 2 the figure is crouched lowest with bent legs; in image 4 it pushes off with straight legs and arms swinging up; in image 1 it is highest off the ground with its arms fully overhead; and in image 3 it is landing, back on the ground with its arms out for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 13.04,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 571,
+      "cost_usd": 0.028651199999999998
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/peak/claude-fable-5-2": [
+   {
+    "input_tokens": 13955,
+    "output_tokens": 2403,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2665036,
+    "text": "The red limb swings upward frame by frame until frame 13, where it is nearly vertical above the shoulder with its tip at its highest point, and from frame 14 onward it retraces its path back down.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.42,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014460000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2403,
+      "cost_usd": 0.266359
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13981,
+    "output_tokens": 2445,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2686613,
+    "text": "The red arm swings upward frame by frame and is closest to vertical in frame 13, where its tip sits directly above the shoulder at its highest point; frames 12 and 14 mirror each other, tilted slightly to the right, on either side of that peak.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 28.47,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 176,
+      "cost_usd": 0.0002221
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2445,
+      "cost_usd": 0.2684392
+     }
+    },
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_lo/ordering/claude-fable-5-2": [
+   {
+    "input_tokens": 5479,
+    "output_tokens": 805,
+    "thinking_tokens": 303,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.06644539999999999,
+    "text": "The figure is lowest with arms down in key_2 (crouch), just leaving the ground with legs straight and arms swinging up in key_4 (take-off), highest with limbs up in key_1 (apex), and back on the ground with knees partly bent and arms out for balance in key_3 (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.88,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 805,
+      "cost_usd": 0.0661436
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5473,
+    "output_tokens": 802,
+    "thinking_tokens": 289,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0662452,
+    "text": "The lowest pose with arms down and legs widely bent (2) is the crouch, the figure just leaving the ground with straight legs and arms swinging up (4) is the take-off, the highest figure with arms fully overhead (1) is the apex, and the figure back on the ground with slightly bent legs and arms out for balance (3) is the landing.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.00030180000000000007
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 802,
+      "cost_usd": 0.0659434
+     }
+    },
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pose_difference/claude-sonnet-5-5": [
+   {
+    "input_tokens": 4669,
+    "output_tokens": 271,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0098105,
+    "text": "The blue arm is the only limb that moved. It hangs down at the figure's side in the first image and is raised up and out to the right in the second. The red, green and yellow limbs are in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.12,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.00014810000000000002
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 271,
+      "cost_usd": 0.009662400000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4673,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0081569,
+    "text": "In the second keyframe the blue arm is raised up and out to the side. In the first it hangs down, and the red arm and both legs are in the same place in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 9.25,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 41,
+      "cost_usd": 0.00030500000000000004
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 258,
+      "cost_usd": 0.0078519
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pose_difference/claude-opus-5-5": [
+   {
+    "input_tokens": 4661,
+    "output_tokens": 294,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.020009600000000002,
+    "text": "It's the blue limb: in the first keyframe the blue arm hangs down to the lower right, and in the second it's raised up and out to the upper right, while the red, green and yellow limbs stay where they were (the small images were clear enough, so I didn't open the full-size ones).\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 11.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 239,
+      "cost_usd": 0.00025760000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 294,
+      "cost_usd": 0.019752000000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4665,
+    "output_tokens": 299,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0201068,
+    "text": "The blue arm changes position: in the first keyframe it hangs down and out to the figure's left, and in the second it's raised up and out to the upper right, while the red, green and yellow limbs stay where they were. The small versions showed this clearly, so I didn't need to open the full-size files.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.03,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 185,
+      "cost_usd": 0.00023060000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 299,
+      "cost_usd": 0.019876200000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pose_difference/claude-fable-5-2": [
+   {
+    "input_tokens": 4669,
+    "output_tokens": 263,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.03820900000000001,
+    "text": "The blue arm hangs down beside the body in the first keyframe but is raised up and outward in the second, while the red, green and yellow limbs stay in the same positions.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 328,
+      "cost_usd": 0.0004486
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 263,
+      "cost_usd": 0.0377604
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4657,
+    "output_tokens": 255,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0374439,
+    "text": "The blue arm hangs down beside the body in the first keyframe but is raised up and outward in the second, while the red, green and yellow limbs are unchanged.\n\nFINAL: blue",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.00014810000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 255,
+      "cost_usd": 0.037295800000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pop/claude-haiku-5-5": [
+   {
+    "input_tokens": 14209,
+    "output_tokens": 2589,
+    "thinking_tokens": 143,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00370722,
+    "text": "Frame 9 is the pop: its red limb points up and to the right, while frames 8 and 10 both have it hanging down and slightly back, so the limb jumps away and returns.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2610,
+      "cost_usd": 0.00370722
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   },
+   {
+    "input_tokens": 14241,
+    "output_tokens": 2645,
+    "thinking_tokens": 170,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00381382,
+    "text": "The red limb swings smoothly from frame 1 to frame 7, then in frame 8 it jumps to point up and to the right, above the head, before returning to the body-hugging angle in frame 9. The small versions show this clearly, so I didn't need the full-size files.\n\nFINAL: 8",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.55,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2687,
+      "cost_usd": 0.00381382
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '8', expected '10'"
+   }
+  ],
+  "keyframe_zoom/pop/claude-sonnet-5-5": [
+   {
+    "input_tokens": 9017,
+    "output_tokens": 1326,
+    "thinking_tokens": 63,
+    "web_searches": 0,
+    "turns": 13,
+    "cost_usd": 0.036019800000000005,
+    "text": "In frame 9 the red limb jumps up to point above the head. Frames 8 and 10 have it hanging smoothly down along the body, so it pops away and back. I only checked frames 1\u201312, since this one stood out clearly.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 14.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003108
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 1326,
+      "cost_usd": 0.035709000000000005
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   },
+   {
+    "input_tokens": 14120,
+    "output_tokens": 2445,
+    "thinking_tokens": 28,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0692606,
+    "text": "Frame 9 is the pop. The red limb swings smoothly from frames 1\u20138 and 10\u201324, but in frame 9 it jumps to point steeply up and to the right past the head, then returns to its normal angle in frame 10.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 19.35,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001517
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2445,
+      "cost_usd": 0.0691089
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '9', expected '10'"
+   }
+  ],
+  "keyframe_zoom/pop/claude-opus-5-5": [
+   {
+    "input_tokens": 13103,
+    "output_tokens": 922,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 15,
+    "cost_usd": 0.06968769999999999,
+    "text": "The pop is in frame 10: frames 9 and 11 both have the red arm hanging down and slightly to the left, but in frame 10 it points up and to the right above the head. I checked frames 1\u201312 plus 18 and 24, all in the small versions. Frames 13\u201317 and 19\u201323 I didn't open, but frames 12, 18 and 24 continue the same smooth swing, so the jump at frame 10 is the clear outlier.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 18.22,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20,
+      "cost_usd": 0.0001507
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 922,
+      "cost_usd": 0.069537
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 19675,
+    "output_tokens": 1114,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 18,
+    "cost_usd": 0.0805068,
+    "text": "The pop is in frame 10. In every other frame I checked, the red arm hangs low and swings steadily from the figure's left towards its right, but in frame 10 it points straight up above the head, and in frame 11 it is back to hanging just left of the body, between frames 9 and 11. I checked frames 1\u201313, 15, 18, 21 and 24; the ones I didn't open (14, 16, 17, 19, 20, 22, 23) all sit inside stretches where the swing stays smooth.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003088
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1114,
+      "cost_usd": 0.080198
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/pop/claude-fable-5-2": [
+   {
+    "input_tokens": 14135,
+    "output_tokens": 2446,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2764522,
+    "text": "In frame 10 the red limb suddenly points up and to the right past the head, whereas in frames 9 and 11 it hangs down-left as part of a smooth gradual swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.55,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.0003108
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2446,
+      "cost_usd": 0.2761414
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14109,
+    "output_tokens": 2420,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.267743,
+    "text": "In frame 10 the red limb suddenly points up and to the right past the head, while in frames 9 and 11 it hangs down to the lower left as part of a smooth swing.\n\nFINAL: 10",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.81,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.00030980000000000005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2420,
+      "cost_usd": 0.26743320000000004
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/hold/claude-sonnet-5-5": [
+   {
+    "input_tokens": 14153,
+    "output_tokens": 2593,
+    "thinking_tokens": 172,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.07100820000000001,
+    "text": "Frames 8 to 11 are identical: the figure's pose doesn't change across them, while frame 7 and frame 12 each show the arm and leg in a different position.\n\nFINAL: 8-11",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003107
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2593,
+      "cost_usd": 0.0706975
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '8-11', expected '8-12'"
+   },
+   {
+    "input_tokens": 17895,
+    "output_tokens": 1793,
+    "thinking_tokens": 97,
+    "web_searches": 0,
+    "turns": 17,
+    "cost_usd": 0.048456,
+    "text": "Frames 8\u201312 are identical: the pose stops changing at frame 8 and stays fixed through frame 12. Frame 7 still differs slightly, and the limbs move again at frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 18.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003097
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 1793,
+      "cost_usd": 0.0481463
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/hold/claude-opus-5-5": [
+   {
+    "input_tokens": 16672,
+    "output_tokens": 795,
+    "thinking_tokens": 79,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.05671029999999999,
+    "text": "The figure holds still from frame 8 to frame 12. In the small versions, frames 8, 9, 10, 11 and 12 look the same, with the blue arm and green leg in the same place. Frame 7 differs: the green foot is further left and the blue arm points more sideways. In frame 13 the blue arm has already started to drop.\n\nI only compared the small versions by eye and didn't open the full-size files, so a change of a pixel or two inside 8\u201312 can't be fully ruled out.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 20.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003097
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 795,
+      "cost_usd": 0.056400599999999995
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29238,
+    "output_tokens": 1279,
+    "thinking_tokens": 197,
+    "web_searches": 0,
+    "turns": 17,
+    "cost_usd": 0.0834903,
+    "text": "The figure holds still from frame 8 to frame 12. I compared the small versions by eye and did not open the full-size files.\n\n**Reason:** In frames 8 to 12 the blue arm ends at the same point (about 375,184) and the green leg touches the ground at the same spot (about 305), but in frame 7 both are slightly higher and further out, and in frame 13 the blue arm has dropped and the green leg has moved.\n\nComparing small images by eye can miss a change of a pixel or two. Opening the full-size versions of frames 8 and 12 would confirm the end points.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 25.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003107
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1279,
+      "cost_usd": 0.08317959999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/hold/claude-haiku-5-5": [
+   {
+    "input_tokens": 71297,
+    "output_tokens": 5862,
+    "thinking_tokens": 2792,
+    "web_searches": 0,
+    "turns": 31,
+    "cost_usd": 0.009653060000000002,
+    "text": "Frames 8 through 12 are identical. In the full-size images, the blue arm ends at the same point, the green and yellow legs sit at the same angle, and the red arm and body match exactly. Frame 7 has the blue arm raised higher and frame 13 has the arm and green leg moved, so the hold is bounded by those two.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 36.27,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5900,
+      "cost_usd": 0.009653060000000002
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 254934,
+    "output_tokens": 7990,
+    "thinking_tokens": 3601,
+    "web_searches": 0,
+    "turns": 44,
+    "cost_usd": 0.0196833,
+    "text": "The hold is frames 8\u201312: in the full-size images, frames 8, 9, 10, 11 and 12 match exactly (blue arm ending at about (1125, 553), green foot at about (916, 900), yellow foot at about (1020, 900)), while frames 7 and 13 each differ.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 50.9,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 8010,
+      "cost_usd": 0.0196833
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/foot_slide/claude-haiku-5-5": [
+   {
+    "input_tokens": 14173,
+    "output_tokens": 2598,
+    "thinking_tokens": 133,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0037756100000000004,
+    "text": "The yellow foot in frame 12 slides out to about x=370, while it sits at about x=342 in the frames on either side (11 and 13) and in every other frame. The green and yellow leg tops stay fixed throughout, so the arms are the only other moving parts, and the planted legs are otherwise unchanged.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2636,
+      "cost_usd": 0.0037756100000000004
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '12', expected '14'"
+   },
+   {
+    "input_tokens": 14199,
+    "output_tokens": 4039,
+    "thinking_tokens": 1571,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00442967,
+    "text": "The yellow foot slides from about x=340 to x=372 in frame 12 and returns to x=340 in frame 13, while the green foot stays at x\u2248297 and the arms move throughout. This is from the small versions; I did not open the full-size files.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4058,
+      "cost_usd": 0.00442967
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '12', expected '14'"
+   }
+  ],
+  "keyframe_zoom/hold/claude-fable-5-2": [
+   {
+    "input_tokens": 14171,
+    "output_tokens": 2582,
+    "thinking_tokens": 118,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2823723,
+    "text": "The blue arm and green leg move steadily through frame 7, sit in exactly the same position in frames 8 to 12, and resume moving at frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 30.14,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003097
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2582,
+      "cost_usd": 0.2820626
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14119,
+    "output_tokens": 2540,
+    "thinking_tokens": 95,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2725449,
+    "text": "The blue arm and green leg swing steadily from frame to frame, except in frames 8 through 12, where every limb sits in exactly the same position (blue arm ending near the same point, green leg unchanged) before the motion resumes in frame 13.\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 30.24,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 38,
+      "cost_usd": 0.0003097
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2540,
+      "cost_usd": 0.2722352
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/foot_slide/claude-sonnet-5-5": [
+   {
+    "input_tokens": 21322,
+    "output_tokens": 2509,
+    "thinking_tokens": 21,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0711125,
+    "text": "Frame 14 is the odd one out. The yellow leg's foot slides far to the right, from about x=340 to x=370, while the legs stay planted in the frames on either side of it.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 21.5,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 39,
+      "cost_usd": 0.00030810000000000006
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2509,
+      "cost_usd": 0.07080439999999999
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14162,
+    "output_tokens": 2456,
+    "thinking_tokens": 28,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0679328,
+    "text": "In frame 13 the yellow leg's foot slides out to the right, and in frame 14 it is back in its planted position.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 20.04,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 40,
+      "cost_usd": 0.0003087
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 2456,
+      "cost_usd": 0.0676241
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '13', expected '14'"
+   }
+  ],
+  "keyframe_zoom/foot_slide/claude-opus-5-5": [
+   {
+    "input_tokens": 11937,
+    "output_tokens": 926,
+    "thinking_tokens": 35,
+    "web_searches": 0,
+    "turns": 15,
+    "cost_usd": 0.0659065,
+    "text": "In frame 14 the foot of the yellow leg slides out to the right, to about x\u2248370 against its usual x\u2248340, while every other frame I checked shows both legs planted in the same place. I looked at frames 1\u201314 and didn't open frames 15\u201324, so I haven't actually seen the foot return. But the question says only one frame has the slide, and this is it.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 19.0,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.0001497
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 926,
+      "cost_usd": 0.0657568
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 15758,
+    "output_tokens": 1469,
+    "thinking_tokens": 82,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.1110185,
+    "text": "The answer is frame 14: there the yellow leg's foot sits at about x\u2248370, well right of its usual spot near x\u2248342, and it's back in place in frame 15. I found this by comparing the small versions of all 24 frames; I didn't open any full-size files.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 39,
+      "cost_usd": 0.00030810000000000006
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 1469,
+      "cost_usd": 0.1107104
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/peak/claude-sonnet-5-5": [
+   {
+    "input_tokens": 13245,
+    "output_tokens": 1210,
+    "thinking_tokens": 121,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.0340889,
+    "text": "In frame 13 the red limb is vertical, with its tip directly above the shoulder. In frame 12 and frame 14 it leans slightly right, and the lean is the same in both.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 16.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.0001507
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 1210,
+      "cost_usd": 0.0339382
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 13235,
+    "output_tokens": 1260,
+    "thinking_tokens": 152,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.0330448,
+    "text": "Frame 13 is the peak. The red limb is nearly vertical, and its tip is higher there (about y=75) than in frames 11 and 14. Frames 12 and 14 look the same, with the limb leaning slightly right. That makes 13 the symmetric midpoint of the rise and fall.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 16.86,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 42,
+      "cost_usd": 0.000308
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 1260,
+      "cost_usd": 0.032736799999999996
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/peak/claude-haiku-5-5": [
+   {
+    "input_tokens": 14205,
+    "output_tokens": 4299,
+    "thinking_tokens": 1826,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.004563579999999999,
+    "text": "The red limb is closest to vertical in frame 12, with its tip directly above the shoulder at about x=322, and the frames on either side (11 and 13) show it tilted slightly further right.\n\nFINAL: 12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4322,
+      "cost_usd": 0.004563579999999999
+     }
+    },
+    "files": [],
+    "passed": false,
+    "note": "FINAL was '12', expected '13'"
+   },
+   {
+    "input_tokens": 14153,
+    "output_tokens": 3963,
+    "thinking_tokens": 1510,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.00429951,
+    "text": "Frame 13 is the peak: the red limb's tip is highest there (about y\u224875) and it is closest to vertical from the shoulder. Frames 12 and 14 are nearly as high but tilted to the right, and I judged this from the small versions without opening the full-size files.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 21.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3983,
+      "cost_usd": 0.00429951
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/foot_slide/claude-fable-5-2": [
+   {
+    "input_tokens": 14099,
+    "output_tokens": 2430,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.27544840000000004,
+    "text": "In frame 14 the foot end of the yellow leg jumps sideways to the right (from about x=340 to about x=370) and is back in its planted position in frame 15, while the green leg stays put throughout.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 279,
+      "cost_usd": 0.00042820000000000005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2430,
+      "cost_usd": 0.2750202
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14151,
+    "output_tokens": 2473,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2708528,
+    "text": "In frame 14 the yellow leg's foot end jumps out to the right (to about x=370 instead of x=340) and is back in its planted position in frame 15, while the green leg never moves.\n\nFINAL: 14",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.81,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 425,
+      "cost_usd": 0.0005012
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2473,
+      "cost_usd": 0.2703516
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/peak/claude-opus-5-5": [
+   {
+    "input_tokens": 9635,
+    "output_tokens": 829,
+    "thinking_tokens": 51,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0453822,
+    "text": "The red arm is at its highest in frame 13, where it points almost straight up. I checked the small versions of frames 8, 11\u201314 and 16, and didn't need the full-size files. In frame 13 the arm's tip sits almost directly above the shoulder, at about x\u2248322 against a shoulder at about x\u2248316. Frames 12 and 14 look identical to each other and both lean further right (tip at about x\u2248335), so the arm passes vertical at frame 13 between the rise and the fall.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 17.88,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00030900000000000003
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 829,
+      "cost_usd": 0.04507320000000001
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 9239,
+    "output_tokens": 684,
+    "thinking_tokens": 71,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.035677600000000004,
+    "text": "In frame 13 the red arm is nearly vertical, while frames 12 and 14 show it tilted the same amount to the right on either side, so frame 13 is the peak. I checked frames 8, 12, 13, 14 and 16 at small size only, not the full-size versions.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 16.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 24,
+      "cost_usd": 0.0001512
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 684,
+      "cost_usd": 0.0355264
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/ordering/claude-sonnet-5-5": [
+   {
+    "input_tokens": 5603,
+    "output_tokens": 665,
+    "thinking_tokens": 137,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0175007,
+    "text": "Key 2 is the crouch because it has the lowest head and the deepest leg bend. Key 4 is the take-off because the body is stretched with the arms rising and the feet just off the ground. Key 1 is the apex because it is the highest, with the limbs up. Key 3 is the landing because the arms are out for balance and the legs are bent less than in the crouch.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 11.02,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00031440000000000005
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 665,
+      "cost_usd": 0.0171863
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5603,
+    "output_tokens": 540,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0144099,
+    "text": "Image 1 is the apex because the figure is highest there, with the arms straight up. Image 2 is the crouch because the figure is low and the legs are bent wide. Image 4 is the take-off because the body is stretched and rising with the arms going up and the feet still close to the ground. Image 3 is the landing because the feet are back on the ground, the legs are spread and the arms are out to the sides for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 10.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00031440000000000005
+     },
+     "claude-sonnet-5-5": {
+      "output_tokens": 540,
+      "cost_usd": 0.0140955
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/ordering/claude-haiku-5-5": [
+   {
+    "input_tokens": 5669,
+    "output_tokens": 1653,
+    "thinking_tokens": 1136,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00169214,
+    "text": "The sequence is **2 4 1 3**: image 2 is the deep crouch with feet on the ground, image 4 has the feet just off the ground with arms swinging up (take-off), image 1 has the head and feet at their highest point with limbs up (apex), and image 3 is back on the ground with arms spread for balance (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1697,
+      "cost_usd": 0.00169214
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5663,
+    "output_tokens": 2068,
+    "thinking_tokens": 1570,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00173763,
+    "text": "Key 2 shows the crouch (knees bent, feet on the ground, arms low), key 4 the take-off (feet just off the ground, arms rising), key 1 the apex (feet and arms highest), and key 3 the landing (feet back on the ground, arms spread for balance).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2091,
+      "cost_usd": 0.00173763
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/ordering/claude-opus-5-5": [
+   {
+    "input_tokens": 5405,
+    "output_tokens": 487,
+    "thinking_tokens": 128,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.029581999999999997,
+    "text": "The order is crouch (2), take-off (4), apex (1), landing (3). In 2 the hips are lowest and the legs are spread and bent. In 4 the body is stretched upright with the feet still at the ground and the arms swinging up. In 1 the whole figure is highest off the ground with the arms straight up. In 3 the figure is back on the ground with the knees slightly bent and the arms out to the sides for balance.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00031440000000000005
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 487,
+      "cost_usd": 0.029267599999999998
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5405,
+    "output_tokens": 522,
+    "thinking_tokens": 128,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.030120499999999995,
+    "text": "I read the order as crouch 2, take-off 4, apex 1, landing 3. In key_2 the figure is lowest with its legs bent wide, which is the crouch. In key_4 it is stretching upward with arms raised and feet just at the ground, which is the take-off. In key_1 it is highest, with feet well off the ground and arms straight up, which is the apex. In key_3 it is back on the ground with arms out to the sides for balance, which is the landing. The small versions were clear enough, so I didn't open the full-size files.\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 12.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 22,
+      "cost_usd": 0.0001529
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 522,
+      "cost_usd": 0.029967599999999997
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/peak/claude-fable-5-2": [
+   {
+    "input_tokens": 14131,
+    "output_tokens": 2477,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.27768930000000003,
+    "text": "The red limb climbs steadily from frame 1, is nearly vertical with its tip at its highest point in frame 13, and the frames on either side (12 and 14) mirror each other as it starts back down.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.49,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.0001507
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2477,
+      "cost_usd": 0.2775386
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14131,
+    "output_tokens": 2483,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.2708963,
+    "text": "The red limb climbs steadily from frame 1, is closest to vertical in frame 13 (its tip sits almost directly above the shoulder, at its highest point), and then descends symmetrically from frame 14 onward.\n\nFINAL: 13",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 27.54,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19,
+      "cost_usd": 0.00014869999999999998
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 2483,
+      "cost_usd": 0.2707476
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_zoom/ordering/claude-fable-5-2": [
+   {
+    "input_tokens": 5601,
+    "output_tokens": 618,
+    "thinking_tokens": 116,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.06658639999999999,
+    "text": "The figure is lowest with arms down and knees spread in 2 (crouch), just leaving the ground with arms swinging up in 4 (take-off), highest with arms straight overhead in 1 (apex), and back on the ground with arms out for balance in 3 (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 14.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00031440000000000005
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 618,
+      "cost_usd": 0.066272
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5601,
+    "output_tokens": 688,
+    "thinking_tokens": 193,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0617678,
+    "text": "The figure is lowest with arms down in 2 (crouch), just leaving the ground with arms swinging up in 4 (take-off), highest with arms overhead in 1 (apex), and back on the ground with arms out for balance in 3 (landing).\n\nFINAL: 2 4 1 3",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 23,
+      "cost_usd": 0.00015340000000000002
+     },
+     "claude-fable-5-2": {
+      "output_tokens": 688,
+      "cost_usd": 0.0616144
+     }
+    },
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "effort": "workflow",
+ "runs": 3,
+ "judge": null,
+ "models": [
+  "cheap-escalate",
+  "cheap-only",
+  "design-first",
+  "strong-only"
+ ],
+ "config": {
+  "cheap": "claude-haiku-5-5",
+  "strong": "claude-opus-5-5",
+  "cheap_effort": "low",
+  "strong_effort": "low",
+  "runs": 3,
+  "workers": 6,
+  "only": [
+   "code"
+  ]
+ },
+ "tasks": {
+  "integration/orchestrator/strong-only": [
+   {
+    "steps": [
+     {
+      "step": "strong build",
+      "stop": "success",
+      "output_tokens": 11155,
+      "cost_usd": 0.39937439999999996,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5"
+    ],
+    "input_tokens": 114189,
+    "output_tokens": 11155,
+    "thinking_tokens": 1114,
+    "cost_usd": 0.39937439999999996,
+    "seconds": 115.41,
+    "turns": 7,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "strong build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "strong build",
+      "stop": "success",
+      "output_tokens": 11779,
+      "cost_usd": 0.4307793,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5"
+    ],
+    "input_tokens": 169418,
+    "output_tokens": 11779,
+    "thinking_tokens": 1009,
+    "cost_usd": 0.4307793,
+    "seconds": 125.68,
+    "turns": 10,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "strong build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/orchestrator.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "strong build",
+      "stop": "success",
+      "output_tokens": 17364,
+      "cost_usd": 0.6090488999999999,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5"
+    ],
+    "input_tokens": 286872,
+    "output_tokens": 17364,
+    "thinking_tokens": 1282,
+    "cost_usd": 0.6090488999999999,
+    "seconds": 172.69,
+    "turns": 20,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "strong build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   }
+  ],
+  "integration/orchestrator/cheap-only": [
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 48082,
+      "cost_usd": 0.04437049,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 857445,
+    "output_tokens": 48082,
+    "thinking_tokens": 24546,
+    "cost_usd": 0.04437049,
+    "seconds": 242.69,
+    "turns": 26,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 54088,
+      "cost_usd": 0.04510032,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 483708,
+    "output_tokens": 54088,
+    "thinking_tokens": 37158,
+    "cost_usd": 0.04510032,
+    "seconds": 254.83,
+    "turns": 27,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 55616,
+      "cost_usd": 0.05205338000000002,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 1059341,
+    "output_tokens": 55616,
+    "thinking_tokens": 35171,
+    "cost_usd": 0.05205338000000002,
+    "seconds": 286.91,
+    "turns": 30,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/test_orchestrator.py",
+    "served_by": []
+   }
+  ],
+  "integration/orchestrator/cheap-escalate": [
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 42410,
+      "cost_usd": 0.035090989999999996,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 310131,
+    "output_tokens": 42410,
+    "thinking_tokens": 24924,
+    "cost_usd": 0.035090989999999996,
+    "seconds": 199.9,
+    "turns": 18,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 37833,
+      "cost_usd": 0.03420100000000001,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 582860,
+    "output_tokens": 37833,
+    "thinking_tokens": 22370,
+    "cost_usd": 0.03420100000000001,
+    "seconds": 193.27,
+    "turns": 15,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 39321,
+      "cost_usd": 0.03494592,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 458951,
+    "output_tokens": 39321,
+    "thinking_tokens": 23763,
+    "cost_usd": 0.03494592,
+    "seconds": 193.07,
+    "turns": 25,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/test_orchestrator.py",
+    "served_by": []
+   }
+  ],
+  "integration/orchestrator/design-first": [
+   {
+    "steps": [
+     {
+      "step": "strong design",
+      "stop": "success",
+      "output_tokens": 4501,
+      "cost_usd": 0.23009870000000004,
+      "error": null
+     },
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 31603,
+      "cost_usd": 0.028982360000000002,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5",
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 496128,
+    "output_tokens": 36104,
+    "thinking_tokens": 20294,
+    "cost_usd": 0.25908106000000003,
+    "seconds": 223.78,
+    "turns": 27,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "strong design",
+      "stop": "success",
+      "output_tokens": 4943,
+      "cost_usd": 0.2394082,
+      "error": null
+     },
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 40085,
+      "cost_usd": 0.03629132000000001,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5",
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 631890,
+    "output_tokens": 45028,
+    "thinking_tokens": 25967,
+    "cost_usd": 0.27569952,
+    "seconds": 265.77,
+    "turns": 25,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/test_orchestrator.py",
+    "served_by": []
+   },
+   {
+    "steps": [
+     {
+      "step": "strong design",
+      "stop": "success",
+      "output_tokens": 4793,
+      "cost_usd": 0.2336328,
+      "error": null
+     },
+     {
+      "step": "cheap build",
+      "stop": "success",
+      "output_tokens": 51696,
+      "cost_usd": 0.04601763,
+      "error": null
+     },
+     {
+      "step": "acceptance checks",
+      "result": "9/9"
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5",
+     "claude-haiku-5-5"
+    ],
+    "input_tokens": 880437,
+    "output_tokens": 56489,
+    "thinking_tokens": 33589,
+    "cost_usd": 0.27965043,
+    "seconds": 321.37,
+    "turns": 34,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "final_rung": "cheap build",
+    "note": "PASSED 18/18",
+    "stop_reason": "success",
+    "text": "Files: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py",
+    "served_by": []
+   }
+  ],
+  "sql_engine/minisql/strong-only": [
+   {
+    "steps": [
+     {
+      "step": "strong build",
+      "stop": "success",
+      "output_tokens": 35625,
+      "cost_usd": 1.1572842999999997,
+      "error": null
+     }
+    ],
+    "authors": [
+     "claude-opus-5-5"
+    ],
+    "input_tokens": 518548,
+    "output_tokens": 35625,
+    "thinking_tokens": 7096,
+    "cost_usd": 1.1572842999999997,
+    "seconds": 332.9,
+    "turns": 18,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "final_rung": "strong build",
+    "note": "PASSED 68/68",
+    "stop_reason": "success",
+    "text": "Files: minisql/__init__.py, minisql/engine.py, minisql/parser.py, minisql/values.py, tests/test_minisql.py",
+    "served_by": []
+   }
+  ]
+ }
+}

@@ -20,25 +20,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "runs"
-ORDER = ["low", "medium", "high", "xhigh", "max"]
-JUDGED = ["quality", "story_writing", "roleplay", "long_fiction", "long_context_writing",
-          "architecture"]
+ORDER = ["low", "medium", "high", "xhigh", "max", "workflow"]
+JUDGED = ["quality", "story_writing", "story_guided", "roleplay", "roleplay_session", "long_fiction",
+          "long_context_writing", "architecture"]
 USABLE_ACC, USABLE_SCORE = 8, 7
 # Fiction and roleplay are held to a professional bar: follows the brief, strong overall,
 # engaging, and neither repetitive nor generic.
-PROSE = {"story_writing", "roleplay", "long_fiction", "long_context_writing"}
+PROSE = {"story_writing", "roleplay", "long_fiction", "long_context_writing",
+         "roleplay_session", "story_guided"}
 PROSE_BAR = {"accuracy": 8, "score": 8, "engagement": 8, "variety": 7, "creativity": 7}
 
 
 def professional(r, model):
     """True if the panel mean (excluding self-judging) clears every bar in PROSE_BAR."""
-    js = [v for j, v in (r.get("judges") or {}).items() if j in PANEL and j != model and v]
+    js = [v for j, v in (r.get("judges") or {}).items()
+          if j in PANEL and j != model and j not in (r.get("authors") or []) and v]
     for dim, bar in PROSE_BAR.items():
         vals = [v[dim] for v in js if v.get(dim) is not None]
         if not vals or statistics.mean(vals) < bar:
             return False
     return True
-PANEL = ["claude-opus-5-5", "claude-sonnet-5-5"]  # judges whose scores count
+PANEL = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-5"]  # judges whose scores count
 
 
 def K(rs):
@@ -62,7 +64,8 @@ def wilson(k, n, z=1.96):
 
 def panel(r, model, field="judges"):
     """Panel-mean (accuracy, score) for one response, excluding the model judging itself."""
-    js = {j: v for j, v in (r.get(field) or {}).items() if j in PANEL}
+    js = {j: v for j, v in (r.get(field) or {}).items()
+          if j in PANEL and j not in (r.get("authors") or [])}
     acc = [v["accuracy"] for j, v in js.items()
            if j != model and v and v.get("accuracy") is not None and v.get("score") is not None]
     sc = [v["score"] for j, v in js.items()
@@ -170,11 +173,15 @@ def main():
                     "kind": "judged", "n": n, "accuracy": acc, "score": sc,
                     "usable": usable, "rate": usable / n, "tok_per_attempt": tok / n,
                     "tok_per_correct": tok / usable if usable else None,
+                    "cost_per_attempt": sum(r["cost_usd"] for r in rs) / n,
+                    "cost_per_correct": (sum(r["cost_usd"] for r in rs) / usable
+                                         if usable else None),
                     "judges_per_piece": statistics.mean(p[2] for _, p in good)}
                 dims = {}
                 for dim in ("variety", "creativity", "engagement"):
                     vals = [v[dim] for r in rs for j, v in (r.get("judges") or {}).items()
-                            if j in PANEL and j != m and v and v.get(dim) is not None]
+                            if j in PANEL and j != m and j not in (r.get("authors") or [])
+                            and v and v.get(dim) is not None]
                     dims[dim] = statistics.mean(vals) if vals else None
                 data[effort][m][c].update(dims)
                 dtxt = " | ".join(f"{dims[x]:.1f}" if dims[x] is not None else "n/a"

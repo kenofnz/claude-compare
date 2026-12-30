@@ -1,0 +1,50 @@
+flowchart TD
+    subgraph TEST [1. Test - claude-compare repository]
+      T1[Fixed tasks, hidden tests,<br/>answer keys, 100k-word manuscript]
+      T2[bench.py<br/>runs every model at each effort]
+      T3[Graders:<br/>hidden tests, two-judge panel,<br/>measured prose checks]
+      T4[(runs/<br/>every response and its usage)]
+      T1 --> T2 --> T3 --> T4
+    end
+
+    subgraph DERIVE [2. Derive]
+      D1[analyze.py<br/>cheapest route to a verified result<br/>per kind of work]
+      D2[routing.json<br/>generated: models and effort per rung]
+      D3[policy.json<br/>hand-edited: retry limits, thresholds,<br/>role wording]
+      D4[templates<br/>instructions and playbook wording]
+      D1 --> D2
+    end
+
+    subgraph RENDER [3. Render - build_prompt.py]
+      R1[CLAUDE.md block<br/>when to route, verify, escalate, stop]
+      R2[agents/*.md<br/>one subagent per rung,<br/>model and effort pinned]
+      R3[PLAYBOOK.md<br/>which model and effort<br/>to start each session on]
+      R4[system-prompt.md + routing.json<br/>for a custom harness]
+    end
+
+    subgraph PROVE [4. Prove - up to 5 unattended rounds]
+      P1[Routed session runs the same suite<br/>as one more contestant]
+      P2[Charts: routed setup vs<br/>choosing one model by hand,<br/>with routing overhead shown]
+      P3{Cheaper for the<br/>same results?}
+      P1 --> P2 --> P3
+    end
+
+    subgraph USE [5. Use - any machine]
+      U1[install.sh<br/>copies into ~/.claude/]
+      U2[You start the orchestrator and<br/>region sessions per the playbook]
+      U3[Sessions do small work directly,<br/>delegate the rest to pinned subagents,<br/>verify, retry, escalate or stop]
+      U1 --> U2 --> U3
+    end
+
+    T4 --> D1
+    D2 --> RENDER
+    D3 --> RENDER
+    D4 --> RENDER
+    R1 --> P1
+    R2 --> P1
+    P3 -->|No: adjust policy or routing| D3
+    P3 -->|Yes, or cap reached| U1
+    R3 --> U2
+
+    NEW([A new model is released]) -.rerun.-> T2
+    GIT[(git: this Mac, ga-mac, GitHub)] -.versions everything.- TEST

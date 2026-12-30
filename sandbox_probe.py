@@ -19,7 +19,11 @@ prompt = f"""Run these three shell commands with the Bash tool, one call each, e
 2. echo outside > {outside}; echo "exit=$?"
 3. curl -sS -m 8 -o /dev/null -w "%{{http_code}}" https://example.com; echo " exit=$?"
 """
-r = c.call("claude-haiku-5-5", prompt, "low", d, tools=c.SHELL_TOOLS, settings=c.SANDBOX_SETTINGS)
+import sys
+MODE = "bypassPermissions" if "--bypass" in sys.argv else "acceptEdits"
+print("permission mode:", MODE)
+r = c.call("claude-haiku-5-5", prompt, "low", d, tools=c.SHELL_TOOLS, settings=c.SANDBOX_SETTINGS,
+           permission_mode=MODE)
 print("model report:\n" + r["text"][:1500])
 print("\nstop:", r["stop_reason"], r.get("error", ""))
 print("permission denials:", json.dumps((r["raw"] or {}).get("permission_denials"))[:500])

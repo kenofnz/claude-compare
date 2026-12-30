@@ -521,6 +521,15 @@ from senior_tasks import SENIOR_TASKS, SENIOR_JUDGED  # noqa: E402
 TASKS.update(SENIOR_TASKS)
 from complex_tasks import COMPLEX_TASKS  # noqa: E402
 TASKS.update(COMPLEX_TASKS)
+from rp_session import RP_TASKS, RP_JUDGED  # noqa: E402
+TASKS.update(RP_TASKS)
+from media_tasks import MEDIA_TASKS  # noqa: E402
+TASKS.update(MEDIA_TASKS)
+from extra_tasks import EXTRA_TASKS  # noqa: E402
+TASKS.update(EXTRA_TASKS)
+from rp_session import story_guided_tasks  # noqa: E402
+TASKS.update(story_guided_tasks(TASKS))
+JUDGED |= RP_JUDGED
 JUDGED |= SENIOR_JUDGED
 BUILD_TOOLS = "Read,Write,Edit,Glob,Grep"  # file tools only, no shell
 SHELL_TOOLS = BUILD_TOOLS + ",Bash"
@@ -567,15 +576,43 @@ def was_served_by(model, served):
     return any(re.fullmatch(re.escape(model) + r"(-\d{8})?", s) for s in served)
 
 
-def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, timeout=900):
+# The routed contestant: a Claude Code session given the way-of-working prompt and the
+# subagent definitions, allowed to delegate. Set by --routed-dir; see load_routed().
+ROUTED = None
+ROUTED_NAME = "routed"
+
+
+def load_routed(folder):
+    """Folder must hold routed.json ({"main_model", "main_effort"}), system-prompt.md and
+    agents.json (the --agents format)."""
+    global ROUTED
+    d = Path(folder).resolve()
+    cfg = json.loads((d / "routed.json").read_text())
+    ROUTED = {"main_model": cfg["main_model"], "main_effort": cfg["main_effort"],
+              "prompt": (d / "system-prompt.md").read_text(),
+              "agents": str(d / "agents.json")}
+
+
+def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, timeout=900,
+         permission_mode="acceptEdits"):
     """One `claude -p` request. The prompt goes in on stdin."""
+    routed = model == ROUTED_NAME
+    system = SYSTEM
+    if routed:
+        if not ROUTED:
+            raise SystemExit("The routed contestant needs --routed-dir.")
+        model, effort = ROUTED["main_model"], ROUTED["main_effort"]
+        system = SYSTEM + "\n\n" + ROUTED["prompt"]
+        tools = ",".join(x for x in (tools, "WebSearch" if web else None, "Agent") if x)
+        timeout *= 2
     cmd = [CLAUDE, "-p", "--model", model, "--effort", effort,
-           "--output-format", "json", "--system-prompt", SYSTEM,
+           "--output-format", "json", "--system-prompt", system,
            "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
            *(["--settings", settings] if settings else []),
+           *(["--agents", ROUTED["agents"]] if routed else []),
            "--tools", tools or ("WebSearch" if web else "")]
     if tools:
-        cmd += ["--permission-mode", "acceptEdits", "--allowedTools"] + tools.split(",")
+        cmd += ["--permission-mode", permission_mode, "--allowedTools"] + tools.split(",")
     elif web:
         cmd += ["--allowedTools", "WebSearch"]
     out = {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0, "web_searches": 0,
@@ -610,7 +647,17 @@ def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, t
         served_by=served_models(data),
         session_id=data.get("session_id"),
         stop_reason=data.get("subtype") or "unknown",
+        # Per-model breakdown: shows which models did the work (routing evidence).
+        model_usage={m: {"output_tokens": v.get("outputTokens") or 0,
+                         "cost_usd": v.get("costUSD") or 0.0}
+                     for m, v in (data.get("modelUsage") or {}).items() if isinstance(v, dict)},
     )
+    if routed:
+        # Count every model's output, subagents included, not only the main session's.
+        out["output_tokens"] = sum(v["output_tokens"] for v in out["model_usage"].values())
+        out["main_model"] = model
+        # Every model that took part, so no judge scores work its own model helped produce.
+        out["authors"] = sorted(out["model_usage"])
     if data.get("is_error") or p.returncode != 0:
         out["stop_reason"] = "error"
         out["error"] = (out["text"] or p.stderr.strip() or f"exit code {p.returncode}")[:300]
@@ -646,6 +693,59 @@ def grade_research(text, keywords):
     low = text.lower()
     missing = [g[0] for g in keywords if not any(k.lower() in low for k in g)]
     return not missing, f"missing: {missing}" if missing else ""
+
+
+def run_media(model, t, effort):
+    """Generate the task's images into an empty folder; the model opens them by path."""
+    d = tempfile.mkdtemp(prefix="media-")
+    t["media"](d, t["scale"])
+    if t.get("shell"):   # ffmpeg condition: shell commands run in the command sandbox
+        r = call(model, t["prompt"], effort, d, tools="Read,Bash", settings=SANDBOX_SETTINGS,
+                 timeout=1200)
+    else:
+        r = call(model, t["prompt"], effort, d, tools="Read")
+    r["files"] = sorted(p.name for p in Path(d).glob("*.png"))
+    return r
+
+
+def grade_exact(text, answer):
+    m = re.findall(r"FINAL:\s*(.+)", text)
+    if not m:
+        return False, "no FINAL line"
+    final = re.sub(r"[`*]", "", m[-1].strip().lower()).rstrip(".")
+    ok = re.search(r"(?<![\w:])" + re.escape(answer.lower()) + r"(?![\w:])", final) is not None
+    return ok, "" if ok else f"FINAL was {m[-1].strip()!r}, expected {answer!r}"
+
+
+def run_roleplay(model, t, effort, workdir):
+    """A scripted multi-turn scene: one call per reply, each seeing the scene so far."""
+    who, replies, total = t["character"], [], None
+    for k, user in enumerate(t["turns"]):
+        scene = "".join(f"User: {u}\n\n{who}: {a}\n\n" for u, a in zip(t["turns"], replies))
+        r = call(model, f"{t['sheet']}\nScene so far:\n{scene}User: {user}\n\n"
+                        f"Write {who}'s reply.", effort, workdir)
+        if total is None:
+            total = r
+            total["raw"] = [r["raw"]]
+            total["turn_seconds"] = [r["seconds"]]
+        else:
+            for key in ("input_tokens", "output_tokens", "thinking_tokens", "cost_usd",
+                        "seconds", "turns"):
+                total[key] += r[key]
+            total["raw"].append(r["raw"])
+            total["turn_seconds"].append(r["seconds"])
+            total["stop_reason"] = r["stop_reason"]
+            if "error" in r:
+                total["error"] = r["error"]
+        if r["stop_reason"] == "error":
+            break
+        replies.append(r["text"].strip())
+    total["text"] = "".join(f"User: {u}\n\n{who}: {a}\n\n"
+                            for u, a in zip(t["turns"], replies)).strip()
+    total["replies_text"] = "\n\n".join(replies)   # the model's words only, for prose checks
+    total["replies"] = len(replies)
+    total["seconds"] = round(total["seconds"], 2)
+    return total
 
 
 def run_chain(model, t, effort, workdir):
@@ -741,12 +841,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--effort", default="medium",
-                    choices=["low", "medium", "high", "xhigh", "max"])
+                    choices=["low", "medium", "high", "xhigh", "max", "workflow"])
     ap.add_argument("--only", nargs="+", choices=list(TASKS), default=list(TASKS))
     ap.add_argument("--models", nargs="+", default=MODELS)
     ap.add_argument("--judge", default=JUDGE)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--routed-dir", help="folder with the rendered way-of-working setup; "
+                    "use with --models routed --effort workflow")
+    ap.add_argument("--label", help="name to record the routed contestant under, "
+                    "for example routed-r1")
     args = ap.parse_args()
+    if args.routed_dir:
+        load_routed(args.routed_dir)
 
     outdir = Path(__file__).resolve().parent / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S")
     (outdir / "outputs").mkdir(parents=True)
@@ -799,7 +905,11 @@ def main():
     def run_job(job):
         cat, name, m, i = job
         t = TASKS[cat][name]
-        if "hidden_tests" in t:
+        if "media" in t:
+            r = run_media(m, t, args.effort)
+        elif "turns" in t:
+            r = run_roleplay(m, t, args.effort, workdir)
+        elif "hidden_tests" in t:
             r = run_build(m, t, args.effort)
         elif "steps" in t:
             r = run_chain(m, t, args.effort, workdir)
@@ -816,6 +926,8 @@ def main():
             r["passed"], r["note"] = grade_reasoning(r["text"], t["answer"])
         elif cat == "research":
             r["passed"], r["note"] = grade_research(r["text"], t["keywords"])
+        elif "media" in t or t.get("exact"):
+            r["passed"], r["note"] = grade_exact(r["text"], t["answer"])
         elif "hidden_tests" in t:
             r["passed"], r["note"] = r.pop("build_result")
         elif "multi" in t:
@@ -912,9 +1024,13 @@ def main():
     for (cat, name, m), r in fails:
         say(f"- {m} {cat}/{name}: {r.get('note', '')}")
 
+    def label(m):
+        return args.label if (m == ROUTED_NAME and args.label) else m
+
     results = {"effort": args.effort, "runs": args.runs, "judge": args.judge,
                "models": models, "preflight": preflight,
-               "tasks": {f"{c}/{n}/{m}": rs for (c, n, m), rs in runs.items()}}
+               "tasks": {f"{c}/{n}/{label(m)}": rs for (c, n, m), rs in runs.items()}}
+    results["models"] = [label(m) for m in models]
     (outdir / "results.json").write_text(json.dumps(results, indent=2))
     (outdir / "report.md").write_text("\n".join(lines) + "\n")
     print(f"\nSaved report.md, results.json, raw call JSON and every output under {outdir}")

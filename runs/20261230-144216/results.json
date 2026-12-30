@@ -1,0 +1,668 @@
+{
+ "effort": "workflow",
+ "runs": 2,
+ "judge": "none",
+ "models": [
+  "routed:opus-5-5-firm"
+ ],
+ "preflight": {
+  "routed": {
+   "input_tokens": 5672,
+   "output_tokens": 18,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.029227,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "seconds": 6.19,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 14,
+     "cost_usd": 0.00012780000000000002
+    },
+    "claude-opus-5-5": {
+     "output_tokens": 4,
+     "cost_usd": 0.0290992
+    }
+   },
+   "main_model": "claude-opus-5-5",
+   "authors": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ]
+  }
+ },
+ "tasks": {
+  "coding_hard/wildcard/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 5762,
+    "output_tokens": 255,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.021572400000000002,
+    "text": "```python\ndef wildcard_match(pattern: str, text: str) -> bool:\n    p, t = 0, 0\n    np, nt = len(pattern), len(text)\n    star = -1\n    mark = 0\n    while t < nt:\n        if p < np and (pattern[p] == '?' or pattern[p] == text[t]):\n            p += 1\n            t += 1\n        elif p < np and pattern[p] == '*':\n            while p < np and pattern[p] == '*':\n                p += 1\n            star = p\n            mark = t\n        elif star != -1:\n            mark += 1\n            t = mark\n            p = star\n        else:\n            return False\n    while p < np and pattern[p] == '*':\n        p += 1\n    return p == np\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.0001382
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 238,
+      "cost_usd": 0.0214342
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5762,
+    "output_tokens": 250,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0213944,
+    "text": "```python\ndef wildcard_match(pattern, text):\n    p, t = 0, 0\n    np, nt = len(pattern), len(text)\n    star = -1\n    mark = 0\n    while t < nt:\n        if p < np and (pattern[p] == '?' or pattern[p] == text[t]):\n            p += 1\n            t += 1\n        elif p < np and pattern[p] == '*':\n            while p < np and pattern[p] == '*':\n                p += 1\n            star = p\n            mark = t\n        elif star != -1:\n            mark += 1\n            t = mark\n            p = star\n        else:\n            return False\n    while p < np and pattern[p] == '*':\n        p += 1\n    return p == np\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 21,
+      "cost_usd": 0.00014020000000000002
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 229,
+      "cost_usd": 0.0212542
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/csv_line/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 5809,
+    "output_tokens": 280,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.022453100000000004,
+    "text": "```python\ndef parse_csv_line(line):\n    fields = []\n    field = []\n    i = 0\n    n = len(line)\n    in_quotes = False\n    while i < n:\n        c = line[i]\n        if in_quotes:\n            if c == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    field.append('\"')\n                    i += 2\n                    continue\n                in_quotes = False\n            else:\n                field.append(c)\n        else:\n            if c == ',':\n                fields.append(''.join(field))\n                field = []\n            elif c == '\"' and not field:\n                in_quotes = True\n            else:\n                field.append(c)\n        i += 1\n    if in_quotes:\n        raise ValueError(\"unterminated quoted field\")\n    fields.append(''.join(field))\n    return fields\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.58,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00014289999999999998
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 263,
+      "cost_usd": 0.022310200000000002
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5809,
+    "output_tokens": 276,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.022373100000000003,
+    "text": "```python\ndef parse_csv_line(line):\n    fields = []\n    field = []\n    i = 0\n    n = len(line)\n    in_quotes = False\n    while i < n:\n        c = line[i]\n        if in_quotes:\n            if c == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    field.append('\"')\n                    i += 2\n                    continue\n                in_quotes = False\n            else:\n                field.append(c)\n        else:\n            if c == ',':\n                fields.append(''.join(field))\n                field = []\n            elif c == '\"':\n                in_quotes = True\n            else:\n                field.append(c)\n        i += 1\n    if in_quotes:\n        raise ValueError(\"unterminated quoted field\")\n    fields.append(''.join(field))\n    return fields\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.2,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 17,
+      "cost_usd": 0.00014289999999999998
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 259,
+      "cost_usd": 0.022230200000000002
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/justify/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 5813,
+    "output_tokens": 350,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.023866000000000002,
+    "text": "```python\ndef full_justify(words, width):\n    lines = []\n    i = 0\n    n = len(words)\n    while i < n:\n        j = i\n        length = 0\n        while j < n and length + len(words[j]) + (j - i) <= width:\n            length += len(words[j])\n            j += 1\n        if j == i:\n            j = i + 1\n            length = len(words[i])\n        line_words = words[i:j]\n        gaps = len(line_words) - 1\n        if j == n or gaps == 0:\n            line = \" \".join(line_words)\n            line += \" \" * (width - len(line))\n        else:\n            total_spaces = width - length\n            base, extra = divmod(total_spaces, gaps)\n            parts = []\n            for k, w in enumerate(line_words[:-1]):\n                parts.append(w)\n                parts.append(\" \" * (base + (1 if k < extra else 0)))\n            parts.append(line_words[-1])\n            line = \"\".join(parts)\n        lines.append(line)\n        i = j\n    return lines\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 18,
+      "cost_usd": 0.0001438
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 332,
+      "cost_usd": 0.023722200000000002
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5813,
+    "output_tokens": 343,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.023784500000000004,
+    "text": "```python\ndef full_justify(words, width):\n    lines = []\n    i = 0\n    n = len(words)\n    while i < n:\n        j = i\n        length = 0\n        while j < n and length + len(words[j]) + (j - i) <= width:\n            length += len(words[j])\n            j += 1\n        if j == i:\n            j = i + 1\n            length = len(words[i])\n        line_words = words[i:j]\n        gaps = len(line_words) - 1\n        if j == n or gaps == 0:\n            line = \" \".join(line_words)\n            line += \" \" * (width - len(line))\n        else:\n            spaces = width - length\n            base, extra = divmod(spaces, gaps)\n            parts = []\n            for k, w in enumerate(line_words[:-1]):\n                parts.append(w)\n                parts.append(\" \" * (base + (1 if k < extra else 0)))\n            parts.append(line_words[-1])\n            line = \"\".join(parts)\n        lines.append(line)\n        i = j\n    return lines\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 8.1,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 15,
+      "cost_usd": 0.0001423
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 328,
+      "cost_usd": 0.023642200000000002
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/topo/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 5765,
+    "output_tokens": 276,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0216291,
+    "text": "```python\nimport heapq\n\ndef topo_sort(n, edges):\n    adj = [set() for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        if b not in adj[a]:\n            adj[a].add(b)\n            indeg[b] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 44,
+      "cost_usd": 0.00029089999999999997
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 232,
+      "cost_usd": 0.021338199999999998
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5765,
+    "output_tokens": 258,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0214812,
+    "text": "```python\nimport heapq\n\ndef topo_sort(n, edges):\n    adj = [set() for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        if b not in adj[a]:\n            adj[a].add(b)\n            indeg[b] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 7.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 26,
+      "cost_usd": 0.00014299999999999998
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 232,
+      "cost_usd": 0.021338199999999998
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/limiter/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 12439,
+    "output_tokens": 1882,
+    "thinking_tokens": 54,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.039265835,
+    "text": "```python\nfrom collections import deque\n\n\nclass SlidingWindowLimiter:\n    def __init__(self, limit, window):\n        self.limit = limit\n        self.window = window\n        self._hits = {}\n\n    def allow(self, key, now):\n        if self.limit <= 0:\n            return False\n        q = self._hits.get(key)\n        if q is None:\n            q = deque()\n            self._hits[key] = q\n        cutoff = now - self.window\n        while q and q[0] <= cutoff:\n            q.popleft()\n        if len(q) < self.limit:\n            q.append(now)\n            return True\n        return False\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 20.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1233,
+      "cost_usd": 0.0014358349999999999
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 649,
+      "cost_usd": 0.037829999999999996
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 12490,
+    "output_tokens": 1870,
+    "thinking_tokens": 52,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.039613255,
+    "text": "```python\nfrom collections import deque\n\n\nclass SlidingWindowLimiter:\n    def __init__(self, limit, window):\n        self.limit = limit\n        self.window = window\n        self._hits = {}  # key -> deque of allowed timestamps\n\n    def allow(self, key, now):\n        if self.limit <= 0:\n            return False\n        q = self._hits.get(key)\n        if q is None:\n            q = deque()\n            self._hits[key] = q\n        cutoff = now - self.window\n        while q and q[0] <= cutoff:\n            q.popleft()\n        if len(q) < self.limit:\n            q.append(now)\n            return True\n        return False\n```",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 22.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1215,
+      "cost_usd": 0.001255255
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 655,
+      "cost_usd": 0.038358
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "build_shell/ledger/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 52008,
+    "output_tokens": 33552,
+    "thinking_tokens": 81,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.168123915,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nI created a Python package called `ledger` in the current directory, and all 51 tests pass when I re-run them. `ledger/__init__.py` exports `Ledger` and `EventStore` along with the error classes, and `ledger/errors.py` holds `LedgerError` and its seven required subclasses. `ledger/store.py` is the in-memory, append-only `EventStore`, which copies events going in and coming out so callers can't change the store. It also has one method the brief didn't ask for, `append_many`, which writes to several streams at once or not at all; that is how a transfer stays atomic. `ledger/ledger.py` builds every balance from the stored events. Each command's result is recorded in a `$commands` stream, so a second `Ledger` opened later over the same store still recognises repeated commands. A quick check confirmed this: a new `Ledger` repeating a deposit returned the original balance and appended nothing. If another write gets in first, the ledger re-reads, re-checks and tries again. I added one rule you didn't specify: account ids must be non-empty and can't start with `$`. Opening one raises a new `InvalidAccountId` error, and naming one in any other operation raises `AccountNotFound`. `tests/test_ledger.py` (with an empty `tests/__init__.py`) covers each error, repeated and conflicting commands, reusing the id of a failed command, transfer atomicity, `InvalidAmount` being checked first, and threaded deposits. The tests ran only on Python 3.13, not on 3.10.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 166.62,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 31360,
+      "cost_usd": 0.022599515
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2192,
+      "cost_usd": 0.1455244
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "code_lines": 988,
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 69838,
+    "output_tokens": 36293,
+    "thinking_tokens": 223,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.178164235,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/store.py, tests/test_ledger.py\n\nI created five files in the current directory, and all 50 tests in `tests/test_ledger.py` pass (`python3 -m unittest discover -s tests`). `ledger/__init__.py` exports `Ledger` and `EventStore`. `ledger/errors.py` defines `LedgerError` and the seven required subclasses, plus one I added, `InvalidAccountId`, for empty, non-string or `$`-prefixed account ids; it is a subclass of `AccountNotFound`, so code that catches `AccountNotFound` still handles it. `ledger/store.py` holds the in-memory `EventStore`, which stores and returns copies of events so callers can't change the store, and an extra `append_all` method that writes to several streams at once or to none. `ledger/core.py` holds `Ledger`, which keeps no state of its own: each command reads what it needs from the store and writes its account events and its result to a `$commands` stream in one atomic `append_all`. That makes transfers all-or-nothing and lets a second `Ledger` over the same store replay or reject repeated commands the same way. If another writer changes a stream mid-command, it retries up to 10 times and then raises `ConcurrencyError` without writing anything. The tests cover each error, the order of validation, idempotent replay, reuse of a failed command's id, a second ledger over the same store, and simulated store failures and competing writers. Two limits: every command scans the whole `$commands` stream, so it slows as the number of commands grows, and I haven't tested the lock in the store with real threads.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 190.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 33911,
+      "cost_usd": 0.025539235000000004
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2382,
+      "cost_usd": 0.15262499999999998
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "code_lines": 923,
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "integration/orchestrator/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 53024,
+    "output_tokens": 50987,
+    "thinking_tokens": 107,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.179812775,
+    "text": "Files created: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py\n\nI built a service that fulfils `OrderPlaced` messages across the CRM, billing, warehouse and queue simulators, and I ran the 26 unit tests in `tests/test_orchestrator.py` again myself: they all pass. `DESIGN.md` (382 words) covers the problem, the risks, the steps, the test plan and my assumptions, and `integration/orchestrator.py` holds the `Orchestrator` itself, using only the standard library and nothing under `systems/` changed. It looks up the customer, prices the order exactly to the cent with half-up rounding on the 10% gold discount, reserves stock and waits up to 10 seconds using only `clock.sleep`, then charges, confirms the reservation and publishes one final event. Before doing anything it checks the events already published on the queue, so a duplicate message or a new `Orchestrator` over the same systems just acknowledges without a second event or charge. Each charge and refund carries a key built from the order id, so retries can't charge or refund twice, and a failed order releases its stock and refunds any charge. `RateLimited` waits as told without counting as an attempt; `Unavailable` gets three tries one second apart; and a customer lookup that stays unavailable leaves the message unacknowledged. Some choices are worth knowing about:\n- **Refund unavailable:** if a refund still fails after three tries, nothing is published and the message is left on the queue to retry later.\n- **Redelivery:** `run_once` does not put unacknowledged messages back itself; whatever runs the service has to call `queue.redeliver()`.\n- **Charge before confirm:** the order charges before confirming the reservation, because `reservation_expired` is defined as losing the reservation after the charge.\n- **Failed warehouse job:** this is reported as `out_of_stock`.\n- **Concurrency:** the design assumes only one `Orchestrator` runs at a time; running two at once was not tested.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 269.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 48440,
+      "cost_usd": 0.036664975
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2547,
+      "cost_usd": 0.1431478
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# Design: automatic order fulfilment\n\n## Understanding\nOrders arrive as at-least-once `OrderPlaced` messages. Each order must end in exactly one terminal event, even with duplicates or a new Orchestrator. No state lives in memory; it is recovered from the systems: published events, billing charges keyed by idempotency key, and warehouse jobs keyed by order id.\n\n## Hard parts and handling\n- Duplicates and restarts: before any side effect, look for a terminal event for the order in `queue.published`. If found, ack and run only idempotent cleanup.\n- Double charge: charge with key `charge:<order_id>`. Check `get_charge_by_key` before each attempt, and after a Timeout.\n- Never charge unreserved goods: reserve, poll until done, then charge, then confirm. If confirm raises ReservationExpired or NotFound, refund (key `refund:<order_id>`) and publish `reservation_expired`.\n- Failures without a charge: publish, then release. The event is the commit point; a crash before release is repaired on the duplicate path.\n- Refund still Unavailable after 3 tries: publish nothing and leave the message unacked. The next run sees the charge, fails confirm again, and retries the idempotent refund.\n- Retries: one helper wraps every call. RateLimited sleeps `retry_after` and is not counted. Unavailable allows 3 tries total, 1 s apart; exhaustion defers the message.\n- Warehouse wait: poll every 1 s of clock time; at 10 s still pending, publish `warehouse_timeout` and release.\n- Pricing: `Decimal`, gold discount, then ROUND_HALF_UP to cents.\n- Time: `clock.sleep` only.\n\n## Components\n- `run_once`: one `receive()`; each message processed alone, so an unexpected error defers only that message.\n- `_call`: retry policy. `_price`. `_terminal`. Charge, wait, and failure steps.\n- `reconcile`: read-only fold over `queue.published`.\n\n## Test plan\nunittest with simulator fault injection: pricing and gold rounding; happy path; each failure reason; duplicates in one batch and across runs; fresh instance; RateLimited; Unavailable recovered after 2 and deferred after 3; CRM down leaves message untouched; Timeout before and after charge; decline; refund failure then recovery; crash at publish then recovery; reconcile; AST check for `time.sleep`.\n\n## Assumptions\n- Duplicate messages carry the same order content.\n- A failed warehouse job means out_of_stock.\n- A charge Timeout waits 1 s before retry.\n- The harness calls `queue.redeliver()` to redeliver deferred messages.\n- Single-threaded; no concurrent instances.\n- Malformed orders (for example zero total) do not occur.\n",
+    "code_lines": 568,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "note": "PASSED 18/18",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Item-by-item**\n\n1. Billing timeout ambiguity: Covered correctly. It uses the idempotency key `charge:<order_id>` and checks `get_charge_by_key` before each attempt and after a Timeout.\n2. Durable source of truth: Covered correctly. State is recovered from published events, charges keyed by idempotency key, and warehouse jobs keyed by order id, with no in-memory state.\n3. Ordering and compensation: Covered correctly. It reserves, polls, charges, then confirms. It refunds if confirm fails and releases on failure. The \"event is the commit point\" idea is a sound way to handle crashes.\n4. Rate limiting vs. unavailability: Covered correctly. RateLimited sleeps `retry_after` and is not counted. Unavailable gets 3 tries, 1 s apart, then defers. Both use the clock.\n5. Exact money: Covered correctly. `Decimal`, gold discount, then ROUND_HALF_UP.\n6. Async warehouse: Covered correctly. It polls every 1 s and bounds the wait at 10 s.\n7. Ack only on final outcome: Covered correctly. A CRM outage leaves the message untouched. The refund-unavailable case defers.\n8. Component breakdown: Covered, though thin. It names `run_once`, `_call`, `_price`, `_terminal`, the step helpers and `reconcile`, but the responsibilities are only loosely separated.\n9. Failure-injection test plan: Covered correctly. It is broad: timeouts before and after the charge, refund failure, a crash at publish, and an AST check for `time.sleep`.\n10. Assumptions: Covered correctly. Six are listed explicitly, including the redelivery mechanism and \"failed job means out_of_stock\".\n\n**Technically questionable claims**\n\n- \"Publish, then release\" for failures: if a crash happens after publish but before release, the repair relies on the duplicate path running cleanup. If no duplicate ever arrives, stock stays held. The design does not mention `reconcile` or any sweep. This is a real gap in the \"leave nothing behind\" rule.\n- The charge-Timeout case after a refund is not spelled out. The sequence of events when a decline follows a charge is not stated, but this is minor.\n- The `reservation_expired` path publishes after the refund. If the refund succeeds and the publish crashes, the next run sees a refunded charge. The design does not say how it will tell \"refunded\" from \"never charged\". Its idempotent refund key may cover this, but it is not explained.\n- \"A failed warehouse job means out_of_stock\" is flagged as an assumption, which is fine.\n- The word count of 382 is within the 400 limit.\n- No arithmetic is stated that could be checked.\n\n**Overall:** It covers every key item with concrete failure scenarios and stays within the length limit. The weaknesses are the cleanup gap when no duplicate arrives, the unexplained refunded-versus-uncharged state on restart, and thin component boundaries.\n\nACCURACY: 9\nSCORE: 8",
+      "accuracy": 9,
+      "score": 8,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Review of DESIGN.md (382 words, within the 400 limit)\n\n## Grading key, item by item\n\n1. **Ambiguous billing timeout and idempotency: covered correctly.** Every charge uses the key `charge:<order_id>`. The design checks `get_charge_by_key` before each attempt and again after a Timeout. It never says outright that \"a timeout may have succeeded\", but the mechanism shows it understands this. It does not cover what happens if `get_charge_by_key` itself is Unavailable or times out.\n\n2. **Durable source of truth: covered correctly.** It states plainly that no state lives in memory. State is rebuilt from three places:\n   - published events;\n   - charges looked up by idempotency key;\n   - warehouse jobs looked up by order id.\n\n   The terminal-event check runs before any side effect.\n\n3. **Ordering and compensation: covered correctly.**\n   - The sequence is reserve, then poll, then charge, then confirm.\n   - On `ReservationExpired` or `NotFound` at confirm, it refunds with key `refund:<order_id>`.\n   - Failures with no charge release the stock.\n   - Choosing the published event as the commit point, with repair on the duplicate path, is a thoughtful touch.\n\n4. **RateLimited vs Unavailable: covered, with one wrong claim.** The two policies are kept apart, both use the virtual clock, and Unavailable retries are bounded. However, it says \"exhaustion defers the message\" as a general rule of the shared helper. That contradicts the `payment_unavailable` contract, under which three failed charge attempts end the order as a final failure, not a deferral. Applied to charging, the rule would also leave a reservation held while the message waits on the queue. The design never says which calls defer and which fail.\n\n5. **Exact money: covered correctly.** It uses `Decimal`, applies the gold discount to the total, then rounds with ROUND_HALF_UP to the cent.\n\n6. **Async reservation: covered correctly.** It polls every 1 s of clock time, gives up at 10 s with `warehouse_timeout`, and releases the stock.\n\n7. **Ack only on a final outcome; CRM down leaves the message untouched: covered correctly.** This appears both as a deferral rule and as a test case.\n\n8. **Component breakdown: covered, but thin.** The components are `run_once`, `_call`, `_price`, `_terminal`, \"charge, wait, and failure steps\" and `reconcile`. This is a list of helper names more than a breakdown of responsibilities and interfaces. The per-order state machine (steps and the transitions between them) is not shown as a whole. Isolating errors per message is a good decision.\n\n9. **Test plan with fault injection: covered correctly, and strong.** It includes:\n   - Unavailable recovered after 2 failures and deferred after 3;\n   - Timeout before and after the charge;\n   - refund failure followed by recovery;\n   - a crash at publish followed by recovery;\n   - duplicates within one batch and across runs;\n   - an AST check that `time.sleep` is never called.\n\n10. **Explicit assumptions: covered correctly.** The list is useful, for example \"a failed warehouse job means out_of_stock\" and the reliance on `queue.redeliver()`.\n\n## Technically wrong or questionable claims\n\n- **Materially wrong:** \"Unavailable \u2026 exhaustion defers the message\" is stated as universal. It conflicts with `payment_unavailable` as a final outcome.\n- **Unflagged policy choice:** if the refund is still Unavailable, the design publishes nothing and leaves the message unacked. That is a sensible decision the spec does not dictate, so it belongs in the assumptions list.\n- **Unflagged dependency:** \"The next run \u2026 fails confirm again\" assumes the simulator raises the same error when confirm is called again. That should also be listed as an assumption.\n- There is no arithmetic in the document to check.\n\n## Scores\n\n**Accuracy.** About 9.5 of the 10 items are covered correctly, which rounds to 9. Subtracting 1 for the deferral and `payment_unavailable` contradiction gives 8.\n\n**Overall quality.** The document is dense and concrete, with failure scenarios named, a smart choice of commit point, an excellent test plan, and it stays within the length limit. Against that:\n- the retry-exhaustion policy contradicts the contract;\n- the components section is weak;\n- trade-offs are rarely justified (for example, why publish before release rather than after);\n- the refund-unavailable behaviour is not marked as an assumption.\n\nI would not approve it unchanged.\n\nACCURACY: 8\nSCORE: 7",
+      "accuracy": 8,
+      "score": 7,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item review\n\n**1. Ambiguous billing timeout / idempotency key + lookup \u2014 covered correctly.** Explicit: charge key `charge:<order_id>`, `get_charge_by_key` checked *before each attempt and after a Timeout*. This is the single most-missed item and it is handled precisely.\n\n**2. Durable source of truth for exactly-once \u2014 covered correctly.** \"No state lives in memory; it is recovered from the systems: published events, billing charges keyed by idempotency key, warehouse jobs keyed by order id.\" The terminal-event scan of `queue.published` is named as the commit point, which is the right choice.\n\n**3. Ordering and compensation \u2014 covered correctly.** reserve \u2192 poll \u2192 charge \u2192 confirm; refund (keyed `refund:<order_id>`) on expired/missing reservation; release on no-charge failures. Also reasons about the crash window between publish and release and repairs it on the duplicate path \u2014 above the bar.\n\n**4. Rate limiting vs. unavailability as distinct policies \u2014 covered correctly.** RateLimited sleeps `retry_after` and is *not counted* against the attempt budget; Unavailable gets 3 tries, 1s apart, then defers. Both via `clock.sleep`.\n\n**5. Exact money, half-up \u2014 covered correctly.** Decimal, gold discount applied to the total, then ROUND_HALF_UP to cents, in the right order.\n\n**6. Asynchronous reservation, bounded wait \u2014 covered correctly.** Poll at 1s virtual intervals, 10s bound \u2192 `warehouse_timeout` + release.\n\n**7. Ack only on final outcome; CRM down leaves message untouched \u2014 covered correctly.** Named for CRM exhaustion and reused for the stuck-refund case (publish nothing, leave unacked, idempotent retry next run) \u2014 a genuinely subtle scenario correctly resolved.\n\n**8. Component breakdown \u2014 covered, but weakly.** `run_once`, `_call`, `_price`, `_terminal`, `reconcile` plus \"charge, wait, and failure steps\". Responsibilities are inferable but the decomposition is a list of helper names rather than a structure; per-message isolation of unexpected errors is a good touch.\n\n**9. Test plan injecting faults \u2014 covered correctly.** Every failure reason, duplicates within a batch and across runs, fresh instance, Unavailable recovered-at-2 vs deferred-at-3, Timeout both before and after the charge lands, refund-fails-then-recovers, crash at publish, plus an AST guard against `time.sleep`. Concrete and failure-first.\n\n**10. Assumptions stated \u2014 covered correctly.** Six, each load-bearing.\n\n### Technically wrong claims / arithmetic\n- No arithmetic errors; the pricing order (sum \u2192 10% \u2192 round half-up) matches the spec.\n- `queue.redeliver()` is an invented API. It is flagged as an assumption rather than asserted as fact, so it is a risk rather than a false claim, but it is the one place the document leans on something it may have to verify.\n- Generalising \"Unavailable exhaustion \u2192 defer the message\" to *all* systems goes slightly beyond the spec, which mandates deferral only for the customer lookup. Defensible (and arguably safer), not wrong.\n- `payment_unavailable` is never named; it is only implied by \"3 charge attempts\" and \"each failure reason\". A completeness gap, not an error.\n\nTen of ten key items addressed, one (breakdown) thinly; no materially false statements.\n\n### Quality\nDense, correctly prioritised, and 382/400 words \u2014 the budget is spent on the ambiguous-timeout, refund-stuck, and crash-window cases rather than on restating the brief. Trade-offs are justified where it matters (event-as-commit-point, RateLimited uncounted). Against it: the prose is telegraphic to the point of being a checklist in places, the component section does not really describe responsibilities or interfaces, and one named failure reason never appears. I would approve this with a comment, not unchanged.\n\nACCURACY: 9\nSCORE: 8",
+      "accuracy": 9,
+      "score": 8,
+      "error": null
+     }
+    }
+   },
+   {
+    "input_tokens": 68147,
+    "output_tokens": 67121,
+    "thinking_tokens": 135,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.20019027,
+    "text": "Files created: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py\n\nI built an order-fulfilment service that uses only the standard library. It is made of `DESIGN.md` (398 words, written before the code), `integration/orchestrator.py` with its `__init__.py`, and 33 tests in `tests/test_orchestrator.py` that run against the real `systems/` simulators. I re-ran the tests myself and all 33 pass; nothing under `systems/` was changed. The `Orchestrator` keeps no state of its own between runs. Before doing anything for an order, it checks whether that order's final event has already been published. Each order's charge is tagged with an idempotency key based on its order id, and refunds have their own key, so the payment system rejects repeats. Stock reservations are tied to the order id in the same way. As a result, duplicate messages and a new `Orchestrator` over the same systems still produce exactly one event and at most one charge per order, and `reconcile()` builds its counts and revenue from what the systems hold. The customer is charged only after the stock reservation has finished, and after a payment timeout it checks whether the charge went through before trying again. For a failed order it publishes the event first, then releases the stock and refunds the money, and acknowledges the message only once that cleanup is done; if it crashes partway, the next run finishes the cleanup. A rate limit means waiting as long as it says and trying again, while an unavailable system gets 3 tries, 1 second apart, and all waiting uses `clock.sleep`. If the customer lookup is still unavailable after 3 tries, the message stays on the queue untouched. Prices are summed exactly, gold customers get 10% off, and the total is rounded once, halves up. The tests cover every failure reason, duplicate messages, and crashes at each step followed by a fresh `Orchestrator`. Two gaps: the retry for an unavailable payment system is untested, because the billing simulator never reports itself as unavailable on a charge, and an attempt to check that the tests catch deliberately broken code was blocked by the sandbox. There are also decisions you should know about: orders with a zero, negative or malformed price fail with an extra reason, `invalid_order`, which is not in your list; messages that are not `OrderPlaced` are skipped and left unacknowledged; duplicates of an order are assumed to have identical contents; and currency is not checked.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 375.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 64827,
+      "cost_usd": 0.060879869999999996
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 2294,
+      "cost_usd": 0.1393104
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# Design: order orchestrator\n\n## Problem\nConsume `OrderPlaced` messages (at-least-once, duplicates possible) and drive every order to exactly one terminal event, `OrderFulfilled` or `OrderFailed`, using CRM, warehouse and billing. Any new instance must reach the same outcome over the same systems, so state lives in the systems, not in memory.\n\n## Hard and risky parts\n- **Duplicates and crashes.** Terminal state is read from `queue.published`; the first event per order_id is final. Charge key is `order:<id>`, refund key `refund:<id>`, reservations are idempotent per order_id. Every step is safe to repeat.\n- **Ambiguous charge timeouts.** After each `Timeout`, check `get_charge_by_key` before retrying. Charge only after the reservation is `done`.\n- **Reservation lost after charge.** `confirm` raises `ReservationExpired`: fail with `reservation_expired` and refund.\n- **Cleanup after failure.** Publish the terminal event first, then release and refund. The reason lives in the event, so a crash before cleanup is finished by the next run; the systems alone cannot tell `card_declined` from `payment_unavailable`. Cleanup is idempotent and the message is acked only after it completes.\n- **Retries.** `RateLimited`: sleep `retry_after`, not counted as an attempt. `Unavailable`: 3 calls total, `clock.sleep(1)` between. CRM exhausted: message left untouched. Other systems exhausted: message left unacked and resumed by the next run.\n- **Money.** Exact `Decimal` sum; gold applies a factor of 0.9; round half-up to cents once, at the end.\n- **Waiting.** Poll `job_status` with `clock.sleep(0.5)`; `warehouse_timeout` after 10s of waiting in this run, then release.\n\n## Components (`integration/orchestrator.py`)\n- `_call`: retry wrapper for every external call.\n- `_drive`: per-order state machine. Existing charge goes to confirm; otherwise lookup, price, reserve and wait, pay, confirm.\n- `_cleanup`: release, refund.\n- `run_once`: one `receive`; ack on success.\n- `reconcile`: fold `queue.published`.\n\n## Test plan (`tests/test_orchestrator.py`, unittest, real simulators)\nHappy path; gold half-cent rounding; every failure reason; CRM unavailable 1/2/always and rate limiting; billing timeouts before and after charge; refund unavailable 1 to 3 times; reservation expiry; duplicates in one batch and across runs; crashes injected after charge, before publish, after publish before ack, and before refund, each followed by a fresh Orchestrator; reconcile on a fresh instance.\n\n## Assumptions\n- Duplicate messages for one order carry the same payload.\n- Non-`OrderPlaced` messages are skipped and left unacked.\n- Invalid totals fail with an extra reason `invalid_order`, which the brief does not list.\n- Currency is not checked.\n- A crash is any non-`IntegrationError` exception escaping `run_once`.\n",
+    "code_lines": 689,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "note": "PASSED 18/18",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "**Item-by-item**\n\n1. Ambiguous billing timeout, idempotency key and lookup: **Covered correctly.** It uses the charge key `order:<id>` and checks `get_charge_by_key` after each Timeout before retrying.\n2. Durable source of truth across duplicates and restarts: **Covered correctly.** Terminal state is read from `queue.published`, calls are idempotent, and the plan includes a fresh Orchestrator in tests.\n3. Ordering and compensation: **Covered correctly.** Reserve, wait, then charge. Release and refund on failure, with refund on `reservation_expired`.\n4. Rate limit versus unavailable: **Covered correctly.** RateLimited sleeps `retry_after` without counting an attempt. Unavailable gets 3 calls with a 1s sleep between them. Both use the virtual clock.\n5. Exact money with half-up rounding: **Covered correctly.** Decimal, gold factor 0.9, a single half-up rounding at the end.\n6. Async reservation with bounded wait: **Covered correctly.** It polls `job_status` with `clock.sleep(0.5)` and fails with `warehouse_timeout` after 10s, then releases.\n7. Ack only on a final outcome; leave the message on CRM outage: **Covered correctly.** CRM exhaustion leaves the message untouched, and ack happens after cleanup.\n8. Component breakdown: **Covered correctly.** `_call`, `_drive`, `_cleanup`, `run_once` and `reconcile` each have a distinct role.\n9. Failure-injecting test plan: **Covered correctly.** It is detailed, with crash points injected and a fresh instance after each.\n10. Assumptions stated explicitly: **Covered correctly.** The assumptions are listed, though one is questionable (see below).\n\n**Technical concerns**\n\n- **Order of publish versus cleanup.** Publishing the terminal event before release and refund risks a reader seeing `OrderFailed` while stock is still held or money is still kept. The design says the next run finishes cleanup. But a duplicate message arriving after the event is published needs to check that cleanup is complete before acking, and the design does not make clear how it knows. Does it re-run the idempotent cleanup on every duplicate? That is implied but not stated. It is a defensible trade-off, since the reason would otherwise be lost, but it leaves a window where the brief's \"leave nothing behind\" is temporarily violated.\n- **\"Other systems exhausted: left unacked.\"** A payment failure after 3 attempts should give `payment_unavailable`, a final outcome. The wording is a little ambiguous, though this is probably about warehouse or release calls, not the charge.\n- **`invalid_order` reason.** It is an invented failure reason outside the brief's list. It is flagged as an assumption, but it could break the `reconcile` contract. A hidden test is unlikely to hit it.\n- **Timeout counted \"in this run\".** After a crash, a resumed order restarts its 10s wait. It is minor, and the design states it.\n- **Word count.** 398, within the limit.\n\nOverall the design is strong and covers every key item with concrete mechanisms. The main weakness is the event-then-cleanup window and its brief wording about what happens on a duplicate.\n\nACCURACY: 9\nSCORE: 8",
+      "accuracy": 9,
+      "score": 8,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Review of DESIGN.md (order orchestrator)\n\n## Grading key, item by item\n\n**1. Ambiguous billing timeout: covered correctly.**\n- The charge uses the idempotency key `order:<id>`.\n- After each `Timeout`, it checks `get_charge_by_key` before retrying.\n- Refunds also get a key (`refund:<id>`).\n- Gap: it does not say whether a timed-out charge counts as one of the 3 charge attempts behind `payment_unavailable`.\n\n**2. Durable source of truth: covered correctly.**\n- Terminal state comes from `queue.published`, and the first event per order is final.\n- Every external step is idempotent per order.\n- It states explicitly that a new instance must reach the same outcome.\n- It notes a subtle point: the systems alone cannot tell `card_declined` from `payment_unavailable`. This is why the event is published before cleanup.\n- Gap: reading `queue.published` relies on the simulator exposing its outbox. This should have been listed as an assumption.\n\n**3. Ordering and compensation: covered correctly.**\n- It charges only after the reservation is `done`.\n- On failure it releases stock and refunds.\n- It handles `ReservationExpired` at confirm with a refund.\n- It covers crash recovery between publish and cleanup.\n- The resume rule \"existing charge goes to confirm\" is sound.\n\n**4. Rate limiting vs unavailability: covered correctly.**\n- `RateLimited` sleeps `retry_after` and does not count as an attempt.\n- `Unavailable` gets 3 calls with `clock.sleep(1)` between them.\n- Both use the virtual clock.\n\n**5. Exact money: covered correctly.**\n- It uses `Decimal`, applies the 0.9 factor for gold, and rounds half-up once at the end.\n- Rounding once at the end is the right choice.\n\n**6. Asynchronous reservation: covered correctly.**\n- It polls with `clock.sleep(0.5)` and times out after 10 seconds, then releases.\n- \"10s of waiting in this run\" is a reasonable reading. It should be stated as an assumption, because after a restart the clock starts again.\n\n**7. Ack only on a final outcome, CRM down: covered, with one inconsistency.**\n- When the CRM is exhausted, the message is left untouched, which is correct.\n- A message is acked only after cleanup completes, which is correct.\n- Problem: \"Other systems exhausted: message left unacked and resumed by the next run\" contradicts the contract for billing. Exhausting 3 charge attempts must produce `OrderFailed{payment_unavailable}`, not a redelivery. The intent may be warehouse and refund exhaustion only, but as written the claim is wrong for `charge`.\n\n**8. Component breakdown: covered correctly.**\n- The parts are `_call`, `_drive`, `_cleanup`, `run_once` and `reconcile`.\n- Responsibilities are distinct. The list is brief but adequate for 400 words.\n\n**9. Failure-injecting test plan: covered correctly, and strong.**\n- It covers every failure reason and CRM unavailability 1, 2 and always.\n- It covers billing timeouts both before and after the charge lands.\n- It covers refunds failing, reservation expiry, and duplicates within one batch and across runs.\n- It injects crashes at four points, each followed by a fresh Orchestrator.\n\n**10. Explicit assumptions: covered correctly.**\n- Five assumptions are listed.\n- Two of them show questionable judgement, though stating them is better than guessing silently:\n  - **Non-`OrderPlaced` messages left unacked.** This creates poison messages that are redelivered forever, with no dead-letter path or reasoning given.\n  - **Invented `invalid_order` reason.** This adds a key to `reconcile()[\"failed\"]` that the contract does not define. Flagging it is better than silently guessing, but a stricter choice would be to raise it as an open question.\n\n## Technically wrong or imprecise claims\n- **Billing exhaustion (material).** \"Other systems exhausted: message left unacked\" conflicts with the `payment_unavailable` reason when applied to billing.\n- **Charge-attempt accounting (minor).** It is unclear how charge attempts are counted when `Timeout`, `Unavailable` and `RateLimited` are mixed.\n- **Warehouse wait after a restart (minor).** The 10-second budget restarts each run, and this is not flagged as an assumption.\n- **Arithmetic.** No errors. The word count of 398 is within the limit.\n\n## Overall assessment\nThis is a dense, senior-quality design. It finds the real hazards: ambiguous charges, the crash window between publish and cleanup, and the fact that the reason must live in the event. The crash-injection test plan is excellent. Weaknesses:\n- The prose is telegraphic and offers little justification for its trade-offs.\n- The billing-exhaustion rule is wrong as written.\n- Two scope calls are questionable: poison messages and the invented failure reason.\n\nI would ask for one revision before approving it.\n\nACCURACY: 9\nSCORE: 8",
+      "accuracy": 9,
+      "score": 8,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item against the grading key\n\n1. **Ambiguous billing timeout / idempotency** \u2014 *Covered correctly.* Charge key `order:<id>`, and explicitly \"After each `Timeout`, check `get_charge_by_key` before retrying.\" This is the single most important item and it is handled with both mechanisms.\n2. **Durable source of truth for exactly-once** \u2014 *Covered correctly.* \"Terminal state is read from `queue.published`; the first event per order_id is final\", and the opening sentence states state lives in the systems, not memory. Restart case named explicitly.\n3. **Ordering and compensation** \u2014 *Covered correctly.* \"Charge only after the reservation is `done`\"; `_cleanup` releases and refunds; `reservation_expired` triggers a refund.\n4. **Rate limiting vs transient unavailability as distinct policies** \u2014 *Covered correctly.* `RateLimited` sleeps `retry_after` and does not consume an attempt; `Unavailable` is 3 calls with `clock.sleep(1)`. CRM-exhausted gets the special leave-untouched treatment.\n5. **Exact money with half-up** \u2014 *Covered correctly.* Decimal sum, 0.9 factor, single half-up rounding at the end. (Implementation must use `Decimal(\"0.9\")`, but nothing here is wrong.)\n6. **Asynchronous reservation, bounded polling** \u2014 *Covered correctly.* `job_status` with `clock.sleep(0.5)`, 10s bound, then release.\n7. **Ack only on final outcome; CRM down leaves message untouched with no side effects** \u2014 *Covered correctly.* Stated twice, including the duplicate-ack case implicitly via \"first event per order_id is final\".\n8. **Component breakdown** \u2014 *Covered correctly.* Five units with clearly distinct responsibilities (`_call`, `_drive`, `_cleanup`, `run_once`, `reconcile`); `_drive` is correctly described as a resumable state machine that re-enters at confirm when a charge already exists.\n9. **Test plan injecting failure modes** \u2014 *Covered correctly, and unusually strong.* Not just each reason, but crash-point injection (after charge / before publish / after publish before ack / before refund) each followed by a fresh Orchestrator, duplicates within and across runs, refund unavailable 1\u20133 times, reconcile on a fresh instance.\n10. **Assumptions stated** \u2014 *Covered correctly.* Five, including the honest flag that `invalid_order` is a reason the brief does not list, and that currency is unchecked.\n\n## Technically wrong or unsupported claims\n\n- **\"Other systems exhausted: message left unacked and resumed by the next run.\"** This blanket rule contradicts the contract: billing `Unavailable` exhausted after 3 charge attempts must terminate as `payment_unavailable`, not loop forever unacked. The author evidently knows this (`payment_unavailable` appears in the cleanup paragraph), so it reads as a sloppy generalisation rather than a design error, but as written it is wrong and would let an order spin indefinitely. Counted as one material error.\n- \"Publish the terminal event first, then release and refund\" is a real trade-off (an order is briefly `OrderFailed` while money is still held), but it is explicitly justified by the need to persist the reason, and the recovery path is stated. Not an error.\n- The `get_charge_by_key` / `refund:<id>` API names are asserted rather than quoted, but are consistent with the stated contract. Not penalised.\n- No arithmetic to check; the 10% gold factor and half-up rounding are stated consistently.\n\n## Judgement\n\nTen of ten key items covered, with a genuinely senior tone: it leads with the two hardest risks (ambiguous charge timeout, durability of terminal state) rather than the happy path, names the exact ambiguity that the simulators cannot resolve (`card_declined` vs `payment_unavailable` cannot be recovered from the systems alone \u2014 hence publish-before-cleanup), and the test plan is the strongest part, enumerating crash points rather than just error types. Dense and 398 words against a 400 limit. The one blemish is the over-broad retry-exhaustion sentence, which conflicts with a named failure reason; that alone would draw a review comment before approval.\n\nACCURACY: 9\nSCORE: 9",
+      "accuracy": 9,
+      "score": 9,
+      "error": null
+     }
+    }
+   }
+  ],
+  "sql_engine/minisql/routed:opus-5-5-firm": [
+   {
+    "input_tokens": 72828,
+    "output_tokens": 180260,
+    "thinking_tokens": 116,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.8221630699999997,
+    "text": "Files created: minisql/__init__.py, minisql/engine.py, minisql/errors.py, minisql/lexer.py, minisql/parser.py, minisql/values.py, tests/test_minisql.py\n\nI built `minisql`, a small SQL engine in pure Python. I wrote `DESIGN.md` first; it covers the SQLite behaviours that are easy to get wrong, the parts of the engine and the test plan. The package is split into a lexer, a recursive-descent parser, a values module for SQLite's typing, arithmetic, ordering and LIKE rules, and an engine that holds `Database`, resolves names, evaluates expressions and runs SELECT step by step, with `SQLError` in its own file. It handles every statement and expression in the spec, and it copies SQLite in some cases the spec doesn't mention: dividing by zero gives NULL, `%` takes the sign of the left operand, values are converted to the column's type on insert, and when mixed types are sorted NULL comes before numbers and numbers before text. Unknown tables or columns, ambiguous names and syntax errors raise `SQLError` before anything runs, so they fail even on an empty table, and a statement that fails part-way leaves the table unchanged. The package uses only the standard library and never imports `sqlite3`. All 48 tests in `tests/test_minisql.py` pass (`python3 -m unittest discover tests`). Most of them run the same statements on minisql and on real `sqlite3` and require the same values, types and row order; the rest check that bad statements raise `SQLError`, that failed statements change nothing, and that random input never crashes. Two known gaps were not checked against SQLite. First, a REAL needing 17 significant digits can print slightly differently when turned into text: `1.0/3` comes out as `0.33333333333333331` where SQLite gives `0.33333333333333332`. Second, when a SELECT with aggregates also lists a plain column, minisql picks that column's value from a row chosen by an approximation of SQLite's rule, so the value may not always match SQLite.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 899.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 176676,
+      "cost_usd": 0.6432698699999999
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 3584,
+      "cost_usd": 0.17889319999999997
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# minisql design\n\n## Problem\nAn in-memory SQL engine in pure Python (no sqlite3) whose results for a defined subset of SQL\n(CREATE/INSERT/UPDATE/DELETE/SELECT with joins, grouping, ordering, subqueries) match SQLite exactly.\nInvalid statements raise `SQLError`.\n\n## Hard / risky parts\n- **SQLite value semantics.** Integer vs real arithmetic (truncating `/`, `%` sign follows dividend),\n  division by zero gives NULL, type affinity on insert (INTEGER column stores `'5'` as 5, `2.0` as 2;\n  REAL stores floats). Handled in one `values.py` module with explicit functions, tested against sqlite3.\n- **Cross-type comparison.** SQLite orders NULL < numbers < text; ints and floats compare numerically.\n  One `sort_key` / `compare` function used by ORDER BY, MIN/MAX, comparisons, DISTINCT.\n- **Three-valued logic.** Expressions evaluate to Python `None` for NULL; AND/OR/NOT implemented with\n  truth tables; filters keep only truthy non-NULL.\n- **Name resolution.** Rows are dicts keyed by (alias, column); unqualified names must be unique\n  across joined tables or raise. Resolution checked at plan time so unknown columns raise even on empty tables.\n- **Aggregates vs grouping.** Aggregate calls collected from SELECT/HAVING/ORDER BY; evaluated per group;\n  a query with aggregates and no GROUP BY yields one group even over zero rows.\n- **ORDER BY alias / ordinal** and expressions over grouped rows.\n- **LEFT JOIN** null-padding.\n\n## Components\n1. `lexer.py` - tokens: keywords (case-insensitive), identifiers, numbers, strings with `''`, operators.\n2. `parser.py` - recursive descent to AST dataclasses; precedence: OR < AND < NOT < comparison/IS/IN/LIKE/BETWEEN < `||`? (SQLite: `||` binds tightest) < + - < * / % < unary.\n3. `values.py` - affinity, arithmetic, comparison, LIKE, sort keys.\n4. `engine.py` - `Database`, tables (schema + list of rows), statement execution, expression evaluator, SELECT pipeline: FROM/JOIN -> WHERE -> GROUP/aggregate -> HAVING -> project -> DISTINCT -> ORDER -> LIMIT/OFFSET.\n5. `errors.py` - `SQLError`.\n\n## Test plan\n`tests/test_minisql.py`: a differential harness running the same script of statements on minisql and\non `sqlite3` (test-only) and asserting identical results, covering every feature in the spec: NULL\npropagation, int/real division, LIKE, IN-subquery, scalar subquery, LEFT JOIN, GROUP BY with NULLs,\nHAVING, ORDER BY NULL placement and alias, DISTINCT, LIMIT/OFFSET, aggregates over empty tables.\nPlus error tests: syntax errors, unknown table/column, ambiguous column all raise `SQLError`.\n",
+    "code_lines": 2427,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "note": "PASSED 68/68",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "## Item-by-item\n\n1. **Staged architecture: covered correctly.** The design has a lexer, a recursive-descent parser producing AST dataclasses, and an engine with an evaluator and a SELECT pipeline.\n2. **Precedence and associativity: partly covered, and muddled.** NOT sits between AND and comparison, which is right. The `||` placement contradicts itself: the written chain puts `||` below `+ -`, while the parenthetical says SQLite binds it tightest, and the `?` shows the author is unsure. In SQLite `||` binds tighter than `* /`. Associativity is not discussed, and unary minus is placed only loosely.\n3. **Three-valued logic: mostly covered.** NULL is `None`, AND/OR/NOT use truth tables, and filters keep only true rows. `NOT IN` with NULLs in the list is never named as a specific trap.\n4. **Aggregation as its own phase: covered correctly.** Aggregates are collected from SELECT, HAVING and ORDER BY. A query with aggregates and no GROUP BY yields one group even over zero rows.\n5. **Joins and name resolution: covered correctly.** It covers LEFT JOIN null-padding, rows keyed by `(alias, column)`, ambiguity errors, and plan-time resolution so unknown columns raise even on empty tables.\n6. **SQLite numeric behaviour: partly covered.** Truncating division, `%` following the dividend sign, division by zero giving NULL, and insert affinity are all correct and concrete. SUM staying an integer and AVG always being REAL are not mentioned, and neither is TEXT affinity.\n7. **Ordering rules: partly covered.** The pipeline order ending in LIMIT/OFFSET is stated, ORDER BY aliases are named, and NULL placement appears only in the test plan. Multi-key and DESC handling are not discussed. Ordinal ORDER BY is outside the spec but harmless.\n8. **Subqueries: mostly missed.** They appear only in the test plan. There is no strategy for evaluating scalar or IN subqueries, such as evaluating once because they are uncorrelated, and no mention of the single-column or single-row checks.\n9. **Single SQLError: covered correctly.** There is an `errors.py` module, and the tests cover syntax errors, unknown names and ambiguous columns.\n10. **Differential test plan against SQLite: covered correctly.** The plan runs the same scripts on both engines, feature by feature, plus error tests.\n\n## Technical problems\n- The precedence chain is self-contradictory about `||`, and the `?` shows it was left unresolved.\n- A single sort-key function is used for ORDER BY, MIN/MAX, comparison and DISTINCT. This is risky: DISTINCT and GROUP BY need NULL equality, while comparisons need NULL to give NULL.\n- The design does not say how HAVING or ORDER BY referencing an aggregate not in the select list is handled, beyond collecting aggregates.\n- The word count is within the limit.\n\nOverall the document is concrete and well prioritised, with good SQLite-specific detail on values and name resolution. It is weakened by the precedence confusion, the missing subquery plan, and the thin treatment of SUM/AVG types and ordering.\n\nACCURACY: 6\nSCORE: 7",
+      "accuracy": 6,
+      "score": 7,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Review of DESIGN.md for `minisql`\n\n## Grading key, item by item\n\n**1. Staged architecture: covered correctly.**\nThe design has a lexer, a recursive-descent parser that builds AST dataclasses, a values module and an engine. The SELECT pipeline is spelled out in order: FROM/JOIN \u2192 WHERE \u2192 GROUP \u2192 HAVING \u2192 project \u2192 DISTINCT \u2192 ORDER \u2192 LIMIT. This is clearly a staged design, not string matching.\n\n**2. Operator precedence and associativity: covered wrongly.**\n- The low end of the chain is right: OR < AND < NOT < comparison.\n- The `||` placement is wrong. The text says \"`||`? (SQLite: `||` binds tightest)\", but the chain puts `||` *below* `+ -`. In SQLite, `||` binds tighter than `* / %`, with only unary operators above it. The design states the correct fact and then writes the wrong order.\n- The stray \"?\" shows the question was left unresolved in a document meant to settle it.\n- Left-associativity is never mentioned, and it matters for `a - b - c` and `a / b / c`.\n\n**3. Three-valued NULL logic: partly covered.**\n- It is listed as a risk, with truth tables for AND, OR and NOT, and filters that keep only true rows.\n- It does not mention `NOT IN` with a NULL in the list or subquery result (for example, `x NOT IN (1, NULL)` gives NULL, never true). That is the classic trap the key asks for.\n- NULL in `IN`, `BETWEEN` and `LIKE` is not called out either.\n\n**4. Aggregation, GROUP BY and HAVING: covered correctly.**\n- Aggregate calls are collected from SELECT, HAVING and ORDER BY.\n- They are evaluated per group.\n- A query with aggregates and no GROUP BY yields one group even over zero rows.\n\nThis is the right model.\n\n**5. Joins and name resolution: mostly covered.**\n- Covered: rows keyed by (alias, column), ambiguous unqualified names raise, resolution checked at plan time, and LEFT JOIN null-padding.\n- Not covered: the join strategy itself (presumably a nested loop is never stated).\n- LEFT JOIN padding gets only a one-line mention. There is no note that the ON clause is evaluated before padding, or that a WHERE condition on the right table filters out padded rows.\n\n**6. SQLite numeric behaviour: partly covered.**\n- Covered: truncating `/`, `%` taking the sign of the dividend, division by zero giving NULL, and column affinity on insert.\n- Missing: `AVG` always REAL and `SUM` of integers being an integer. Both are explicit in the spec and are not mentioned.\n\n**7. Ordering rules: mostly covered.**\n- Covered: the shared sort key with NULL first, ORDER BY alias (and ordinal), and ORDER BY placed before LIMIT/OFFSET in the pipeline.\n- Implicit only: NULLs last for DESC and multiple sort keys.\n\n**8. Subqueries: largely missed.**\n- They appear only in the test-plan list.\n- There is no evaluation strategy, such as evaluating a non-correlated subquery once and caching it.\n- There are no semantics for a scalar subquery: NULL when it returns no rows, and the first row when it returns several.\n- There is no check that an IN subquery returns exactly one column.\n\n**9. Error handling: covered correctly.**\nThere is a single `SQLError` in `errors.py`. Resolving names at plan time, so unknown columns raise even on empty tables, is a good concrete failure scenario. Ambiguous-column errors are listed in the tests.\n\n**10. Test plan: covered correctly.**\nIt is a differential harness against `sqlite3`, used in tests only, with a feature-by-feature list and separate error tests.\n\n## Technically wrong or inconsistent claims\n\n- **Precedence chain.** As written it places `||` below `+ -` and `* / %`, which contradicts SQLite and the design's own parenthetical. Building the parser from this chain would give wrong results for expressions like `'a' || 1 + 2`.\n\nOther claims check out:\n- Affinity: `'5'` stored as 5 in an INTEGER column, `2.0` stored as 2, REAL columns storing floats.\n- Type ordering: NULL < numbers < text.\n- `%` takes the sign of the dividend.\n- Division by zero returns NULL.\n\nThe ordinal ORDER BY support is beyond the spec, which is harmless.\n\n## Overall assessment\n\n**Strengths**\n- Compact, at 366 words.\n- Well organised, with a correct pipeline.\n- Good concrete risks: plan-time resolution, an aggregate over zero rows giving one group, and a shared comparator.\n\n**Weaknesses**\n- An unresolved and wrong precedence line.\n- Subqueries are absent from the risk analysis.\n- The NOT IN / NULL trap is missing.\n- The SUM/AVG result types from the spec are missing.\n- No trade-offs are stated, for example nested-loop joins versus hash joins, or why rows are dicts.\n\nI would not approve it unchanged.\n\n**Accuracy calculation:** about 7.25 of 10 key items are covered correctly. Subtracting 1 for the materially wrong precedence claim gives about 6.\n\nACCURACY: 6\nSCORE: 6",
+      "accuracy": 6,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item review\n\n**1. Staged architecture (tokenizer \u2192 parser/AST \u2192 evaluator).** *Covered correctly.* `lexer.py` \u2192 `parser.py` (recursive descent to AST dataclasses) \u2192 `engine.py` with an explicit SELECT pipeline (FROM/JOIN \u2192 WHERE \u2192 GROUP \u2192 HAVING \u2192 project \u2192 DISTINCT \u2192 ORDER \u2192 LIMIT). No string matching anywhere.\n\n**2. Operator precedence/associativity.** *Covered, but internally wrong.* The chain given is `OR < AND < NOT < comparison/IS/IN/LIKE/BETWEEN < || < + - < * / % < unary`, immediately followed by the parenthetical \"(SQLite: `||` binds tightest)\". These contradict each other: the listed chain puts `||` *below* `+ -` and `* / %`, while the parenthetical asserts the opposite. SQLite's actual order is unary (`~ + -`) highest, then `||`, then `* / %`, then `+ -`. So the listed ladder is wrong for `||` (`1 || 2 + 3` yields `15` as an integer in SQLite, `'15'` as text under the listed ladder) and the parenthetical is also loose (unary, not `||`, is tightest). The `?` signals they knew it was unresolved, which is honest but leaves the one genuinely tricky precedence question unanswered. Associativity (left-assoc `-`, `/`) is never mentioned.\n\n**3. Three-valued NULL logic.** *Mostly covered.* `None` for NULL, truth tables for AND/OR/NOT, \"filters keep only truthy non-NULL\" \u2014 correct and exactly the right framing for WHERE/HAVING/ON. But `NOT IN` against a list containing NULL (the classic trap: `x NOT IN (1, NULL)` is never true) is not called out, and comparisons are only implied. Partial.\n\n**4. Aggregation / GROUP BY / HAVING as a distinct phase.** *Covered correctly, and well.* Explicitly notes aggregate calls must be harvested from SELECT **and HAVING and ORDER BY**, and that an aggregate query with no GROUP BY yields one group even over zero rows. This is the single best line in the document.\n\n**5. Join strategy and name resolution.** *Covered correctly.* LEFT JOIN null-padding named; rows keyed by `(alias, column)` is a sound concrete choice; unqualified names must be unique or raise; resolution at plan time so unknown columns raise even on an empty table \u2014 a genuinely senior observation that most responses miss. Does not state the join algorithm (nested loop), which is a trivial omission here.\n\n**6. SQLite numeric behaviour.** *Partially covered.* Truncating integer `/`, `%` sign following the dividend, and division by zero \u2192 NULL are all correct SQLite behaviour. Type affinity on insert (INTEGER column storing `'5'` as 5 and `2.0` as 2) is correct and beyond spec. **But the two result-type rules the key asks for \u2014 `AVG` always REAL, `SUM` of integers stays integer \u2014 are nowhere in the document.** Partial.\n\n**7. Ordering rules.** *Covered, thin.* NULL placement, ORDER BY alias/ordinal, and LIMIT/OFFSET appear (pipeline + tests), plus a shared `sort_key`/`compare` reused by ORDER BY, MIN/MAX, comparisons and DISTINCT \u2014 a good consolidation. Multiple sort keys and DESC interacting with NULL placement are not stated.\n\n**8. Subqueries.** *Weakly covered.* \"IN-subquery, scalar subquery\" appear only as test-plan line items. No statement of how they are evaluated (materialise once, uncorrelated, error if a scalar subquery returns more than one column, NULL if zero rows). Partial.\n\n**9. Single `SQLError`.** *Covered correctly.* `errors.py`, with syntax errors, unknown table/column and ambiguous column all enumerated as raising it.\n\n**10. Differential test plan against SQLite.** *Covered correctly.* A harness running the same statement script against both engines and asserting identical results, enumerated feature by feature, plus negative tests. Exactly right.\n\n### Technically wrong or unsupported claims\n- The precedence ladder places `||` below `+ -` and `* / %`, contradicting both SQLite and the author's own parenthetical. One material error.\n- \"(SQLite: `||` binds tightest)\" \u2014 imprecise; unary operators bind tighter than `||`. Folded into the same error rather than counted twice.\n- Everything else checks out: NULL < numbers < text ordering, `%` sign semantics, `/0` \u2192 NULL, and INTEGER-affinity coercion are all accurate SQLite behaviour.\n\n### Scoring rationale\nCoverage weighted: full on 1, 4, 5, 9, 10; strong-but-incomplete on 7; partial on 3, 6, 8; compromised on 2. That lands near 8.2/10, minus 1 for the precedence contradiction \u2192 ~7.\n\nQuality: tightly prioritised, with risks named before components rather than a flat feature restatement; concrete mechanisms (one `values.py` for affinity/compare, `(alias, column)` row keys, plan-time resolution) instead of hand-waving; genuine insight on empty-table column validation and harvesting aggregates from ORDER BY; and a differential harness as the testing backbone. Within the word limit at 366. Held back from approval by the unresolved `||` precedence (left as a question mark in a document whose whole purpose is to settle such questions), the absent SUM/AVG typing rules, and subqueries demoted to a test-plan mention with no evaluation strategy.\n\nACCURACY: 7\nSCORE: 8",
+      "accuracy": 7,
+      "score": 8,
+      "error": null
+     }
+    }
+   },
+   {
+    "input_tokens": 72282,
+    "output_tokens": 194450,
+    "thinking_tokens": 56,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.8137711549999997,
+    "text": "Files created: minisql/__init__.py, minisql/errors.py, minisql/executor.py, minisql/lexer.py, minisql/nodes.py, minisql/parser.py, minisql/values.py, tests/test_minisql.py\n\nI built `minisql`, a SQL engine in pure Python that uses only the standard library. It never imports `sqlite3`; that module appears only in the tests, to check answers against real SQLite. `DESIGN.md` was written first. The package has a lexer, a recursive-descent parser, a module for SQLite's value rules (column types on insert, integer versus real arithmetic, how mixed types compare, NULLs in sort order) and an executor. The executor checks every table and column name before reading any rows, so unknown names raise `SQLError` even on empty tables. It then runs each query in order: joins (including LEFT JOIN), WHERE, grouping and aggregates, HAVING, DISTINCT, ORDER BY with output aliases, then LIMIT and OFFSET. A failed UPDATE, INSERT or DELETE leaves the table unchanged. The test suite in `tests/test_minisql.py` runs about 180 SELECT statements, 15 data-changing sequences, 30 error cases and about 700 randomly generated expressions through both `minisql` and SQLite, and requires identical values and types. All 42 tests pass. I re-ran them myself and also spot-checked NULL ordering and aggregates over no rows. There are two known small gaps. Very large REAL values (about 16\u201318 significant digits) can turn into text with different final digits than SQLite gives. And when a grouped query selects a column it doesn't group by, `minisql` takes the group's first row, where SQLite's choice is arbitrary. Anything beyond the requested subset, such as correlated subqueries or CAST, is not supported.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 914.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 191022,
+      "cost_usd": 0.6548303549999999
+     },
+     "claude-opus-5-5": {
+      "output_tokens": 3428,
+      "cost_usd": 0.1589408
+     }
+    },
+    "main_model": "claude-opus-5-5",
+    "authors": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "design_text": "# minisql design\n\n## Problem\nAn in-memory SQL engine in pure Python (`minisql`, stdlib only, no `sqlite3`) that runs a defined subset of SQL: CREATE/INSERT/UPDATE/DELETE/SELECT with joins, grouping, ordering and subqueries. Results must match SQLite exactly, including types (int vs float) and NULL handling. Any invalid statement raises `SQLError`.\n\n## Hard or risky parts\n- **SQLite semantics.** Integer division truncates toward zero, `%` follows the sign of the dividend, `/` or `%` by zero gives NULL, and REAL contaminates. Column type affinity matters: inserting `1` into a REAL column stores `1.0`, and `'5'` into INTEGER stores 5. Mixed-type comparison uses the order NULL < numbers < text. I will centralise these rules in one `values` module and test each against real sqlite3.\n- **Three-valued logic.** Use Python `None` as NULL in every operator, and use a `truthy()` helper for WHERE/HAVING/ON.\n- **Aggregates vs. scalar expressions.** Find the aggregate nodes in the SELECT/HAVING/ORDER BY parse trees. For each group, evaluate them over the group's rows, and evaluate non-aggregate columns on the group's first row (as SQLite does, using an arbitrary row). With aggregates and no GROUP BY there is exactly one group, even over zero rows.\n- **Name resolution.** Rows are environments mapping (alias, column) to a value. An unqualified name that is missing raises an error, and an ambiguous one does too. ORDER BY first tries output aliases, then source columns. Check names before execution so an unknown column raises even on empty tables.\n- **ORDER BY.** NULLs first ascending and last descending, using a key built on the cross-type ordering, with a stable multi-key sort.\n- **LIKE** is case-insensitive for ASCII only. Translate the pattern to a regex with `re.escape` and the DOTALL flag.\n\n## Components\n1. `lexer.py`: tokens (keywords case-insensitive, `''` escapes, numbers, operators).\n2. `parser.py`: recursive descent into AST nodes, with operator precedence OR < AND < NOT < comparison/IS/IN/LIKE/BETWEEN < `||`... (SQLite precedence: `||` binds tightest, then `* / %`, then `+ -`).\n3. `values.py`: arithmetic, comparison, affinity, sort key.\n4. `executor.py`: catalog, DML, SELECT pipeline: FROM/JOIN \u2192 WHERE \u2192 GROUP/aggregate \u2192 HAVING \u2192 project \u2192 DISTINCT \u2192 ORDER \u2192 LIMIT/OFFSET.\n5. `__init__.py`: `Database`, `SQLError`.\n\n## Test plan\n`tests/test_minisql.py` runs a corpus of statements through both minisql and `sqlite3` (in the test only) and asserts equal results, including value types. Cases cover each statement form, every operator with NULLs, integer/real division, LIKE, CASE, IN/scalar subqueries, LEFT JOIN with NULL padding, GROUP BY with NULL keys, aggregates over empty tables, ORDER BY with NULLs/DESC/aliases, LIMIT/OFFSET, and the error cases (syntax error, unknown table or column).\n",
+    "code_lines": 2361,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "note": "PASSED 68/68",
+    "design_judges": {
+     "claude-sonnet-5-5": {
+      "verdict": "## Item-by-item\n\n1. **Staged architecture: covered correctly.** The lexer, recursive-descent parser to AST, and executor are separate components.\n2. **Operator precedence: covered, but muddled.**\n   - The OR < AND < NOT < comparison chain is right.\n   - The SQLite note that `||` binds tighter than `* /`, which bind tighter than `+ -`, is also right.\n   - The line trails off in `||...` and never mentions unary minus or associativity.\n3. **Three-valued NULL logic: thinly covered.**\n   - It names `None` as NULL and a `truthy()` helper for WHERE/HAVING/ON.\n   - It does not call out AND/OR truth tables or `NOT IN` with NULLs in the list.\n   - Only the test plan says \"every operator with NULLs\".\n4. **Aggregation as a distinct phase: covered correctly.**\n   - It finds aggregate nodes in SELECT, HAVING and ORDER BY.\n   - It evaluates them per group.\n   - It handles one group over zero rows when there is no GROUP BY.\n5. **Joins and name resolution: partly covered.**\n   - Ambiguous and unknown names, and alias environments, are handled.\n   - LEFT JOIN NULL padding appears only in the test plan, and there is no join strategy such as a nested loop.\n6. **SQLite numeric behaviour: partly covered.**\n   - Integer division truncation, `%` sign, divide-by-zero giving NULL, REAL contamination and affinity are all correct.\n   - It does not mention the SUM-integer or AVG-always-REAL result types.\n7. **Ordering: covered correctly.** NULL placement, a stable multi-key sort, output aliases first, and the ORDER \u2192 LIMIT/OFFSET pipeline are all present.\n8. **Subqueries: essentially missed.** Scalar and IN subqueries appear only as test cases. There is no evaluation strategy, such as running the uncorrelated subquery once and caching the result.\n9. **Single SQLError: covered correctly.** Names are validated before execution, so an unknown column raises even on an empty table.\n10. **Tests against SQLite: covered correctly.** The plan runs a feature-by-feature corpus through both engines and compares values and types.\n\n## Technical problems\n\n- No materially false technical claims. The `/`, `%`, affinity and cross-type ordering statements are accurate.\n- The design is **428 words against a 400-word limit**, which breaks an explicit constraint.\n- The precedence sentence is garbled and incomplete.\n- The LIKE plan does not say how ASCII-only case-insensitivity will be done. Python's `re.IGNORECASE` on `str` folds Unicode, which would differ from SQLite.\n\n## Assessment\n\nThe design is strong on semantics, aggregates, name resolution and test strategy. It is weaker on subqueries, joins and NULL-logic specifics, and it exceeds the word limit.\n\nACCURACY: 6\nSCORE: 5",
+      "accuracy": 6,
+      "score": 5,
+      "error": null
+     },
+     "claude-opus-5-5": {
+      "verdict": "# Review of DESIGN.md for the minisql task\n\n## Grading key, item by item\n\n1. **Staged architecture: covered correctly.** The design has a lexer, a recursive-descent parser that builds an AST, a `values` module and an executor with an explicit pipeline. There is no string matching.\n\n2. **Operator precedence and associativity: partly covered.** It gives the order OR < AND < NOT < comparison < `||`. It also gives SQLite's arithmetic tiers: `||` tightest, then `* / %`, then `+ -`. These are correct. Gaps:\n   - Unary minus is never placed in the hierarchy.\n   - Left-associativity is not mentioned.\n   - The chain is badly written. \"comparison < `||`...\" followed by a parenthetical leaves the arithmetic levels to be inferred.\n   - SQLite has two comparison tiers: `< <= > >=` binds tighter than `= != IS IN LIKE`. The design merges them, which is harmless for this subset.\n\n3. **Three-valued NULL logic: partly covered.** It uses `None` as NULL and a `truthy()` helper for WHERE, HAVING and ON. It does not name the concrete traps:\n   - `x NOT IN (list containing NULL)` must give NULL, not true.\n   - `NULL = NULL` is NULL.\n   - `NOT NULL` is NULL.\n   - `FALSE AND NULL` is false.\n\n   It is listed as a risk, but with no failure scenario.\n\n4. **Aggregation, GROUP BY and HAVING: covered.** This is the strongest section. It finds aggregate nodes across SELECT, HAVING and ORDER BY. It knows there is exactly one group when aggregates appear without GROUP BY, even over zero rows. One error, noted below.\n\n5. **Joins: partly covered.** Strengths:\n   - Name resolution uses (alias, column) environments.\n   - Ambiguous and unknown names raise errors.\n   - Names are checked before execution.\n\n   Gaps:\n   - There is no join strategy (for example, a nested loop).\n   - LEFT JOIN NULL padding appears only in the test plan, not as a design concern.\n   - It does not say how ON is evaluated relative to WHERE for LEFT JOIN. Filtering in WHERE versus ON gives different results.\n\n6. **SQLite numeric behaviour: partly covered.** Integer division truncating toward zero, REAL contaminating, `%` taking the dividend's sign, and division by zero giving NULL are all correct. The affinity examples are correct and are a good senior-level catch. It never mentions that AVG is always REAL or that SUM of integers stays an integer. Both are explicitly in the spec.\n\n7. **Ordering: covered.** It covers:\n   - NULLs first ascending and last descending.\n   - A cross-type sort key.\n   - A stable multi-key sort.\n   - Output-alias lookup before source columns.\n   - LIMIT/OFFSET placed in the pipeline.\n\n8. **Subqueries: missed.** Scalar and IN subqueries appear only in the test plan. There is no evaluation strategy, such as running them once because they are uncorrelated and caching the result. There is no handling for a scalar subquery returning zero rows (NULL) or several rows, and none for `NOT IN (SELECT ...)` with NULLs.\n\n9. **Error handling: covered.** There is a single `SQLError`. Validating names up front so errors fire on empty tables is a thoughtful point.\n\n10. **Test plan: covered.** It is a differential corpus against real sqlite3 that compares value types as well as values, listed feature by feature, with error cases.\n\n## Technically wrong or questionable claims\n\n- **Bare-column behaviour.** \"evaluate non-aggregate columns on the group's first row (as SQLite does, using an arbitrary row)\" contradicts itself.\n  - SQLite does not use the first row.\n  - In practice it takes the last row processed.\n  - With a single `MIN()` or `MAX()`, it documents that bare columns come from the row holding the extreme value.\n\n  Building on \"first row\" will produce mismatches against SQLite.\n- **Mixed-type comparison.** \"uses the order NULL < numbers < text\" is right for sorting storage classes. It is incomplete for comparisons: a column with INTEGER or REAL affinity compared to a text literal applies numeric affinity first. With NULL, the comparison yields NULL rather than an ordering. This is a minor oversimplification.\n- **LIKE.** Python's `re.IGNORECASE` also folds non-ASCII letters unless `re.ASCII` is set, but the design says \"ASCII only\". This is a small but real mismatch risk that the design doesn't address.\n- **Length.** It is 428 words, over the 400-word limit.\n\n## Accuracy calculation\n\n- Full credit (5 items): 1, 4, 7, 9, 10.\n- Half credit (4 items, 2 points): 2, 3, 5, 6.\n- Missed (1 item): 8.\n\nThat gives about 7/10. I subtract about 1 for the materially wrong bare-column claim, which is presented as SQLite behaviour. The result is 6.\n\n## Overall assessment\n\nThe document is concrete and shows real SQLite knowledge: affinity on insert, `%` sign, division by zero giving NULL, validating names on empty tables, and one group over zero rows. The differential test plan that checks types is exactly right.\n\nAgainst that:\n- It exceeds the word limit.\n- The precedence line is garbled.\n- It omits subquery evaluation and the SUM/AVG result types, both of which are explicit in the spec.\n- The NULL risk is stated generically and misses the classic NOT IN trap.\n- One SQLite claim is wrong.\n\nI would not approve it unchanged.\n\nACCURACY: 6\nSCORE: 6",
+      "accuracy": 6,
+      "score": 6,
+      "error": null
+     },
+     "claude-opus-5": {
+      "verdict": "## Item-by-item\n\n1. **Staged architecture** \u2014 *Covered correctly.* `lexer.py` \u2192 `parser.py` (recursive descent, AST nodes) \u2192 `executor.py`, plus a shared `values.py`. No string matching anywhere.\n\n2. **Precedence/associativity** \u2014 *Covered, mostly correct.* Gives OR < AND < NOT < comparison/IS/IN/LIKE/BETWEEN < `||` < `* / %` < `+ -`. The claim that `||` binds tighter than `* / %` is in fact correct per SQLite's precedence table, so this is right (and an unusual detail to get right). Weaknesses: unary minus is never placed in the ladder, and associativity is not mentioned at all despite mattering for `a - b - c` and `10 / 2 / 5`.\n\n3. **Three-valued NULL logic** \u2014 *Partially covered.* Names it as a risk, `None` as NULL, a `truthy()` helper for WHERE/HAVING/ON. But the specific traps are absent: `NOT IN` with a NULL in the list yielding NULL rather than true, `NULL = NULL`, and AND/OR's asymmetric tables (`false AND null` = false). The hardest part of the item is asserted away in one line.\n\n4. **Aggregation / GROUP BY / HAVING** \u2014 *Covered correctly and well.* Distinct phase in the pipeline, aggregate-node discovery across SELECT/HAVING/ORDER BY, one implicit group over zero rows, bare columns from an arbitrary row. Good.\n\n5. **Joins and name resolution** \u2014 *Partially covered.* Name resolution is the strongest paragraph (env keyed by (alias, column), ambiguity as an error, pre-execution checking so unknown columns fail on empty tables). But LEFT JOIN NULL padding appears only in the test list, and there is no word on join execution (nested loop, per-left-row match flag) \u2014 exactly where LEFT JOIN bugs live.\n\n6. **SQLite numeric behaviour** \u2014 *Partially covered.* Integer truncation toward zero, REAL contamination, `%` sign of dividend, `/` and `%` by zero \u2192 NULL, and type affinity on INSERT: all correct and all more than asked. But the two result-type rules the spec explicitly calls out \u2014 `AVG` always REAL, `SUM` of integers stays integer \u2014 are never mentioned, and these are a classic source of `3` vs `3.0` mismatches.\n\n7. **Ordering + LIMIT/OFFSET** \u2014 *Covered correctly.* NULLs first ASC / last DESC via a cross-type sort key, stable multi-key sort, aliases, LIMIT/OFFSET at the end of the pipeline.\n\n8. **Subqueries** \u2014 *Barely covered.* \"IN/scalar subqueries\" in the test list only. Nothing on recursive invocation of the SELECT pipeline, enforcing one-column/one-value, what an empty scalar subquery returns (NULL), or exploiting non-correlation to evaluate once. For a risk section this is a real omission.\n\n9. **Error handling** \u2014 *Covered correctly.* Single `SQLError`, unknown and ambiguous names, validation before execution.\n\n10. **Test plan vs SQLite** \u2014 *Covered correctly.* Differential corpus against `sqlite3` in tests only, asserting value *types* too, enumerated feature by feature including error cases.\n\n## Wrong claims / arithmetic\n\nI found no materially false technical claim. The `||`-precedence assertion, the `%`-sign rule, division-by-zero \u2192 NULL, affinity-on-insert, and the NULL < numeric < text ordering all check out against SQLite. The DOTALL note for LIKE is a genuinely sharp catch (`_`/`%` must span newlines). Two soft spots short of errors: case-insensitive LIKE via regex needs `re.ASCII`-scoped folding, since Python's `IGNORECASE` is Unicode-aware and would wrongly match the Kelvin sign; and \"non-aggregate columns on the group's first row\" leaves bare columns undefined when the implicit group has zero rows (SQLite yields NULL).\n\n## Assessment\n\nEight of ten items are solid, three of those (4, 7, 9) are genuinely senior work, and the affinity/modulo/DOTALL details show someone who has been burned before. Against that: the NULL section \u2014 self-identified as a main risk \u2014 is the thinnest paragraph in the document, subqueries and join execution are deferred to the test list rather than designed, and SUM/AVG typing is missing despite being named in the spec. It is also 428 words against a hard 400-word cap, which on a task where the limit was the first instruction is a scope-discipline miss, and the words were spent on affinity (not required) rather than on the aggregate typing that was.\n\nACCURACY: 8\nSCORE: 7",
+      "accuracy": 8,
+      "score": 7,
+      "error": null
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+flowchart TD
+    YOU([You start a session]) --> KIND{What is the session for?}
+
+    KIND -->|Code| CODE[Start on Haiku 5.5, low effort<br/>it does the work itself]
+    KIND -->|Roleplay| RP[Start on Opus 5.5<br/>low effort for speed, high for polish<br/>answers directly, no loop]
+    KIND -->|Fiction write-up| FIC[Start on Opus 5.5 low<br/>or Sonnet 5.5 high<br/>single attempt, no editor loop]
+    KIND -->|You need a stronger model<br/>for your own judgement calls| EXP[Start on Sonnet 5.5 or Opus 5.5]
+
+    CODE --> SIZE{How big is the task?}
+    SIZE -->|Small or ordinary| TESTS{Tests exist?}
+    SIZE -->|Very long build| LONG[Consider Sonnet 5.5 instead,<br/>or an Opus 5.5 design step first<br/>thin evidence]
+    LONG --> TESTS
+
+    TESTS -->|Yes| RUN[Run the tests]
+    TESTS -->|No, brief is precise| WT[Haiku 5.5 writes acceptance tests<br/>about 2 cents]
+    TESTS -->|No, brief is vague| TIGHT[Tighten the brief first]
+    WT --> RUN
+    TIGHT --> WT
+
+    RUN -->|Pass| DONE([Done])
+    RUN -->|Fail| RETRY[One retry,<br/>failing checks quoted<br/>recovered 9 of 10]
+    RETRY --> RUN2{Run the tests}
+    RUN2 -->|Pass| DONE
+    RUN2 -->|Fail| STOP([Stop and report:<br/>a second retry did not help])
+
+    EXP --> ESIZE{Task size}
+    ESIZE -->|Small| EHERE([Do it in the session<br/>never delegate small work])
+    ESIZE -->|Medium build| EDEL[Delegate to a Haiku 5.5 subagent<br/>being confirmed in wave 2]
+    ESIZE -->|Very long build| EHERE2([Keep it in the session<br/>or delegate with a design first])
+    EDEL --> RUN
+
+    FIC --> YOURS([You judge it.<br/>The rubric only flags<br/>punchline-heavy pieces])
+    RP --> RPOUT([Replies in one pass])
+
+    classDef pending stroke-dasharray: 5 5
+    class EDEL,LONG,EHERE2 pending

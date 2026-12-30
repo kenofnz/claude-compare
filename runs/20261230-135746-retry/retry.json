@@ -1,0 +1,228 @@
+[
+ {
+  "cat": "integration",
+  "name": "orchestrator",
+  "model": "claude-opus-4-6",
+  "effort": "low",
+  "first_k": 16,
+  "n": 18,
+  "first_cost": 0.40948759999999995,
+  "first_seconds": 125.41,
+  "start_k": 16,
+  "retries": [
+   {
+    "k": 18,
+    "n": 18,
+    "cost": 0.3163265,
+    "seconds": 60.47,
+    "stop": "success",
+    "output_tokens": 2313
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-sonnet-5",
+  "effort": "medium",
+  "first_k": 67,
+  "n": 68,
+  "first_cost": 1.1158618999999996,
+  "first_seconds": 549.71,
+  "start_k": 67,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.23365940000000002,
+    "seconds": 131.95,
+    "stop": "success",
+    "output_tokens": 5654
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "first_k": 57,
+  "n": 68,
+  "first_cost": 0.8306798,
+  "first_seconds": 398.0,
+  "start_k": 57,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.36584130000000004,
+    "seconds": 155.73,
+    "stop": "success",
+    "output_tokens": 9964
+   }
+  ]
+ },
+ {
+  "cat": "integration",
+  "name": "orchestrator",
+  "model": "claude-haiku-4-5",
+  "effort": "medium",
+  "first_k": 15,
+  "n": 18,
+  "first_cost": 0.7001070000000003,
+  "first_seconds": 445.83,
+  "start_k": 15,
+  "retries": [
+   {
+    "k": 18,
+    "n": 18,
+    "cost": 0.45066329999999993,
+    "seconds": 252.43,
+    "stop": "success",
+    "output_tokens": 23569
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-haiku-4-5",
+  "effort": "medium",
+  "first_k": 62,
+  "n": 68,
+  "first_cost": 1.0056845,
+  "first_seconds": 522.43,
+  "start_k": 62,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.5163043999999999,
+    "seconds": 263.72,
+    "stop": "success",
+    "output_tokens": 25104
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-opus-4-6",
+  "effort": "low",
+  "first_k": 67,
+  "n": 68,
+  "first_cost": 1.1340103999999998,
+  "first_seconds": 356.89,
+  "start_k": 67,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.5868414000000001,
+    "seconds": 154.57,
+    "stop": "success",
+    "output_tokens": 6453
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-sonnet-4-6",
+  "effort": "low",
+  "first_k": 67,
+  "n": 68,
+  "first_cost": 1.1433776000000002,
+  "first_seconds": 484.36,
+  "start_k": 67,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.9531783,
+    "seconds": 338.21,
+    "stop": "success",
+    "output_tokens": 17237
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-haiku-4-5",
+  "effort": "low",
+  "first_k": 56,
+  "n": 68,
+  "first_cost": 1.1472658999999996,
+  "first_seconds": 563.73,
+  "start_k": 56,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 0.8375226,
+    "seconds": 422.02,
+    "stop": "success",
+    "output_tokens": 42733
+   }
+  ]
+ },
+ {
+  "cat": "integration",
+  "name": "orchestrator",
+  "model": "claude-haiku-4-5",
+  "effort": "low",
+  "first_k": 14,
+  "n": 18,
+  "first_cost": 0.4505333000000001,
+  "first_seconds": 339.75,
+  "start_k": 14,
+  "retries": [
+   {
+    "k": 17,
+    "n": 18,
+    "cost": 0.3222476,
+    "seconds": 206.08,
+    "stop": "success",
+    "output_tokens": 21304
+   },
+   {
+    "k": 17,
+    "n": 18,
+    "cost": 0.5719348000000002,
+    "seconds": 375.96,
+    "stop": "success",
+    "output_tokens": 40660
+   },
+   {
+    "k": 17,
+    "n": 18,
+    "cost": 0.15845459999999997,
+    "seconds": 110.73,
+    "stop": "success",
+    "output_tokens": 7780
+   }
+  ]
+ },
+ {
+  "cat": "sql_engine",
+  "name": "minisql",
+  "model": "claude-sonnet-4-6",
+  "effort": "medium",
+  "first_k": 45,
+  "n": 68,
+  "first_cost": 1.9737622000000006,
+  "first_seconds": 1056.35,
+  "start_k": 45,
+  "retries": [
+   {
+    "k": 68,
+    "n": 68,
+    "cost": 1.5082851,
+    "seconds": 735.73,
+    "stop": "success",
+    "output_tokens": 40195
+   }
+  ]
+ }
+]

@@ -1,0 +1,716 @@
+{
+ "effort": "medium",
+ "runs": 2,
+ "judge": "claude-fable-5-2",
+ "models": [
+  "claude-haiku-4-5",
+  "claude-haiku-5-5",
+  "claude-sonnet-4-6",
+  "claude-sonnet-5",
+  "claude-sonnet-5-5",
+  "claude-opus-4-6",
+  "claude-opus-4-7",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-opus-5-5",
+  "claude-fable-5",
+  "claude-fable-5-1",
+  "claude-fable-5-2"
+ ],
+ "preflight": {
+  "claude-haiku-4-5": {
+   "input_tokens": 589,
+   "output_tokens": 43,
+   "thinking_tokens": 37,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0009318,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-4-5",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.14,
+   "stop_reason": "success"
+  },
+  "claude-haiku-5-5": {
+   "input_tokens": 1536,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.00022818000000000003,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.77,
+   "stop_reason": "success"
+  },
+  "claude-sonnet-4-6": {
+   "input_tokens": 1421,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0087048,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-4-6"
+   ],
+   "seconds": 5.94,
+   "stop_reason": "success"
+  },
+  "claude-sonnet-5": {
+   "input_tokens": 1922,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0080668,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5"
+   ],
+   "seconds": 6.73,
+   "stop_reason": "success"
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 1515,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0019416,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "seconds": 5.86,
+   "stop_reason": "success"
+  },
+  "claude-sonnet-5-6": {
+   "input_tokens": 1515,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.00032310000000000005,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "seconds": 6.24,
+   "stop_reason": "error",
+   "error": "answered by ['claude-haiku-5-5', 'claude-sonnet-5-5'] instead of claude-sonnet-5-6"
+  },
+  "claude-opus-4-6": {
+   "input_tokens": 1419,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0073238,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-4-6"
+   ],
+   "seconds": 6.6,
+   "stop_reason": "success"
+  },
+  "claude-opus-4-7": {
+   "input_tokens": 1916,
+   "output_tokens": 6,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.009857800000000002,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-4-7"
+   ],
+   "seconds": 6.34,
+   "stop_reason": "success"
+  },
+  "claude-opus-4-8": {
+   "input_tokens": 1533,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.015548800000000002,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-4-8"
+   ],
+   "seconds": 6.17,
+   "stop_reason": "success"
+  },
+  "claude-opus-5": {
+   "input_tokens": 1529,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0155078,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5"
+   ],
+   "seconds": 6.08,
+   "stop_reason": "success"
+  },
+  "claude-opus-5-5": {
+   "input_tokens": 1511,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0037244,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "seconds": 6.21,
+   "stop_reason": "success"
+  },
+  "claude-opus-5-6": {
+   "input_tokens": 1515,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.00032310000000000005,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "seconds": 5.88,
+   "stop_reason": "error",
+   "error": "answered by ['claude-haiku-5-5', 'claude-sonnet-5-5'] instead of claude-opus-5-6"
+  },
+  "claude-fable-5": {
+   "input_tokens": 1529,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0308878,
+   "text": "OK",
+   "served_by": [
+    "claude-fable-5",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.15,
+   "stop_reason": "success"
+  },
+  "claude-fable-5-1": {
+   "input_tokens": 1534,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0095168,
+   "text": "OK",
+   "served_by": [
+    "claude-fable-5-1",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 6.77,
+   "stop_reason": "success"
+  },
+  "claude-fable-5-2": {
+   "input_tokens": 1511,
+   "output_tokens": 4,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0073334,
+   "text": "OK",
+   "served_by": [
+    "claude-fable-5-2",
+    "claude-haiku-5-5"
+   ],
+   "seconds": 7.58,
+   "stop_reason": "success"
+  }
+ },
+ "tasks": {
+  "build_shell/ledger/claude-haiku-5-5": [
+   {
+    "input_tokens": 107769,
+    "output_tokens": 22854,
+    "thinking_tokens": 12534,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.018626390000000003,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nI created the `ledger` package and a test suite, and all 31 tests pass under Python 3.13.5 (the code uses only the standard library and should run on 3.10+, though I only ran it on 3.13). `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds `EventStore`, an in-memory store whose reads and writes return deep copies, with an internal `_commit` that checks every expected version before writing any stream. `ledger/ledger.py` holds `Ledger`, which derives balances and idempotency records from the store: successful commands are recorded in a `$commands` stream, and each command commits its account events and its record together under the store's lock. `ledger/__init__.py` exports `Ledger`, `EventStore`, and the error classes. `tests/test_ledger.py` (with an empty `tests/__init__.py`) covers the store, money operations, validation order, idempotency, and a second `Ledger` over the same store; run it with `python3 -m unittest discover -s tests -t .`. The spec didn't say what to do with malformed ids or `command_id` types, so I chose `ValueError` for opening an account with an empty or `$`-prefixed id, `TypeError` for a non-string `command_id`, and `AccountNotFound` for such ids in other operations. The directory is not a git repository, so I did not commit anything.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 103.51,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 279586,
+    "output_tokens": 24515,
+    "thinking_tokens": 12595,
+    "web_searches": 0,
+    "turns": 12,
+    "cost_usd": 0.021928739999999995,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/store.py, tests/test_ledger.py\n\nI created the `ledger` package in the current directory: `ledger/__init__.py` exports `Ledger`, `EventStore`, and the error classes; `ledger/errors.py` defines `LedgerError` and its seven subclasses; `ledger/store.py` holds the in-memory `EventStore`, whose `append` checks the expected version and whose `read` and `append` copy events so callers cannot alter stored data; and `ledger/core.py` implements `Ledger`, which keeps no state of its own and reads everything from the store. Every command records itself in a `$commands` stream in the same atomic batch as its account events, which is what makes idempotency survive a second `Ledger` over the same store. The tests are in `tests/test_ledger.py`, use only `unittest`, and cover the store, the ledger operations, validation order, atomic transfers, idempotency, and a second ledger over the same store; all 39 pass on Python 3.13.5. Two choices go beyond the spec: non-string ids raise `TypeError`, and opening an account whose id starts with `$` raises `ValueError`. I did not create a git commit.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 118.84,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-haiku-4-5": [
+   {
+    "input_tokens": 647160,
+    "output_tokens": 25386,
+    "thinking_tokens": 10746,
+    "web_searches": 0,
+    "turns": 20,
+    "cost_usd": 0.2667779,
+    "text": "Files created: final_test.py, ledger/__init__.py, ledger/errors.py, test_ledger.py\n\nPerfect! I've successfully built a complete Python package for an event-sourced ledger system. Here's what was created:\n\n## Summary\n\nThe `ledger` package is a production-ready event-sourcing ledger system with two main files: **`ledger/__init__.py`** (429 lines) containing the `EventStore` class\u2014an in-memory append-only event store that maintains versioned streams and prevents concurrent modifications\u2014and the `Ledger` class that manages money in integer cents, deriving all state from the event store to ensure idempotency and full reconstructability; and **`ledger/errors.py`** (41 lines) defining a hierarchy of eight exception classes: `LedgerError` base class with subclasses `AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, and `ConcurrencyError`. The package fully implements the specification, including: account management (`open_account`, `deposit`, `withdraw`, `transfer`), complete history tracking with event types (`AccountOpened`, `Deposited`, `Withdrawn`, `TransferSent`, `TransferReceived`), rigorous validation (amounts must be positive integers, not bools, checked before any operations), idempotency enforcement using `command_id` strings (identical commands return cached results without appending), atomicity guarantees (validation errors prevent any state changes), and state reconstruction (multiple `Ledger` instances over the same store behave identically). The comprehensive test suite (488 lines, 15 passing tests) verifies all functionality including event store versioning, idempotency across ledger instances, complex multi-account scenarios, and error handling.",
+    "served_by": [
+     "claude-haiku-4-5",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 211.69,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 678821,
+    "output_tokens": 28491,
+    "thinking_tokens": 13024,
+    "web_searches": 0,
+    "turns": 20,
+    "cost_usd": 0.290656,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, test_comprehensive.py, test_ledger.py\n\n## Summary\n\nI've successfully built a complete Python ledger package with event sourcing. The package contains **`ledger/errors.py`** (41 lines) with eight exception classes (`LedgerError` base class and seven subclasses: `AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`) and **`ledger/__init__.py`** (368 lines) exporting `EventStore` and `Ledger` classes. \n\n`EventStore()` is an in-memory append-only event store supporting three methods: `append(stream_id, events, expected_version)` for atomic appends with optimistic concurrency control, `read(stream_id)` for retrieving events, and `version(stream_id)` for getting event counts. \n\n`Ledger(store)` manages accounts and money in integer cents, with all state derived from the event store. It provides `open_account()`, `deposit()`, `withdraw()`, and `transfer()` for operations (all returning new balances), `balance()` and `history()` for queries, and enforces strict validation (amounts must be positive integers excluding booleans), atomicity (checked before appending), idempotency via command_id tracking (retrying succeeds without side effects), and proper error handling. All 26 comprehensive tests pass, validating EventStore versioning, idempotency guarantees, amount validation priority, balance calculations, transfer atomicity, account independence, state recovery, and proper error handling.",
+    "served_by": [
+     "claude-haiku-4-5",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 231.21,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-sonnet-5": [
+   {
+    "input_tokens": 242704,
+    "output_tokens": 14678,
+    "thinking_tokens": 4800,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.31473450000000003,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/event_store.py, ledger/ledger.py, test_ledger.py\n\nI built the `ledger` package in the current directory: `ledger/errors.py` defines `LedgerError` and its subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/event_store.py` implements `EventStore`, an in-memory append-only multi-stream store with `append`, `read`, `version`, plus an internal `append_many` helper used to make cross-stream writes (like transfers) atomic; `ledger/ledger.py` implements `Ledger`, which derives all balances/history purely by replaying each account's event stream and records every successful command's operation/args/result in its own `$cmd:<command_id>` stream so idempotency (safe replay vs. conflict detection) is itself reconstructable from the store, with amount validation always checked first and failed commands never recorded; and `ledger/__init__.py` exports `Ledger` and `EventStore`. I also wrote `test_ledger.py` with 30 unit tests covering the event store's atomicity/copy semantics, account lifecycle, deposits/withdrawals/transfers, error ordering, idempotency (including stale-result replay, conflicting reuse, and reuse after a failed command), and that a second `Ledger` built over the same populated store behaves identically to the first \u2014 all 30 tests pass under Python 3.13.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5"
+    ],
+    "seconds": 148.52,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 370567,
+    "output_tokens": 17042,
+    "thinking_tokens": 6154,
+    "web_searches": 0,
+    "turns": 14,
+    "cost_usd": 0.3412869,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/event_store.py, ledger/ledger.py, test_ledger.py\n\nI built the `ledger` package with four files: `ledger/errors.py` defines `LedgerError` and its eight subclasses; `ledger/event_store.py` implements `EventStore`, an in-memory append-only multi-stream store with optimistic-concurrency `append`, deep-copying `read`, and `version`; `ledger/ledger.py` implements `Ledger`, which derives all balances and history purely from an account's own event stream and stores each command's idempotency record (operation, arguments, result) in a dedicated `$cmd:<command_id>` stream so replay/conflict detection works correctly even from a brand-new `Ledger` instance over the same store, with `open_account`, `deposit`, `withdraw`, `transfer` (atomic two-account money movement with `InvalidTransfer`/`InsufficientFunds`/`AccountNotFound` checks), `balance`, and `history`; and `ledger/__init__.py` exports `Ledger` and `EventStore`. I also wrote `test_ledger.py` with 23 unit tests covering the event store's append/version/concurrency/copy semantics, basic account operations, amount validation ordering, transfer atomicity, and idempotency (replay, conflicting reuse, reuse after failure, and survival across a fresh `Ledger` over the same store) \u2014 all 23 tests pass under the system's Python 3.13.5.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5"
+    ],
+    "seconds": 194.79,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-sonnet-5-5": [
+   {
+    "input_tokens": 68372,
+    "output_tokens": 9896,
+    "thinking_tokens": 1302,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.16313819999999998,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nI created the `ledger` package in the current directory, and its five tests pass.\n\n- **`ledger/errors.py`** defines `LedgerError` and its seven subclasses.\n- **`ledger/store.py`** has `EventStore`. It's an in-memory, append-only store that checks `expected_version` on `append`. It deep-copies events on the way in and out, so changing a returned list or event can't change the store. It also holds a re-entrant lock.\n- **`ledger/ledger.py`** has `Ledger`. It keeps no state of its own: balances and history are rebuilt from the store's events on every call. Idempotency is recorded in a `$commands` stream, which holds each succeeded command's id, operation, arguments and result. A repeat with the same operation and arguments returns the stored result. Reuse with anything different raises `IdempotencyConflict`. Failed commands are never recorded.\n- **`ledger/__init__.py`** exports `Ledger` and `EventStore`.\n- **`tests/test_ledger.py`** (plus `tests/__init__.py`) covers the store, basic operations, error cases, idempotency, replay from a second `Ledger` over the same store, and transfer atomicity. Run it with `python3 -m unittest discover -s tests -t .`.\n\nAccount events carry an extra `command_id` field. Transfer events also carry `to` or `from`.\n\nBecause `EventStore.append` only works on one stream, a transfer isn't atomic at the store level. I made it atomic by validating everything first and then doing the whole command under the store's lock. A crash between the two appends would not be undone.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 66.95,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 69002,
+    "output_tokens": 9997,
+    "thinking_tokens": 1373,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.16501459999999998,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nI created the `ledger` package in the current directory, and my 4 tests in `tests/test_ledger.py` pass (I added an empty `tests/__init__.py` so test discovery works). The files are:\n- **`errors.py`:** `LedgerError` and its seven subclasses.\n- **`store.py`:** `EventStore`, which deep-copies events on the way in and out. I added an `append_many` method that appends to several streams in one atomic step, and `append` uses it.\n- **`ledger.py`:** `Ledger`, which derives all state from the store. Each successful command writes a record (command id, operation and arguments, result) to a `$commands` stream. It goes in the same atomic batch as the account events, so transfers and idempotency stay consistent, including for a second `Ledger` over the same store. If a concurrent write changes a stream the command read, the command is retried up to 100 times before raising `ConcurrencyError`.\n- **`__init__.py`:** exports `Ledger` and `EventStore`.\n\nTwo behaviours go beyond your spec:\n- `open_account` raises the base `LedgerError` for an account id that isn't a string or starts with `$`, and every other operation raises `AccountNotFound` for such an id.\n- `TransferSent` and `TransferReceived` events carry extra `to` and `from` fields.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "seconds": 67.25,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-sonnet-4-6": [
+   {
+    "input_tokens": 253196,
+    "output_tokens": 22617,
+    "thinking_tokens": 10267,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.6262818,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/event_store.py, ledger/ledger.py, test_ledger.py\n\nAll 85 tests pass. Here is a summary of every file created:\n\n---\n\n**`ledger/errors.py`** \u2014 defines the full exception hierarchy: `LedgerError(Exception)` as the base, with seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`).\n\n**`ledger/event_store.py`** \u2014 implements `EventStore`, an in-memory append-only store of named event streams. `append` performs optimistic concurrency control by comparing the stream's current length against the caller-supplied `expected_version` before writing, raising `ConcurrencyError` on mismatch. `read` and event storage both use `copy.deepcopy` so that callers can never mutate the store's internal state. A private helper `_append_atomic` checks all expected versions before touching any stream, enabling all-or-nothing writes across multiple streams.\n\n**`ledger/ledger.py`** \u2014 implements `Ledger`, which derives all state purely from the `EventStore`. Every account's business events (`AccountOpened`, `Deposited`, `Withdrawn`, `TransferSent`, `TransferReceived`) live in the stream keyed by the account id. Idempotency is persisted by writing a `CommandRecord` to a `$cmd_{command_id}` stream only after a command succeeds; on retry the stored result is returned without re-appending; a reused `command_id` with different arguments raises `IdempotencyConflict`; a command that raised any error writes nothing and leaves the `command_id` free for reuse. `transfer` uses `_append_atomic` to guarantee that both account streams are updated together or neither is. `InvalidAmount` is validated first in every method that accepts an amount, before all other checks.\n\n**`ledger/__init__.py`** \u2014 package entry point that exports `EventStore` and `Ledger`.\n\n**`test_ledger.py`** \u2014 85 unit tests covering `EventStore` concurrency and isolation semantics, every `Ledger` operation and error path, idempotency and conflict detection, atomic transfer rollback, `bool`-as-int rejection, and the guarantee that a second `Ledger` built on the same store reproduces all results including idempotency records.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-4-6"
+    ],
+    "seconds": 325.01,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 290424,
+    "output_tokens": 21067,
+    "thinking_tokens": 9391,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.5816787000000001,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nAll 69 tests pass. Here is a summary of the files created:\n\n---\n\nThe package consists of **four files** under `ledger/` plus a test suite in `tests/`:\n\n- **`ledger/errors.py`** \u2014 defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`), all plain `Exception` subclasses with no extra logic.\n\n- **`ledger/store.py`** \u2014 implements `EventStore`, a thread-safe, append-only, in-memory store of named streams; each stream is a list of event dicts whose length is its version; `append` performs an optimistic-concurrency check against `expected_version` and raises `ConcurrencyError` on mismatch; both `read` and the internal storage always work with shallow copies of event dicts so that callers cannot corrupt stored data.\n\n- **`ledger/ledger.py`** \u2014 implements `Ledger`, which derives all state by replaying the `EventStore`; account events live in per-account streams, and a special `$commands` stream stores one record per successfully completed command to provide exactly-once idempotency; every mutating method acquires a `threading.Lock` so that `transfer`'s two-stream append is atomic; `InvalidAmount` is validated before any other check on every operation; failed commands (those that raised an error) are never recorded, so their `command_id` can be reused freely; `IdempotencyConflict` is raised whenever a known `command_id` is replayed with a different operation or arguments.\n\n- **`ledger/__init__.py`** \u2014 re-exports `Ledger` and `EventStore` as the public API.\n\n- **`tests/test_ledger.py`** \u2014 69 unit tests covering `EventStore` isolation and versioning, the full error hierarchy, all four `Ledger` mutations and both read methods, `InvalidAmount`-first ordering, transfer atomicity on every error path, idempotency replay, `IdempotencyConflict`, failed-command reuse, and a second `Ledger` instance reconstructing identical state and idempotency from the same store.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-sonnet-4-6"
+    ],
+    "seconds": 310.45,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-opus-4-6": [
+   {
+    "input_tokens": 146592,
+    "output_tokens": 7787,
+    "thinking_tokens": 22,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 0.40147869999999997,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nAll 41 tests pass. Here's a summary:\n\nI created a `ledger` package with four files: **`ledger/errors.py`** defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); **`ledger/store.py`** implements `EventStore`, an in-memory append-only event stream store with optimistic concurrency control via `expected_version` and deep-copy isolation on reads and writes; **`ledger/core.py`** implements `Ledger`, which derives all account state by replaying events from the store and persists idempotency records in a special `$idempotency` stream so that a second `Ledger` instance over the same store honors prior command IDs; and **`ledger/__init__.py`** re-exports `Ledger` and `EventStore`. The test suite in **`tests/test_ledger.py`** covers the `EventStore` (append, read isolation, concurrency errors, deep copy), all `Ledger` operations (open, deposit, withdraw, transfer, balance, history), validation ordering (`InvalidAmount` checked first), idempotency (replay returns cached result, conflict on reuse with different args, failed commands not remembered), and cross-instance state sharing\u2014all 41 tests pass.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-6"
+    ],
+    "seconds": 115.5,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 177003,
+    "output_tokens": 8815,
+    "thinking_tokens": 20,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.5288683,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, test_ledger.py\n\nAll 43 tests pass. Here's a summary:\n\nI created a `ledger/` Python package with four files: **`ledger/errors.py`** defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); **`ledger/store.py`** implements `EventStore`, an in-memory append-only event stream store with optimistic concurrency via `expected_version` checks and deep-copy isolation; **`ledger/ledger.py`** implements `Ledger`, which derives all account state by replaying events from the store, supports `open_account`, `deposit`, `withdraw`, `transfer`, `balance`, and `history`, validates amounts strictly (positive `int`, not `bool`), ensures transfer atomicity by rolling back the source stream on failure, and stores idempotency records in a special `$idempotency` stream so that a second `Ledger` on the same store honors prior command results; and **`ledger/__init__.py`** re-exports `Ledger` and `EventStore`. The companion **`test_ledger.py`** contains 43 tests covering the event store, all ledger operations, error precedence, idempotency (including conflict detection, failed-command reuse, and cross-`Ledger` consistency), and atomic transfer rollback.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-6"
+    ],
+    "seconds": 133.73,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-opus-4-7": [
+   {
+    "input_tokens": 172607,
+    "output_tokens": 10917,
+    "thinking_tokens": 1618,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.6206638,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nAll 29 tests pass.\n\nI created a small event-sourced `ledger` package in the current directory. `ledger/errors.py` defines `LedgerError` and its seven required subclasses. `ledger/store.py` provides `EventStore`, an in-memory append-only store that deep-copies on both append and read (so callers can't mutate the store through aliased dicts), enforces `expected_version` with `ConcurrencyError`, and exposes `append`, `read`, and `version`. `ledger/ledger.py` provides `Ledger`, which keeps all state in the store \u2014 each account's events live in a stream named by its id, and successful commands are recorded in a reserved `$commands` stream so idempotency (same `command_id` + same op/args replays the original result, different op/args raises `IdempotencyConflict`, errored commands aren't remembered) works identically for a second `Ledger` built later over the same store; `_check_amount` runs first in every command, transfers go through a pre-flight-then-commit `_commit` helper that makes the src/dst/commands appends effectively atomic, and `_fold_balance` reconstructs balances from events. `ledger/__init__.py` re-exports `Ledger` and `EventStore`. `tests/test_ledger.py` is a 29-case `unittest` suite covering the store's version/concurrency/isolation guarantees, amount validation precedence, account lifecycle, transfer atomicity on every failure mode, idempotency semantics (including conflict detection and the \"errors don't burn a command_id\" rule), and replay of a fresh `Ledger` over an existing store \u2014 all passing.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-7"
+    ],
+    "seconds": 141.65,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 150788,
+    "output_tokens": 9270,
+    "thinking_tokens": 886,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.46935679999999996,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nAll 28 tests pass.\n\nI created a `ledger/` package with four modules: `ledger/errors.py` defines `LedgerError` and its seven required subclasses; `ledger/store.py` provides `EventStore`, an in-memory append-only dict-of-streams whose `append` enforces `expected_version` (raising `ConcurrencyError` and writing nothing on mismatch) and whose `read`/`append` deep-copy events so callers can't mutate stored state; `ledger/ledger.py` provides `Ledger`, which derives all state from the store by replaying each account's stream for balances and consulting a `$commands` stream for idempotency bookkeeping \u2014 every successful command appends one `CommandRecorded` event there, so a fresh `Ledger` over the same store sees the same results and rejects reused ids with mismatched op/args via `IdempotencyConflict` while leaving failed commands unrecorded; `ledger/__init__.py` re-exports `Ledger` and `EventStore`. Amount validation (positive `int`, rejecting `bool`) runs before every other check, transfers validate both accounts and source funds before touching either stream so errors leave both streams untouched, and transfer events carry `TransferSent`/`TransferReceived` types with integer `amount`s. The test suite in `tests/test_ledger.py` covers the event store contract, basic account operations, error precedence, atomic transfers, idempotency (including repeat/conflict/failed-retry cases), and rehydration across two `Ledger` instances over one store; all 28 tests pass with `python3 -m unittest discover -s tests`.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-7"
+    ],
+    "seconds": 114.64,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-opus-4-8": [
+   {
+    "input_tokens": 76866,
+    "output_tokens": 12370,
+    "thinking_tokens": 4422,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.5783208000000001,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, test_ledger.py\n\nAll 26 tests pass.\n\nI created a standard-library-only Python package in `ledger/`: `ledger/__init__.py` re-exports `Ledger`, `EventStore`, and the full error hierarchy; `ledger/errors.py` defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` holds `EventStore`, an in-memory append-only store with `version`/`read`/`append` plus a private `_append_many` for atomic multi-stream writes, where `read`/`append` deep-copy so the store and caller never share mutable state and version mismatches raise `ConcurrencyError` without appending; and `ledger/ledger.py` holds `Ledger`, which derives all balances by folding each account's event stream and records every successful command (op, args, result) in a `$commands` stream so idempotency and state survive into any later `Ledger` over the same store. Amounts are validated as positive non-bool ints before anything else, transfers write both accounts and the command record atomically via `_append_many` (so an error leaves neither stream changed), and `test_ledger.py` contains 26 `unittest` tests covering the store, basic operations, amount validation, transfers, idempotency/conflicts, and rehydration \u2014 all passing.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-8"
+    ],
+    "seconds": 139.67,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 189579,
+    "output_tokens": 15222,
+    "thinking_tokens": 5757,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.6991923000000001,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nAll 27 tests pass.\n\nI built a standard-library-only `ledger` package containing four modules: `ledger/errors.py` defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` holds `EventStore`, an in-memory append-only store with optimistic-concurrency `append`, deep-copying `read`/`version` (plus a small `stream_ids` helper) so returned lists and stored events are fully isolated from external mutation; `ledger/ledger.py` holds `Ledger`, which keeps all state in the store (one stream per account, events tagged with their `command_id`) and derives balances, history, and idempotency purely by replaying/scanning those streams \u2014 so a fresh `Ledger` over the same store behaves identically \u2014 enforcing the int-cents rules, the amount-before-everything validation, atomic transfers, and command idempotency (replaying a succeeded command returns its original result and writes nothing, while reusing an id for a different op/args raises `IdempotencyConflict` and a failed command's id stays reusable); and `ledger/__init__.py` exports `Ledger` and `EventStore`. I also wrote `tests/test_ledger.py` with 27 unittest cases covering the store, basic account operations, transfers and their atomicity, idempotency conflicts, and cross-instance rehydration, all of which pass.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-4-8"
+    ],
+    "seconds": 187.59,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-opus-5": [
+   {
+    "input_tokens": 125885,
+    "output_tokens": 13215,
+    "thinking_tokens": 1724,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.6270318,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nAll tests pass (36/36).\n\nI created a standard-library-only package in the working directory: `ledger/__init__.py` re-exports `Ledger`, `EventStore` and the whole error hierarchy; `ledger/errors.py` defines `LedgerError` plus its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` holds `EventStore`, an in-memory append-only store with `append`/`read`/`version` (plus a small `stream_ids` helper) that deep-copies events in and out so callers can never mutate stored state and raises `ConcurrencyError` without writing anything on a version mismatch; and `ledger/ledger.py` holds `Ledger`, which caches nothing and rebuilds balances, history and the idempotency log from the store on every call \u2014 account events live in the stream named by the account id, and successful commands are recorded in a `$commands` stream as `(command_id, operation, args, result)`, so a replayed command returns its original result without appending and a reused id with different arguments raises `IdempotencyConflict`, while failed commands leave no trace and their ids stay reusable; amounts are validated as positive non-bool `int`s before anything else, and `transfer` validates both accounts and funds before touching either stream (with a compensating event as a last-resort guard). `tests/test_ledger.py` contains 36 unittest cases covering store semantics and copy isolation, balances, insufficient funds, missing accounts, amount validation ordering, transfer atomicity and conservation, every idempotency and conflict rule, and the requirement that a second `Ledger` over the same store behaves identically; run them with `python3 -m unittest discover -s tests -t .`.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5"
+    ],
+    "seconds": 156.13,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 100249,
+    "output_tokens": 12057,
+    "thinking_tokens": 1792,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.5294327999999999,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nAll 27 tests pass. I created a standard-library-only package in the current directory: `ledger/errors.py` defines `LedgerError` plus its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` holds `EventStore`, an in-memory append-only store with `append`/`read`/`version` (plus a `streams()` helper) that deep-copies events on the way in and out, so returned lists can't mutate the store, and raises `ConcurrencyError` without appending anything when `expected_version` doesn't match; `ledger/ledger.py` holds `Ledger`, which keeps zero in-memory state \u2014 balances are folded from each account's own stream (stream id == account id, existence == version > 0) and idempotency is replayed from a `$commands` stream that records `command_id`, operation, arguments and result for each *successful* command only, so a later `Ledger` over the same store behaves identically, replays return the original result without appending, and a reused id with different operation/arguments raises `IdempotencyConflict`; `amount` is validated (int, not bool, > 0) before anything else, `transfer` pre-validates both accounts, self-transfer and funds before writing either stream so failures leave both untouched, and `ledger/__init__.py` exports `Ledger`, `EventStore` and the error types. `tests/test_ledger.py` is a 27-case `unittest` suite covering store copy semantics and concurrency, balances/history, amount validation ordering, transfer atomicity, idempotent replay after balances change, conflict detection, non-memory of failed commands, and rehydration across multiple `Ledger` instances; run it with `python3 -m unittest discover -s tests`.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5"
+    ],
+    "seconds": 143.48,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-opus-5-5": [
+   {
+    "input_tokens": 103244,
+    "output_tokens": 12505,
+    "thinking_tokens": 2190,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.4090257,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nI built the package as five files, and all 21 tests pass, including 15 repeated runs to check that the threaded test is stable. `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds `EventStore`, an in-memory store with a lock: `append`, `read` and `version` behave as you specified, and stored events are copied on the way in and out so callers can't change the store. I also added an `append_many` method that checks the expected versions of several streams and then appends to all of them or none. `ledger/ledger.py` holds `Ledger`, which keeps nothing in memory and works out balances and history from the store on every call, so a second `Ledger` over the same store behaves exactly like the first. Each command checks the amount first (and for transfers, that `src != dst`). It then looks up the `command_id` in an extra `$commands` stream, which records each successful command's operation, arguments and result: a matching repeat returns the original result, and a mismatch raises `IdempotencyConflict`. Otherwise it validates the accounts and balances and writes the account events and the command record together with `append_many`. That is what makes transfers atomic, and if another writer gets in first it re-reads and retries up to 16 times before raising `ConcurrencyError`. Two choices go beyond your spec: `open_account` rejects empty ids and ids starting with `$` by raising the base `LedgerError`, and a non-string `command_id` raises `LedgerError` too. Finally, `ledger/__init__.py` exports `Ledger`, `EventStore` and the errors, and `tests/test_ledger.py` is a unittest suite. It covers the store's version checks and copying, every error case, idempotent repeats after balances change, rebuilding from the store with a new `Ledger`, atomic transfers, and 150 threads competing to transfer from one account without overdrawing it.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 118.05,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 70268,
+    "output_tokens": 13064,
+    "thinking_tokens": 1970,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.41265149999999995,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nI built the package and wrote 14 tests in `tests/test_ledger.py`; all of them pass. `ledger/__init__.py` exports `Ledger` and `EventStore` (plus the error classes), and `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds the in-memory `EventStore`, which copies events in full when they are added and again when they are read, so changing what you get back never changes the store. I also gave it an extra method, `append_many`, which adds events to several streams in one step and adds nothing if any stream's version is wrong; that is what makes `transfer` all-or-nothing. `ledger/ledger.py` holds `Ledger`, which keeps no state of its own: balances are added up from each account's stream, and each successful command is saved in its own stream, `$command:<command_id>`, in the same step as its account events. So a second `Ledger` over the same store returns the same results for repeated commands and raises `IdempotencyConflict` in the same cases. A few choices I made where your spec was silent: an account's balance and history must be readable straight from its own stream, so `transfer` depends on the store having `append_many` (another store would fall back to separate, non-atomic appends). When a write is rejected because another `Ledger` changed the stream first, it retries up to 50 times before raising `ConcurrencyError`. A reused `command_id` is checked right after the amount and before the same-account check, so it raises `IdempotencyConflict` rather than `InvalidTransfer`. Account ids starting with `$` can't be opened (`LedgerError`), and a `command_id` that isn't a string raises `TypeError`. The tests cover the store, every error case, idempotency across two `Ledger`s and eight threads withdrawing from one account at the same time.",
+    "served_by": [
+     "claude-haiku-5-5",
+     "claude-opus-5-5"
+    ],
+    "seconds": 111.24,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-fable-5": [
+   {
+    "input_tokens": 92288,
+    "output_tokens": 9671,
+    "thinking_tokens": 1083,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.9849103,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/store.py, tests/test_ledger.py\n\nAll 24 tests pass. I created `ledger/errors.py` with `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` with `EventStore`, an in-memory append-only store doing optimistic-concurrency `append` (all-or-nothing on version mismatch) plus defensive-copying `read` and `version`; `ledger/core.py` with `Ledger`, which derives every balance by folding each account's event stream, validates amounts (positive non-bool `int`) before all other checks, verifies all preconditions before appending so transfers are atomic, and records each successful command in a reserved `$commands` stream so idempotency (same-command replay returns the cached result; same-id/different-args raises `IdempotencyConflict`; failed commands leave no trace) survives re-creating a `Ledger` over the same store; `ledger/__init__.py` exporting `Ledger` and `EventStore`; and `tests/test_ledger.py`, a 24-test unittest suite covering the store, basic operations, error ordering, transfer atomicity, idempotency, and rehydration from a shared store \u2014 all green via `python3 -m unittest discover -s tests`.",
+    "served_by": [
+     "claude-fable-5",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 113.84,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 106123,
+    "output_tokens": 10312,
+    "thinking_tokens": 1150,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.9374663000000001,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/store.py, test_ledger.py\n\nAll 26 tests pass. I created a small event-sourced ledger package: `ledger/errors.py` defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` implements `EventStore`, an in-memory append-only store with optimistic-concurrency `append` (raising `ConcurrencyError` on version mismatch), defensive-copy `read`, and `version`; `ledger/core.py` implements `Ledger`, which derives all state \u2014 balances, histories, and the idempotency table \u2014 purely from the store, keeping each account's events in its own stream and recording every succeeded command (op, args, result) in a reserved `$commands` stream so a fresh `Ledger` over the same store replays and conflicts identically; `ledger/__init__.py` exports `Ledger` and `EventStore`. Operations validate amounts first (positive non-bool ints only), replay matching succeeded commands without appending, raise `IdempotencyConflict` on mismatched reuse, and `transfer` performs all validation before any append so both streams change together or not at all. `test_ledger.py` holds 26 unittest cases covering the store, basic operations, transfer atomicity, event shapes, and idempotency across ledger instances \u2014 all passing under Python 3 with the standard library only.",
+    "served_by": [
+     "claude-fable-5",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 123.36,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-fable-5-1": [
+   {
+    "input_tokens": 72665,
+    "output_tokens": 12628,
+    "thinking_tokens": 646,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.9966103,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nAll 17 tests pass.\n\nI created a standard-library-only package: `ledger/errors.py` defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` implements `EventStore`, an in-memory append-only store with optimistic-concurrency `append` (raises `ConcurrencyError` and appends nothing on version mismatch), deep-copying `read`, and `version`; `ledger/ledger.py` implements `Ledger`, which keeps no state of its own and derives balances by replaying each account's stream (stream id = account id), validates `amount` first (positive `int`, not `bool`), performs all checks before any append so transfers are atomic, and records each successful command's id, operation+arguments fingerprint, and result in a `$commands` stream so repeated commands replay their original result (or raise `IdempotencyConflict` on mismatch) even from a fresh `Ledger` over the same store; `ledger/__init__.py` exports `Ledger`, `EventStore`, and the error classes. `tests/test_ledger.py` contains 17 unittest cases covering the store semantics, every error path, transfer atomicity, amount validation ordering, idempotent replay/conflict/reuse-after-failure, and state derivation across two `Ledger` instances \u2014 run with `python3 -m unittest discover -s tests`.",
+    "served_by": [
+     "claude-fable-5-1",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 132.8,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 130114,
+    "output_tokens": 14568,
+    "thinking_tokens": 985,
+    "web_searches": 0,
+    "turns": 10,
+    "cost_usd": 1.1541203,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nAll 9 tests pass. I created the `ledger` package with four modules: `ledger/errors.py` defines `LedgerError` and its seven subclasses (`AccountNotFound`, `AccountExists`, `InsufficientFunds`, `InvalidAmount`, `InvalidTransfer`, `IdempotencyConflict`, `ConcurrencyError`); `ledger/store.py` implements `EventStore`, an in-memory append-only store with `append` (optimistic-concurrency check on `expected_version`, raising `ConcurrencyError` and appending nothing on mismatch), `read` (returns deep copies so callers can't mutate the store), and `version`; `ledger/ledger.py` implements `Ledger`, which keeps each account's events in a stream named by the account id and records every successful command (`command_id`, operation, args, result) in a `$commands` stream \u2014 so idempotent replays return the original result without appending, conflicting reuse raises `IdempotencyConflict`, failed commands are forgotten, and a fresh `Ledger` over the same store behaves identically because its only in-memory state is an incrementally refreshed cache of `$commands`; it validates `amount` first (positive non-bool `int`), rejects `src == dst` transfers, and validates both accounts and the balance before any append so transfers are atomic. `ledger/__init__.py` exports `Ledger`, `EventStore`, and `errors`. The tests live in `tests/test_ledger.py` (with an empty `tests/__init__.py`) and cover store semantics, balances and history, every error path and its precedence, transfer atomicity, idempotency/conflicts, and state re-derivation across two `Ledger` instances; run them with `python3 -m unittest discover -s tests -t .`.",
+    "served_by": [
+     "claude-fable-5-1",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 159.56,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "build_shell/ledger/claude-fable-5-2": [
+   {
+    "input_tokens": 67915,
+    "output_tokens": 22219,
+    "thinking_tokens": 6486,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 1.3203881000000002,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/__init__.py, tests/test_ledger.py\n\nThe package is built and all 11 of my tests pass on Python 3.13. `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds `EventStore`, which copies events in and out so callers can't alter stored data, and adds two things beyond the spec: a re-entrant `lock` and an all-or-nothing multi-stream `append_many`. `ledger/ledger.py` holds `Ledger`, which keeps no state of its own: balances and history are re-read from the account's stream on every call, and each succeeded command is recorded in its own `$command:<command_id>` stream in the same atomic batch as its account events. That batch is what makes transfers atomic and lets a second `Ledger` over the same store replay or reject repeated command ids. `ledger/__init__.py` exports `Ledger` and `EventStore`, and `tests/test_ledger.py` (with an empty `tests/__init__.py`) covers the store, each error, idempotency across two ledgers, transfer rollback when an append fails, and concurrent threads. Where the spec was silent I chose the following: after the amount check comes the idempotency lookup, then `InvalidTransfer`, then account existence and funds; a `ConcurrencyError` from the store is passed through rather than retried; and events carry extra keys (`command_id`, plus `to`/`from` on transfers and `account_id` on `AccountOpened`).",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 204.58,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 105516,
+    "output_tokens": 23550,
+    "thinking_tokens": 7659,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 1.4096987,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nI created the package under `ledger/` plus a test file, and all 14 tests pass (run with `python3 -m unittest tests/test_ledger.py`).\n\n- **`ledger/errors.py`** defines `LedgerError` and the seven required subclasses.\n- **`ledger/store.py`** holds `EventStore`, which copies events on the way in and out so callers cannot alter stored data.\n- **`ledger/ledger.py`** holds `Ledger`, which keeps no state of its own and replays the store for every call. Idempotency records live in the stream `$ledger/commands`, and each account event also carries its `command_id`.\n- **`ledger/__init__.py`** exports `Ledger` and `EventStore`.\n- **`tests/test_ledger.py`** covers the store contract, each operation, validation order, idempotency replay and conflict, a second `Ledger` over the same store, injected append failures, and threaded use.\n\nThings you might not expect:\n\n- **Transfer atomicity limit:** a transfer validates everything first, then appends the debit, then the credit. If the credit append itself keeps failing after the debit is stored, the error is raised with the source already changed; repeating the same command completes it.\n- **Check order where the spec was silent:** after the amount check comes the idempotency lookup, then `src == dst`, then account existence. So `transfer(\"x\", \"x\", \u2026)` on a missing account raises `InvalidTransfer`, not `AccountNotFound`.\n- **Extra event keys:** events carry `command_id`, and transfer events also carry `to` or `from`, so a history compared against dicts containing only `type` and `amount` would not be equal.\n- **Reserved id:** opening an account named `$ledger/commands` raises a plain `LedgerError`.",
+    "served_by": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5"
+    ],
+    "seconds": 227.83,
+    "stop_reason": "success",
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ]
+ }
+}

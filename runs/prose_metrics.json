@@ -1,0 +1,1830 @@
+{
+ "medium": {
+  "story_writing": {
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.03457177302687658,
+    "sent_cv": 0.698403588043062,
+    "opener": 0.279985754985755,
+    "stock": 0.36954915003695493,
+    "sameness": 0.010535541009507782,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.010228902408409214,
+    "sent_cv": 0.6938520147170973,
+    "opener": 0.29403060361923034,
+    "stock": 0.7319716896119347,
+    "sameness": 0.005869236622562058,
+    "same_open": 0.0
+   },
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.020035200756001313,
+    "sent_cv": 0.6868944292658721,
+    "opener": 0.17350408951101678,
+    "stock": 0.0,
+    "sameness": 0.008673475954812332,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.006521108824897398,
+    "sent_cv": 0.7113950491265463,
+    "opener": 0.20221460279599815,
+    "stock": 0.3813882532418002,
+    "sameness": 0.03462862213737124,
+    "same_open": 0.5
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.013632041446761377,
+    "sent_cv": 0.6929509440322903,
+    "opener": 0.27194193922371074,
+    "stock": 1.4768830886142106,
+    "sameness": 0.022368805186505032,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.012887921546197638,
+    "sent_cv": 0.7419535004079973,
+    "opener": 0.22176825280273557,
+    "stock": 1.8044490610022674,
+    "sameness": 0.02026329088584323,
+    "same_open": 0.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.015471729954505636,
+    "sent_cv": 0.7096607944985716,
+    "opener": 0.2500185920463856,
+    "stock": 1.0397310018304924,
+    "sameness": 0.005632880585902116,
+    "same_open": 0.16666666666666666
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.014729803529715396,
+    "sent_cv": 0.5888598988174955,
+    "opener": 0.19955430748113676,
+    "stock": 1.4418497251475855,
+    "sameness": 0.004154700057819343,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.014723629540380624,
+    "sent_cv": 0.7081595837894205,
+    "opener": 0.2554950989724815,
+    "stock": 0.3333333333333333,
+    "sameness": 0.007603604516339436,
+    "same_open": 0.0
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.014013898941244902,
+    "sent_cv": 0.7209346532572599,
+    "opener": 0.25167610167610166,
+    "stock": 0.3346720214190093,
+    "sameness": 0.015389186603915046,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.011576476709718064,
+    "sent_cv": 0.6504167037042826,
+    "opener": 0.20985958485958486,
+    "stock": 1.4615210232417917,
+    "sameness": 0.010428495557742418,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.021979605765207025,
+    "sent_cv": 0.684755699966885,
+    "opener": 0.25641996075133167,
+    "stock": 0.34867503486750345,
+    "sameness": 0.010268699930806785,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.011871943199703888,
+    "sent_cv": 0.6268317640811699,
+    "opener": 0.2371501379544491,
+    "stock": 1.0112600824039404,
+    "sameness": 0.027415053242683167,
+    "same_open": 0.5
+   }
+  },
+  "roleplay": {
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5951378673180067,
+    "opener": 0.13623642439431913,
+    "stock": 0.0,
+    "sameness": 0.008668935569520364,
+    "same_open": 0.0
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5156709447021491,
+    "opener": 0.19448953823953824,
+    "stock": 0.0,
+    "sameness": 0.027678095062295117,
+    "same_open": 0.16666666666666666
+   },
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5169417223792634,
+    "opener": 0.17589285714285713,
+    "stock": 0.0,
+    "sameness": 0.01797130846532044,
+    "same_open": 0.16666666666666666
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.51854766925502,
+    "opener": 0.1276244588744589,
+    "stock": 0.0,
+    "sameness": 0.021026882906587434,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.003115264797507788,
+    "sent_cv": 0.5390865729972688,
+    "opener": 0.16885521885521884,
+    "stock": 0.0,
+    "sameness": 0.0584448947787269,
+    "same_open": 0.5
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6226216201116838,
+    "opener": 0.14946084087960518,
+    "stock": 0.0,
+    "sameness": 0.008133924734345526,
+    "same_open": 0.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5558183645441839,
+    "opener": 0.15916005291005292,
+    "stock": 0.0,
+    "sameness": 0.023346915191014794,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.58904429997978,
+    "opener": 0.09938039543302701,
+    "stock": 1.6339869281045754,
+    "sameness": 0.037571593441843604,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.568189089566691,
+    "opener": 0.14792490118577076,
+    "stock": 0.0,
+    "sameness": 0.02202640269730962,
+    "same_open": 0.3333333333333333
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6833910757485939,
+    "opener": 0.16144686210475684,
+    "stock": 0.0,
+    "sameness": 0.02857551717679813,
+    "same_open": 0.5
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.49518759061268786,
+    "opener": 0.15908628408628409,
+    "stock": 0.0,
+    "sameness": 0.0023980815347721825,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.7017731268713915,
+    "opener": 0.1375901875901876,
+    "stock": 0.0,
+    "sameness": 0.025535471908240355,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5473078803923249,
+    "opener": 0.15118022328548644,
+    "stock": 0.0,
+    "sameness": 0.028926841813718653,
+    "same_open": 0.5
+   }
+  },
+  "long_fiction": {
+   "claude-haiku-5-5": {
+    "pieces": 3,
+    "repeat3": 0.0716985287221724,
+    "sent_cv": 0.7228256651380256,
+    "opener": 0.13126773702942973,
+    "stock": 0.0,
+    "sameness": 0.006910719866651043,
+    "same_open": 1.0
+   },
+   "claude-sonnet-5": {
+    "pieces": 3,
+    "repeat3": 0.06361996845646814,
+    "sent_cv": 0.7789238203088764,
+    "opener": 0.148003848003848,
+    "stock": 0.5347593582887701,
+    "sameness": 0.008206801685806208,
+    "same_open": 0.3333333333333333
+   },
+   "claude-haiku-4-5": {
+    "pieces": 3,
+    "repeat3": 0.06663753208089863,
+    "sent_cv": 0.7158053658470757,
+    "opener": 0.19606773317180556,
+    "stock": 1.0950742541294212,
+    "sameness": 0.005844886897079157,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 3,
+    "repeat3": 0.08184850948710788,
+    "sent_cv": 0.9082350684559448,
+    "opener": 0.19488628311280118,
+    "stock": 0.4714752961295376,
+    "sameness": 0.011923609171991244,
+    "same_open": 1.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 3,
+    "repeat3": 0.0505215169791869,
+    "sent_cv": 0.7176918927177435,
+    "opener": 0.11393355212415986,
+    "stock": 0.8370237880107594,
+    "sameness": 0.015468229565525392,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-6": {
+    "pieces": 3,
+    "repeat3": 0.06782554303499962,
+    "sent_cv": 0.8234856969050589,
+    "opener": 0.18294943146549292,
+    "stock": 0.1528350909368791,
+    "sameness": 0.008796579721911758,
+    "same_open": 1.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 3,
+    "repeat3": 0.07915058407131567,
+    "sent_cv": 0.8547007523959261,
+    "opener": 0.14557132357387345,
+    "stock": 0.333146411814239,
+    "sameness": 0.010599963683620947,
+    "same_open": 1.0
+   },
+   "claude-opus-4-7": {
+    "pieces": 3,
+    "repeat3": 0.08019222424062881,
+    "sent_cv": 0.8366173441621627,
+    "opener": 0.16336543981354332,
+    "stock": 0.6565412874165653,
+    "sameness": 0.0077154608509250825,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 3,
+    "repeat3": 0.0944160351387073,
+    "sent_cv": 0.9392580628859304,
+    "opener": 0.13043919588037234,
+    "stock": 0.4794967361812281,
+    "sameness": 0.0067128222597859,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-5-5": {
+    "pieces": 3,
+    "repeat3": 0.06945422810777196,
+    "sent_cv": 0.6796746738750135,
+    "opener": 0.11567881508276813,
+    "stock": 0.1554726368159204,
+    "sameness": 0.011461380631819038,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 3,
+    "repeat3": 0.04777882689370631,
+    "sent_cv": 0.8673955339199289,
+    "opener": 0.15005661944597853,
+    "stock": 0.48069533071686277,
+    "sameness": 0.012586499184004795,
+    "same_open": 0.3333333333333333
+   },
+   "claude-fable-5-1": {
+    "pieces": 3,
+    "repeat3": 0.10744391458844514,
+    "sent_cv": 0.9289799693729258,
+    "opener": 0.14466316115530775,
+    "stock": 0.2805233273287772,
+    "sameness": 0.011395122809085004,
+    "same_open": 0.3333333333333333
+   },
+   "claude-fable-5-2": {
+    "pieces": 3,
+    "repeat3": 0.0665180465771017,
+    "sent_cv": 0.7054010436863718,
+    "opener": 0.10674833313607132,
+    "stock": 0.16204829039053636,
+    "sameness": 0.01353479691641485,
+    "same_open": 0.3333333333333333
+   }
+  },
+  "long_context_writing": {
+   "claude-haiku-4-5": {
+    "pieces": 1,
+    "repeat3": 0.07088607594936709,
+    "sent_cv": 0.6836651937410194,
+    "opener": 0.22388059701492538,
+    "stock": 2.5252525252525255,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-haiku-5-5": {
+    "pieces": 1,
+    "repeat3": 0.020075282308657464,
+    "sent_cv": 0.7196735045263521,
+    "opener": 0.16666666666666666,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 1,
+    "repeat3": 0.03106508875739645,
+    "sent_cv": 0.7240911564775122,
+    "opener": 0.13846153846153847,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5": {
+    "pieces": 1,
+    "repeat3": 0.01637107776261937,
+    "sent_cv": 0.7717116662526498,
+    "opener": 0.18,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 1,
+    "repeat3": 0.03305785123966942,
+    "sent_cv": 0.7238154585987531,
+    "opener": 0.2,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-7": {
+    "pieces": 1,
+    "repeat3": 0.041212121212121214,
+    "sent_cv": 0.8234165550777381,
+    "opener": 0.22388059701492538,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-6": {
+    "pieces": 1,
+    "repeat3": 0.0511770726714432,
+    "sent_cv": 0.8066031519053056,
+    "opener": 0.24691358024691357,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-8": {
+    "pieces": 1,
+    "repeat3": 0.026348808030112924,
+    "sent_cv": 0.8030412461324185,
+    "opener": 0.15517241379310345,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5": {
+    "pieces": 1,
+    "repeat3": 0.030223390275952694,
+    "sent_cv": 0.68989710261193,
+    "opener": 0.15942028985507245,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5-5": {
+    "pieces": 1,
+    "repeat3": 0.04084158415841584,
+    "sent_cv": 0.5808979798890429,
+    "opener": 0.21052631578947367,
+    "stock": 1.2345679012345678,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5": {
+    "pieces": 1,
+    "repeat3": 0.031746031746031744,
+    "sent_cv": 0.789370643512274,
+    "opener": 0.2638888888888889,
+    "stock": 1.2180267965895248,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-1": {
+    "pieces": 1,
+    "repeat3": 0.023228803716608595,
+    "sent_cv": 0.7887018419870649,
+    "opener": 0.18181818181818182,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-2": {
+    "pieces": 1,
+    "repeat3": 0.022222222222222223,
+    "sent_cv": 0.6707899214601093,
+    "opener": 0.2153846153846154,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   }
+  }
+ },
+ "low": {
+  "story_writing": {
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.01243083406075278,
+    "sent_cv": 0.6423784805556727,
+    "opener": 0.17299555176464998,
+    "stock": 0.0,
+    "sameness": 0.002610816455656503,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.022712250248094774,
+    "sent_cv": 0.7601431075986306,
+    "opener": 0.2522473259678806,
+    "stock": 1.3356845693112755,
+    "sameness": 0.014209662473839587,
+    "same_open": 0.0
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.01679101975245127,
+    "sent_cv": 0.7157399836580172,
+    "opener": 0.26828703703703705,
+    "stock": 0.33738191632928477,
+    "sameness": 0.014278470665669217,
+    "same_open": 0.16666666666666666
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.011379922273842356,
+    "sent_cv": 0.6657289446215191,
+    "opener": 0.21967728973198364,
+    "stock": 0.37453183520599254,
+    "sameness": 0.02693460041763402,
+    "same_open": 0.16666666666666666
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.016578778918098912,
+    "sent_cv": 0.5962799702185221,
+    "opener": 0.21071927297296755,
+    "stock": 1.4381049784951296,
+    "sameness": 0.006857774480149318,
+    "same_open": 0.0
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.00890395434441514,
+    "sent_cv": 0.6440653433197242,
+    "opener": 0.24117121507472383,
+    "stock": 1.0831414979450371,
+    "sameness": 0.008829204470462537,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.011896295934081338,
+    "sent_cv": 0.7382704008079894,
+    "opener": 0.2514061654179501,
+    "stock": 1.651234958106819,
+    "sameness": 0.024240361905594733,
+    "same_open": 0.6666666666666666
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.007421012080670617,
+    "sent_cv": 0.644563696335985,
+    "opener": 0.2307835339812084,
+    "stock": 0.7153372293116338,
+    "sameness": 0.005347708364360835,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.019925601810478553,
+    "sent_cv": 0.7841755835091583,
+    "opener": 0.2460810069203161,
+    "stock": 0.6721085120207927,
+    "sameness": 0.007372123018475584,
+    "same_open": 0.0
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.01835369621840189,
+    "sent_cv": 0.7221616711329669,
+    "opener": 0.2189315347999455,
+    "stock": 0.0,
+    "sameness": 0.016108648033600632,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.009514789610722257,
+    "sent_cv": 0.6795841210729973,
+    "opener": 0.21294530785192925,
+    "stock": 1.007410303825172,
+    "sameness": 0.02239877168054506,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.01288365042449072,
+    "sent_cv": 0.6544446975102789,
+    "opener": 0.23801886647631326,
+    "stock": 0.9666535935881578,
+    "sameness": 0.025598795484376834,
+    "same_open": 0.5
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.01635544382551962,
+    "sent_cv": 0.7189136036904855,
+    "opener": 0.24837226210636726,
+    "stock": 0.0,
+    "sameness": 0.01070197544549577,
+    "same_open": 0.0
+   }
+  },
+  "roleplay": {
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0035087719298245615,
+    "sent_cv": 0.4876768118385405,
+    "opener": 0.19365079365079366,
+    "stock": 0.0,
+    "sameness": 0.007195841403415036,
+    "same_open": 0.0
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6019799330720805,
+    "opener": 0.18616034020445785,
+    "stock": 0.0,
+    "sameness": 0.06503255206777711,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5187122228579101,
+    "opener": 0.15363756613756613,
+    "stock": 0.0,
+    "sameness": 0.018001997048037777,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.00749063670411985,
+    "sent_cv": 0.513062173229921,
+    "opener": 0.13132816257816257,
+    "stock": 0.0,
+    "sameness": 0.021461288631046873,
+    "same_open": 0.0
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6170971921361277,
+    "opener": 0.16566558441558443,
+    "stock": 0.0,
+    "sameness": 0.07118273407175388,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6528795350359281,
+    "opener": 0.1712282600440495,
+    "stock": 0.0,
+    "sameness": 0.008317319157420323,
+    "same_open": 0.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.4995363978593077,
+    "opener": 0.1593184349763297,
+    "stock": 0.0,
+    "sameness": 0.020138439817821905,
+    "same_open": 0.5
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5950223768302814,
+    "opener": 0.13229961043428534,
+    "stock": 0.0,
+    "sameness": 0.03307737187672916,
+    "same_open": 0.5
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5997995133517824,
+    "opener": 0.13814354727398206,
+    "stock": 0.0,
+    "sameness": 0.042855590375610375,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6049448818479127,
+    "opener": 0.1621422558922559,
+    "stock": 0.0,
+    "sameness": 0.015803664359886217,
+    "same_open": 0.16666666666666666
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.005747126436781609,
+    "sent_cv": 0.4578393050631014,
+    "opener": 0.14943588546529724,
+    "stock": 0.0,
+    "sameness": 0.006860938439885808,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.002898550724637681,
+    "sent_cv": 0.6572773322139664,
+    "opener": 0.11317045527571844,
+    "stock": 0.0,
+    "sameness": 0.01202020983600881,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5686385580941428,
+    "opener": 0.17916666666666667,
+    "stock": 0.0,
+    "sameness": 0.03669361497619911,
+    "same_open": 0.5
+   }
+  },
+  "long_fiction": {
+   "claude-haiku-5-5": {
+    "pieces": 3,
+    "repeat3": 0.07014912909875397,
+    "sent_cv": 0.75981959812594,
+    "opener": 0.17914949934790111,
+    "stock": 0.166333998669328,
+    "sameness": 0.01029449590256533,
+    "same_open": 1.0
+   },
+   "claude-sonnet-5": {
+    "pieces": 3,
+    "repeat3": 0.05546907343109678,
+    "sent_cv": 0.7666119163479439,
+    "opener": 0.11885293060050342,
+    "stock": 0.3546099290780142,
+    "sameness": 0.007076600956907639,
+    "same_open": 0.0
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 3,
+    "repeat3": 0.07342198622354586,
+    "sent_cv": 0.9361939995576569,
+    "opener": 0.16611295681063123,
+    "stock": 0.4690412887567081,
+    "sameness": 0.010111788463086949,
+    "same_open": 1.0
+   },
+   "claude-haiku-4-5": {
+    "pieces": 3,
+    "repeat3": 0.07513428092388863,
+    "sent_cv": 0.7144653394003013,
+    "opener": 0.2358796296296296,
+    "stock": 1.3419402577355246,
+    "sameness": 0.006228206080443281,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 3,
+    "repeat3": 0.055008204087315424,
+    "sent_cv": 0.7182103616422985,
+    "opener": 0.11026390275821431,
+    "stock": 0.5166766354904366,
+    "sameness": 0.01179581481786261,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-6": {
+    "pieces": 3,
+    "repeat3": 0.05046115589712158,
+    "sent_cv": 0.8169558390455421,
+    "opener": 0.1621914180154042,
+    "stock": 0.7608370826924975,
+    "sameness": 0.012553336744235439,
+    "same_open": 1.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 3,
+    "repeat3": 0.08763391641773788,
+    "sent_cv": 0.9245852104595336,
+    "opener": 0.14923587622786055,
+    "stock": 0.0,
+    "sameness": 0.009636532493180111,
+    "same_open": 1.0
+   },
+   "claude-opus-4-7": {
+    "pieces": 3,
+    "repeat3": 0.07351723556286129,
+    "sent_cv": 0.853141029701255,
+    "opener": 0.1739080093785278,
+    "stock": 0.3305238803503553,
+    "sameness": 0.007175869701601149,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 3,
+    "repeat3": 0.07099439532472122,
+    "sent_cv": 0.9457981225931177,
+    "opener": 0.1210967993754879,
+    "stock": 0.320408817632185,
+    "sameness": 0.010292993183187445,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-5-5": {
+    "pieces": 3,
+    "repeat3": 0.07699501967511309,
+    "sent_cv": 0.7279547998560695,
+    "opener": 0.1241384699676656,
+    "stock": 0.31168328783339916,
+    "sameness": 0.013109219640870442,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 3,
+    "repeat3": 0.059064786768916105,
+    "sent_cv": 0.8948440829859577,
+    "opener": 0.1533822241899554,
+    "stock": 0.6248346788469882,
+    "sameness": 0.008786711576538892,
+    "same_open": 0.0
+   },
+   "claude-fable-5-2": {
+    "pieces": 3,
+    "repeat3": 0.058371879387112725,
+    "sent_cv": 0.6869347275707315,
+    "opener": 0.10920390162119586,
+    "stock": 0.0,
+    "sameness": 0.01290875625477882,
+    "same_open": 0.3333333333333333
+   },
+   "claude-fable-5-1": {
+    "pieces": 3,
+    "repeat3": 0.08704171449064338,
+    "sent_cv": 0.9342031850648672,
+    "opener": 0.1399393160562576,
+    "stock": 0.2882795377565252,
+    "sameness": 0.008594091496448148,
+    "same_open": 0.0
+   }
+  },
+  "long_context_writing": {
+   "claude-haiku-5-5": {
+    "pieces": 1,
+    "repeat3": 0.0421455938697318,
+    "sent_cv": 0.7431175005471592,
+    "opener": 0.1506849315068493,
+    "stock": 1.2738853503184713,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-haiku-4-5": {
+    "pieces": 1,
+    "repeat3": 0.018703241895261846,
+    "sent_cv": 0.6588330881893505,
+    "opener": 0.36,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5": {
+    "pieces": 1,
+    "repeat3": 0.013966480446927373,
+    "sent_cv": 0.656011035233588,
+    "opener": 0.15217391304347827,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 1,
+    "repeat3": 0.019777503090234856,
+    "sent_cv": 0.6798454935553372,
+    "opener": 0.18518518518518517,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 1,
+    "repeat3": 0.04567307692307692,
+    "sent_cv": 0.7917519592262168,
+    "opener": 0.1896551724137931,
+    "stock": 1.199040767386091,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-7": {
+    "pieces": 1,
+    "repeat3": 0.0458970792767733,
+    "sent_cv": 0.6614590035469469,
+    "opener": 0.16129032258064516,
+    "stock": 1.3869625520110958,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-8": {
+    "pieces": 1,
+    "repeat3": 0.04521276595744681,
+    "sent_cv": 0.7045723981827847,
+    "opener": 0.23636363636363636,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-6": {
+    "pieces": 1,
+    "repeat3": 0.03353658536585366,
+    "sent_cv": 0.7257100791133028,
+    "opener": 0.24242424242424243,
+    "stock": 1.0141987829614605,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5-5": {
+    "pieces": 1,
+    "repeat3": 0.022304832713754646,
+    "sent_cv": 0.6812234727131502,
+    "opener": 0.17391304347826086,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5": {
+    "pieces": 1,
+    "repeat3": 0.03666245259165613,
+    "sent_cv": 0.741181276679672,
+    "opener": 0.1518987341772152,
+    "stock": 1.2610340479192939,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5": {
+    "pieces": 1,
+    "repeat3": 0.012195121951219513,
+    "sent_cv": 0.7741987700793496,
+    "opener": 0.2608695652173913,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-1": {
+    "pieces": 1,
+    "repeat3": 0.031287605294825514,
+    "sent_cv": 0.8363892907665903,
+    "opener": 0.25396825396825395,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-2": {
+    "pieces": 1,
+    "repeat3": 0.029451137884872823,
+    "sent_cv": 0.669980912178652,
+    "opener": 0.11842105263157894,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   }
+  },
+  "roleplay_session": {
+   "claude-opus-5-5": {
+    "pieces": 4,
+    "repeat3": 0.024557970255873224,
+    "sent_cv": 0.669563974080718,
+    "opener": 0.10537698837360614,
+    "stock": 0.0,
+    "sameness": 0.016798086839611023,
+    "same_open": 0.5
+   },
+   "claude-opus-5": {
+    "pieces": 4,
+    "repeat3": 0.03651562828458145,
+    "sent_cv": 0.6909281528351345,
+    "opener": 0.13107323341085939,
+    "stock": 0.0,
+    "sameness": 0.008607378108409815,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 4,
+    "repeat3": 0.03436977448683987,
+    "sent_cv": 0.6999176002734381,
+    "opener": 0.09688043232259028,
+    "stock": 0.0,
+    "sameness": 0.011267763597669208,
+    "same_open": 0.0
+   },
+   "claude-fable-5-2": {
+    "pieces": 4,
+    "repeat3": 0.07245659082794824,
+    "sent_cv": 0.5960938847737087,
+    "opener": 0.08322958249003405,
+    "stock": 0.0,
+    "sameness": 0.017207912304236354,
+    "same_open": 0.5
+   },
+   "claude-haiku-5-5": {
+    "pieces": 4,
+    "repeat3": 0.10446260895917568,
+    "sent_cv": 0.5600786481441482,
+    "opener": 0.11723515770100848,
+    "stock": 0.0,
+    "sameness": 0.00636269973381047,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 4,
+    "repeat3": 0.048860548309573204,
+    "sent_cv": 0.6143188033460935,
+    "opener": 0.09438163620567591,
+    "stock": 0.0,
+    "sameness": 0.017032233694283555,
+    "same_open": 1.0
+   }
+  },
+  "story_guided": {
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.013428022123142341,
+    "sent_cv": 0.7122532319967003,
+    "opener": 0.17780285329330928,
+    "stock": 0.3568879371877231,
+    "sameness": 0.01178072225006098,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.010035223742268265,
+    "sent_cv": 0.6860370199573684,
+    "opener": 0.17764643607666863,
+    "stock": 0.0,
+    "sameness": 0.007289423837666874,
+    "same_open": 0.0
+   },
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.007248989244458335,
+    "sent_cv": 0.6690753456693791,
+    "opener": 0.2242763772175537,
+    "stock": 0.0,
+    "sameness": 0.004766048303738783,
+    "same_open": 0.0
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.010922526163562079,
+    "sent_cv": 0.6957388558589157,
+    "opener": 0.1892247986724731,
+    "stock": 0.0,
+    "sameness": 0.01425218927765226,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.020617719427866013,
+    "sent_cv": 0.7472511430951524,
+    "opener": 0.2146587832071703,
+    "stock": 0.0,
+    "sameness": 0.004575433967399818,
+    "same_open": 0.6666666666666666
+   }
+  }
+ },
+ "high": {
+  "story_writing": {
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.01616541952532244,
+    "sent_cv": 0.6853382693353578,
+    "opener": 0.21949578209194995,
+    "stock": 0.3523608174770965,
+    "sameness": 0.005538548691819561,
+    "same_open": 0.0
+   },
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.010423812556268279,
+    "sent_cv": 0.6006954058989455,
+    "opener": 0.19235217678422545,
+    "stock": 0.0,
+    "sameness": 0.00827894154575201,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.014538426522208181,
+    "sent_cv": 0.673919996392393,
+    "opener": 0.22913492386318474,
+    "stock": 0.0,
+    "sameness": 0.015106708387898954,
+    "same_open": 0.0
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.02612532076719265,
+    "sent_cv": 0.6797252190017359,
+    "opener": 0.2432058540699259,
+    "stock": 1.0403226743848148,
+    "sameness": 0.022147127283068946,
+    "same_open": 0.16666666666666666
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.013530597661556079,
+    "sent_cv": 0.7853242044596517,
+    "opener": 0.3005731922398589,
+    "stock": 2.309615008297945,
+    "sameness": 0.0289668738456466,
+    "same_open": 0.5
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.007077715517010313,
+    "sent_cv": 0.6559274890848024,
+    "opener": 0.23753122634155327,
+    "stock": 0.8932839246754599,
+    "sameness": 0.0008398845937827897,
+    "same_open": 0.0
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.011487066904962156,
+    "sent_cv": 0.7770125509896223,
+    "opener": 0.2352981270007132,
+    "stock": 1.0661271627707725,
+    "sameness": 0.03021425858623948,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.00944499016760756,
+    "sent_cv": 0.7494600922585333,
+    "opener": 0.23162004536082814,
+    "stock": 1.028610995226965,
+    "sameness": 0.004534054920758312,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.014491397893437015,
+    "sent_cv": 0.7247636034526573,
+    "opener": 0.208453790781377,
+    "stock": 1.1238767885474472,
+    "sameness": 0.014556714278321989,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.02130593920410136,
+    "sent_cv": 0.766526809185495,
+    "opener": 0.19967539160323508,
+    "stock": 1.3606348888999962,
+    "sameness": 0.018988280909192363,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.02308754997117956,
+    "sent_cv": 0.7165423983351397,
+    "opener": 0.2113280383974664,
+    "stock": 0.6646733094236493,
+    "sameness": 0.016474027764121917,
+    "same_open": 0.16666666666666666
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.01974704054009885,
+    "sent_cv": 0.7545083445442291,
+    "opener": 0.24338670221023162,
+    "stock": 0.35385704175513094,
+    "sameness": 0.009167100509390872,
+    "same_open": 0.5
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.015812160837300922,
+    "sent_cv": 0.6234473624549486,
+    "opener": 0.2438680926916221,
+    "stock": 0.0,
+    "sameness": 0.019553998635910536,
+    "same_open": 0.5
+   }
+  },
+  "roleplay": {
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5214759687591285,
+    "opener": 0.1763888888888889,
+    "stock": 0.0,
+    "sameness": 0.006083474511011859,
+    "same_open": 0.0
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6144198798812722,
+    "opener": 0.15612348178137653,
+    "stock": 0.0,
+    "sameness": 0.006945492915689491,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5756951488022642,
+    "opener": 0.16203703703703703,
+    "stock": 0.0,
+    "sameness": 0.004265827942083935,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5928052538795592,
+    "opener": 0.14930555555555555,
+    "stock": 0.0,
+    "sameness": 0.022868520182813032,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-4-6": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5984550636172925,
+    "opener": 0.12944925444925445,
+    "stock": 0.0,
+    "sameness": 0.054261829131871026,
+    "same_open": 0.16666666666666666
+   },
+   "claude-opus-4-7": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5605926362517533,
+    "opener": 0.13553652466695945,
+    "stock": 0.0,
+    "sameness": 0.01083763816126638,
+    "same_open": 0.0
+   },
+   "claude-opus-4-8": {
+    "pieces": 6,
+    "repeat3": 0.007059614522635589,
+    "sent_cv": 0.5119400914445462,
+    "opener": 0.11708089668615984,
+    "stock": 0.0,
+    "sameness": 0.013165302765252915,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6072680835086453,
+    "opener": 0.16516290726817043,
+    "stock": 0.0,
+    "sameness": 0.03611341536714254,
+    "same_open": 0.6666666666666666
+   },
+   "claude-fable-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6951054797984649,
+    "opener": 0.1320496632996633,
+    "stock": 0.0,
+    "sameness": 0.031521021126985446,
+    "same_open": 0.5
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5554987307183687,
+    "opener": 0.15596440596440597,
+    "stock": 0.0,
+    "sameness": 0.025802190142225193,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.6220672003561568,
+    "opener": 0.12735449735449736,
+    "stock": 0.0,
+    "sameness": 0.031880405055635684,
+    "same_open": 0.16666666666666666
+   },
+   "claude-haiku-4-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5169964203803621,
+    "opener": 0.2337463190404367,
+    "stock": 0.0,
+    "sameness": 0.0012254901960784314,
+    "same_open": 0.0
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5083200481788924,
+    "opener": 0.1818295739348371,
+    "stock": 0.0,
+    "sameness": 0.01360625723419864,
+    "same_open": 0.0
+   }
+  },
+  "long_fiction": {
+   "claude-sonnet-5": {
+    "pieces": 3,
+    "repeat3": 0.05956965170881832,
+    "sent_cv": 0.7779787255147305,
+    "opener": 0.13219907110293452,
+    "stock": 0.8997762001406874,
+    "sameness": 0.01007155627058698,
+    "same_open": 1.0
+   },
+   "claude-haiku-5-5": {
+    "pieces": 3,
+    "repeat3": 0.06781465940337247,
+    "sent_cv": 0.758005257045559,
+    "opener": 0.14685475091690453,
+    "stock": 0.3305238803503553,
+    "sameness": 0.00966598877712053,
+    "same_open": 1.0
+   },
+   "claude-haiku-4-5": {
+    "pieces": 3,
+    "repeat3": 0.06614001107735966,
+    "sent_cv": 0.6672916596837972,
+    "opener": 0.26156691268156235,
+    "stock": 1.8023207356648347,
+    "sameness": 0.007164901045218685,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 3,
+    "repeat3": 0.05481725606552746,
+    "sent_cv": 0.61268549262677,
+    "opener": 0.14750722926223675,
+    "stock": 0.1705029838022165,
+    "sameness": 0.011590766482347529,
+    "same_open": 0.3333333333333333
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 3,
+    "repeat3": 0.088738212414345,
+    "sent_cv": 0.851487899792925,
+    "opener": 0.21387515430300635,
+    "stock": 0.6743874782973805,
+    "sameness": 0.0069253872332780495,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-7": {
+    "pieces": 3,
+    "repeat3": 0.07485737296185861,
+    "sent_cv": 0.8035282174180487,
+    "opener": 0.17405609279289255,
+    "stock": 0.0,
+    "sameness": 0.006919281167386233,
+    "same_open": 0.0
+   },
+   "claude-opus-4-6": {
+    "pieces": 3,
+    "repeat3": 0.04570713297283206,
+    "sent_cv": 0.8520641340182902,
+    "opener": 0.1698886181666749,
+    "stock": 0.0,
+    "sameness": 0.0102848975959649,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-4-8": {
+    "pieces": 3,
+    "repeat3": 0.07607578255163557,
+    "sent_cv": 0.9298072831267452,
+    "opener": 0.1674117203381256,
+    "stock": 0.4874087137785147,
+    "sameness": 0.004459911192402125,
+    "same_open": 0.0
+   },
+   "claude-opus-5-5": {
+    "pieces": 3,
+    "repeat3": 0.06940897922002258,
+    "sent_cv": 0.6912082363176489,
+    "opener": 0.11024656374681924,
+    "stock": 0.14954389113204725,
+    "sameness": 0.011918462862398073,
+    "same_open": 0.3333333333333333
+   },
+   "claude-opus-5": {
+    "pieces": 3,
+    "repeat3": 0.06808033332535807,
+    "sent_cv": 1.0030503424689248,
+    "opener": 0.1408292881692237,
+    "stock": 0.3234675723758693,
+    "sameness": 0.007420028057323365,
+    "same_open": 0.0
+   },
+   "claude-fable-5": {
+    "pieces": 3,
+    "repeat3": 0.06255296510263741,
+    "sent_cv": 0.8901619953199473,
+    "opener": 0.16189203545579844,
+    "stock": 0.9616653238776001,
+    "sameness": 0.01616067734476408,
+    "same_open": 0.0
+   },
+   "claude-fable-5-1": {
+    "pieces": 3,
+    "repeat3": 0.08734071607479506,
+    "sent_cv": 0.8719840472675842,
+    "opener": 0.1393275570360894,
+    "stock": 0.42137498991325734,
+    "sameness": 0.008694946062809537,
+    "same_open": 0.3333333333333333
+   },
+   "claude-fable-5-2": {
+    "pieces": 3,
+    "repeat3": 0.05016510079754754,
+    "sent_cv": 0.6910985643681794,
+    "opener": 0.12551328431944608,
+    "stock": 0.32947102437890197,
+    "sameness": 0.00998306454732434,
+    "same_open": 0.3333333333333333
+   }
+  },
+  "long_context_writing": {
+   "claude-haiku-5-5": {
+    "pieces": 1,
+    "repeat3": 0.04905239687848383,
+    "sent_cv": 0.6812233489060069,
+    "opener": 0.19480519480519481,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-haiku-4-5": {
+    "pieces": 1,
+    "repeat3": 0.037252619324796274,
+    "sent_cv": 0.7209204341843116,
+    "opener": 0.23880597014925373,
+    "stock": 2.3228803716608595,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 1,
+    "repeat3": 0.0158311345646438,
+    "sent_cv": 0.6608669702402826,
+    "opener": 0.1506849315068493,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-5": {
+    "pieces": 1,
+    "repeat3": 0.030136986301369864,
+    "sent_cv": 0.619718871416962,
+    "opener": 0.21951219512195122,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-7": {
+    "pieces": 1,
+    "repeat3": 0.0535931790499391,
+    "sent_cv": 0.8104559506144243,
+    "opener": 0.23076923076923078,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-6": {
+    "pieces": 1,
+    "repeat3": 0.028784648187633263,
+    "sent_cv": 0.8438872953869654,
+    "opener": 0.2191780821917808,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-sonnet-4-6": {
+    "pieces": 1,
+    "repeat3": 0.023715415019762844,
+    "sent_cv": 0.6903296212088208,
+    "opener": 0.171875,
+    "stock": 2.628120893561104,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-4-8": {
+    "pieces": 1,
+    "repeat3": 0.03656998738965952,
+    "sent_cv": 0.7272529133447013,
+    "opener": 0.11475409836065574,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5": {
+    "pieces": 1,
+    "repeat3": 0.03764705882352941,
+    "sent_cv": 0.7783044302543453,
+    "opener": 0.14285714285714285,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-opus-5-5": {
+    "pieces": 1,
+    "repeat3": 0.01694915254237288,
+    "sent_cv": 0.7759302328182035,
+    "opener": 0.19736842105263158,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-1": {
+    "pieces": 1,
+    "repeat3": 0.046486486486486484,
+    "sent_cv": 0.7858082336508841,
+    "opener": 0.2222222222222222,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5": {
+    "pieces": 1,
+    "repeat3": 0.01303780964797914,
+    "sent_cv": 0.8578160191831995,
+    "opener": 0.2631578947368421,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "claude-fable-5-2": {
+    "pieces": 1,
+    "repeat3": 0.047073791348600506,
+    "sent_cv": 0.677812299809157,
+    "opener": 0.15789473684210525,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   }
+  },
+  "roleplay_session": {
+   "claude-fable-5-1": {
+    "pieces": 4,
+    "repeat3": 0.034005634038347034,
+    "sent_cv": 0.6929143167458468,
+    "opener": 0.10582358579477907,
+    "stock": 0.0,
+    "sameness": 0.011302685451466905,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 4,
+    "repeat3": 0.043349426700395155,
+    "sent_cv": 0.7115192809436581,
+    "opener": 0.11607499882667668,
+    "stock": 0.21777003484320556,
+    "sameness": 0.008583292208993893,
+    "same_open": 0.0
+   },
+   "claude-opus-5-5": {
+    "pieces": 4,
+    "repeat3": 0.02817956264314276,
+    "sent_cv": 0.6558339977199183,
+    "opener": 0.11029411936228706,
+    "stock": 0.21150592216582065,
+    "sameness": 0.00995136245802955,
+    "same_open": 0.5
+   },
+   "claude-fable-5-2": {
+    "pieces": 4,
+    "repeat3": 0.043127919308136135,
+    "sent_cv": 0.6043725657984135,
+    "opener": 0.08986993383312933,
+    "stock": 0.19623233908948196,
+    "sameness": 0.023304123418977935,
+    "same_open": 0.5
+   },
+   "claude-haiku-5-5": {
+    "pieces": 4,
+    "repeat3": 0.09664880737431121,
+    "sent_cv": 0.5724333039537207,
+    "opener": 0.1351158995616543,
+    "stock": 0.0,
+    "sameness": 0.006417645868396313,
+    "same_open": 0.0
+   },
+   "claude-sonnet-5-5": {
+    "pieces": 4,
+    "repeat3": 0.06182395166695513,
+    "sent_cv": 0.6002249797658947,
+    "opener": 0.06792285691423133,
+    "stock": 0.0,
+    "sameness": 0.00875452975093248,
+    "same_open": 0.5
+   }
+  },
+  "story_guided": {
+   "claude-sonnet-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0031856370872764316,
+    "sent_cv": 0.6335736427693069,
+    "opener": 0.16436180473689851,
+    "stock": 0.0,
+    "sameness": 0.014538468105462547,
+    "same_open": 0.5
+   },
+   "claude-opus-5-5": {
+    "pieces": 6,
+    "repeat3": 0.006422764796784847,
+    "sent_cv": 0.6990220208640361,
+    "opener": 0.17767762208551682,
+    "stock": 0.0,
+    "sameness": 0.0019353096261217244,
+    "same_open": 0.0
+   },
+   "claude-haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.008655641833223897,
+    "sent_cv": 0.6451886955895301,
+    "opener": 0.1896971536209277,
+    "stock": 0.0,
+    "sameness": 0.0030106091993096157,
+    "same_open": 0.0
+   },
+   "claude-opus-5": {
+    "pieces": 6,
+    "repeat3": 0.007859493355569827,
+    "sent_cv": 0.7086394468199756,
+    "opener": 0.20337135185639243,
+    "stock": 0.34722222222222227,
+    "sameness": 0.0018643337138382595,
+    "same_open": 0.0
+   },
+   "claude-fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.004397718683432969,
+    "sent_cv": 0.6534506333111176,
+    "opener": 0.172539470333588,
+    "stock": 0.0,
+    "sameness": 0.006446848496397875,
+    "same_open": 0.0
+   }
+  }
+ },
+ "workflow": {
+  "story_writing": {
+   "loop:opus-5-5+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.011700628160426066,
+    "sent_cv": 0.6981218170172043,
+    "opener": 0.16996971956527063,
+    "stock": 0.0,
+    "sameness": 0.005459049759006413,
+    "same_open": 0.0
+   },
+   "loop:haiku-5-5+haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.01486181850041351,
+    "sent_cv": 0.6544615698668064,
+    "opener": 0.19339135129576307,
+    "stock": 0.34083162917518744,
+    "sameness": 0.0028004061098755935,
+    "same_open": 0.0
+   },
+   "loop:haiku-5-5+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.013268302886274008,
+    "sent_cv": 0.6947305595165438,
+    "opener": 0.16869071815718156,
+    "stock": 0.0,
+    "sameness": 0.0038473852509870498,
+    "same_open": 0.0
+   },
+   "loop:fable-5-2+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.015457206673154825,
+    "sent_cv": 0.7216909777996594,
+    "opener": 0.15989493988809994,
+    "stock": 0.0,
+    "sameness": 0.004024356208705761,
+    "same_open": 0.0
+   },
+   "routed:haiku-5-5-sized": {
+    "pieces": 2,
+    "repeat3": 0.01598760601172318,
+    "sent_cv": 0.7609835780745029,
+    "opener": 0.2222222222222222,
+    "stock": 1.0101010101010102,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:haiku-5-5-all": {
+    "pieces": 2,
+    "repeat3": 0.0026954177897574125,
+    "sent_cv": 0.6695519938507727,
+    "opener": 0.22486772486772486,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:sonnet-5-5-sized": {
+    "pieces": 2,
+    "repeat3": 0.011198046034111609,
+    "sent_cv": 0.57353392022395,
+    "opener": 0.19195331695331697,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:sonnet-5-5-all": {
+    "pieces": 2,
+    "repeat3": 0.005940594059405941,
+    "sent_cv": 0.672282408987769,
+    "opener": 0.21474358974358976,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:opus-5-5-sized": {
+    "pieces": 2,
+    "repeat3": 0.030463068322366792,
+    "sent_cv": 0.7100390871819483,
+    "opener": 0.22845417236662108,
+    "stock": 1.0101010101010102,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:opus-5-5-all": {
+    "pieces": 2,
+    "repeat3": 0.00880424300867888,
+    "sent_cv": 0.6649406600350061,
+    "opener": 0.19606060606060605,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   }
+  },
+  "roleplay": {
+   "loop:haiku-5-5+haiku-5-5": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.5331969446438855,
+    "opener": 0.16428571428571428,
+    "stock": 0.0,
+    "sameness": 0.0,
+    "same_open": 0.0
+   },
+   "loop:opus-5-5+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0032362459546925564,
+    "sent_cv": 0.6320209555150396,
+    "opener": 0.1536498589130168,
+    "stock": 0.0,
+    "sameness": 0.0040908797781303635,
+    "same_open": 0.0
+   },
+   "loop:haiku-5-5+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.4435214807235413,
+    "opener": 0.16707135457135458,
+    "stock": 0.0,
+    "sameness": 0.0037313432835820895,
+    "same_open": 0.0
+   },
+   "loop:fable-5-2+fable-5-2": {
+    "pieces": 6,
+    "repeat3": 0.0,
+    "sent_cv": 0.49024657058643717,
+    "opener": 0.12197692658218974,
+    "stock": 0.0,
+    "sameness": 0.011297009405754269,
+    "same_open": 0.0
+   }
+  },
+  "long_fiction": {
+   "routed:haiku-5-5-sized": {
+    "pieces": 1,
+    "repeat3": 0.039587852494577004,
+    "sent_cv": 0.6535658128648179,
+    "opener": 0.1348314606741573,
+    "stock": 0.5417118093174431,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:haiku-5-5-all": {
+    "pieces": 1,
+    "repeat3": 0.08496420047732697,
+    "sent_cv": 0.8051638337346191,
+    "opener": 0.15,
+    "stock": 0.47687172150691465,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:sonnet-5-5-sized": {
+    "pieces": 1,
+    "repeat3": 0.04932058379466533,
+    "sent_cv": 0.677535393849843,
+    "opener": 0.13846153846153847,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:sonnet-5-5-all": {
+    "pieces": 1,
+    "repeat3": 0.05847418912745546,
+    "sent_cv": 0.7208441325651473,
+    "opener": 0.1336405529953917,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:opus-5-5-sized": {
+    "pieces": 1,
+    "repeat3": 0.10004653327128897,
+    "sent_cv": 0.7499562590002117,
+    "opener": 0.1407035175879397,
+    "stock": 0.46490004649000466,
+    "sameness": null,
+    "same_open": null
+   },
+   "routed:opus-5-5-all": {
+    "pieces": 1,
+    "repeat3": 0.040210627094303494,
+    "sent_cv": 0.612782877840573,
+    "opener": 0.12195121951219512,
+    "stock": 0.0,
+    "sameness": null,
+    "same_open": null
+   }
+  }
+ }
+}

@@ -19,8 +19,9 @@ import statistics
 from pathlib import Path
 
 RUNS = Path(__file__).resolve().parent / "runs"
-CATS = ["story_writing", "roleplay", "long_fiction", "long_context_writing"]
-EFFORTS = ["low", "medium", "high"]
+CATS = ["story_writing", "story_guided", "roleplay", "roleplay_session", "long_fiction",
+        "long_context_writing"]
+EFFORTS = ["low", "medium", "high", "workflow"]
 
 # Phrases and constructions that recur in machine-written fiction.
 STOCK = [
@@ -79,7 +80,8 @@ def main():
             cat, task, model = key.split("/")
             if cat in CATS:
                 pieces.setdefault((d["effort"], cat, model, task), []).extend(
-                    r["text"] for r in rs if r.get("text") and r.get("stop_reason") != "error")
+                    r.get("replies_text") or r["text"] for r in rs
+                    if r.get("text") and r.get("stop_reason") != "error")
     out = {}
     for (effort, cat, model, task), texts in pieces.items():
         ms = [m for m in map(piece_metrics, texts) if m]

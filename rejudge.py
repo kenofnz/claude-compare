@@ -17,9 +17,10 @@ from pathlib import Path
 
 import compare_models as c
 
-PANEL = ["claude-opus-5-5", "claude-sonnet-5-5"]
+PANEL = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-opus-5"]
 RUNS = Path(__file__).resolve().parent / "runs"
-PROSE_CATS = {"story_writing", "roleplay", "long_fiction", "long_context_writing"}
+PROSE_CATS = {"story_writing", "roleplay", "long_fiction", "long_context_writing",
+              "roleplay_session", "story_guided"}
 TAIL = "End with exactly these lines:\nACCURACY: <1-10>\nSCORE: <1-10>"
 PROSE_DIMS = """Also score three things separately, each from 1 to 10, and be harsh:
 VARIETY: is the prose varied? Mark down repeated words, phrases, images or sentence openings, monotonous sentence length and rhythm, and paragraphs built to the same pattern.

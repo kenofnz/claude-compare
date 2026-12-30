@@ -1,0 +1,3142 @@
+{
+ "effort": "workflow",
+ "runs": 2,
+ "judge": "none",
+ "models": [
+  "setup:final"
+ ],
+ "preflight": {
+  "routed": {
+   "input_tokens": 4768,
+   "output_tokens": 18,
+   "thinking_tokens": 0,
+   "web_searches": 0,
+   "turns": 1,
+   "cost_usd": 0.0010832,
+   "text": "OK",
+   "served_by": [
+    "claude-haiku-5-5"
+   ],
+   "seconds": 5.04,
+   "stop_reason": "success",
+   "model_usage": {
+    "claude-haiku-5-5": {
+     "output_tokens": 18,
+     "cost_usd": 0.0010832
+    }
+   },
+   "main_model": "claude-haiku-5-5",
+   "authors": [
+    "claude-haiku-5-5"
+   ]
+  }
+ },
+ "tasks": {
+  "coding_hard/topo/setup:final": [
+   {
+    "input_tokens": 4861,
+    "output_tokens": 344,
+    "thinking_tokens": 98,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0006038700000000001,
+    "text": "```python\nimport heapq\n\ndef topo_sort(n, edges):\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        adj[a].append(b)\n        indeg[b] += 1\n    heap = [v for v in range(n) if indeg[v] == 0]\n    heapq.heapify(heap)\n    order = []\n    while heap:\n        v = heapq.heappop(heap)\n        order.append(v)\n        for w in adj[v]:\n            indeg[w] -= 1\n            if indeg[w] == 0:\n                heapq.heappush(heap, w)\n    return order if len(order) == n else []\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 6.36,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 344,
+      "cost_usd": 0.0006038700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4861,
+    "output_tokens": 349,
+    "thinking_tokens": 103,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0006063700000000001,
+    "text": "```python\nimport heapq\n\ndef topo_sort(n, edges):\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for a, b in edges:\n        adj[a].append(b)\n        indeg[b] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 6.64,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 349,
+      "cost_usd": 0.0006063700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/wildcard/setup:final": [
+   {
+    "input_tokens": 4858,
+    "output_tokens": 423,
+    "thinking_tokens": 140,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00064247,
+    "text": "```python\ndef wildcard_match(pattern, text):\n    p = n = 0\n    star = -1          # index in pattern of the most recent '*'\n    mark = 0           # index in text where that star's match currently ends\n    lp, lt = len(pattern), len(text)\n    while n < lt:\n        if p < lp and (pattern[p] == '?' or pattern[p] == text[n]):\n            p += 1\n            n += 1\n        elif p < lp and pattern[p] == '*':\n            star = p\n            mark = n\n            p += 1\n        elif star != -1:\n            # Backtrack: let the last star absorb one more character.\n            p = star + 1\n            mark += 1\n            n = mark\n        else:\n            return False\n    while p < lp and pattern[p] == '*':\n        p += 1\n    return p == lp\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.37,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 423,
+      "cost_usd": 0.00064247
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4858,
+    "output_tokens": 500,
+    "thinking_tokens": 258,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0006809699999999999,
+    "text": "```python\ndef wildcard_match(pattern, text):\n    p = t = 0\n    star_p = -1\n    star_t = 0\n    n, m = len(pattern), len(text)\n\n    while t < m:\n        if p < n and pattern[p] == '*':\n            star_p = p\n            star_t = t\n            p += 1\n        elif p < n and (pattern[p] == '?' or pattern[p] == text[t]):\n            p += 1\n            t += 1\n        elif star_p != -1:\n            p = star_p + 1\n            star_t += 1\n            t = star_t\n        else:\n            return False\n\n    while p < n and pattern[p] == '*':\n        p += 1\n    return p == n\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.6,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 500,
+      "cost_usd": 0.0006809699999999999
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/justify/setup:final": [
+   {
+    "input_tokens": 4909,
+    "output_tokens": 604,
+    "thinking_tokens": 170,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00074827,
+    "text": "```python\ndef full_justify(words, width):\n    lines = []\n    i, n = 0, len(words)\n    while i < n:\n        # Greedily take as many words as fit with single spaces.\n        j = i\n        line_len = len(words[j])\n        j += 1\n        while j < n and line_len + 1 + len(words[j]) <= width:\n            line_len += 1 + len(words[j])\n            j += 1\n\n        line_words = words[i:j]\n        is_last = (j == n)\n        gaps = len(line_words) - 1\n\n        if is_last or gaps == 0:\n            # Last line or single-word line: left-justify, pad on the right.\n            text = \" \".join(line_words)\n            lines.append(text + \" \" * (width - len(text)))\n        else:\n            # Distribute extra spaces evenly, leftmost gaps get the extra ones.\n            total_spaces = width - sum(len(w) for w in line_words)\n            base, extra = divmod(total_spaces, gaps)\n            parts = []\n            for k, w in enumerate(line_words[:-1]):\n                parts.append(w)\n                parts.append(\" \" * (base + (1 if k < extra else 0)))\n            parts.append(line_words[-1])\n            lines.append(\"\".join(parts))\n\n        i = j\n\n    return lines\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 604,
+      "cost_usd": 0.00074827
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4909,
+    "output_tokens": 896,
+    "thinking_tokens": 461,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0008942700000000001,
+    "text": "```python\ndef full_justify(words, width):\n    lines = []\n    n = len(words)\n    i = 0\n    while i < n:\n        # Greedily take as many words as fit: letters plus one space between each pair.\n        j = i\n        letters = 0\n        while j < n and letters + len(words[j]) + (j - i) <= width:\n            letters += len(words[j])\n            j += 1\n        if j == i:\n            raise ValueError(f\"word {words[i]!r} is longer than width {width}\")\n\n        line_words = words[i:j]\n        if j == n or len(line_words) == 1:\n            # Last line, or a single word: left-justify and pad on the right.\n            lines.append(\" \".join(line_words).ljust(width))\n        else:\n            # Distribute extra spaces across the gaps, leftmost gaps get the extras.\n            gaps = len(line_words) - 1\n            total_spaces = width - letters\n            base, extra = divmod(total_spaces, gaps)\n            parts = []\n            for k, w in enumerate(line_words[:-1]):\n                parts.append(w)\n                parts.append(\" \" * (base + (1 if k < extra else 0)))\n            parts.append(line_words[-1])\n            lines.append(\"\".join(parts))\n        i = j\n    return lines\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.02,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 896,
+      "cost_usd": 0.0008942700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/csv_line/setup:final": [
+   {
+    "input_tokens": 4905,
+    "output_tokens": 916,
+    "thinking_tokens": 626,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00090307,
+    "text": "```python\ndef parse_csv_line(line):\n    fields = []\n    field = []\n    in_quotes = False\n    at_field_start = True\n    i = 0\n    n = len(line)\n\n    while i < n:\n        c = line[i]\n        if in_quotes:\n            if c == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    field.append('\"')\n                    i += 2\n                    continue\n                in_quotes = False\n            else:\n                field.append(c)\n        elif c == ',':\n            fields.append(''.join(field))\n            field = []\n            at_field_start = True\n            i += 1\n            continue\n        elif c == '\"' and at_field_start:\n            in_quotes = True\n        else:\n            field.append(c)\n        at_field_start = False\n        i += 1\n\n    fields.append(''.join(field))\n    return fields\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.08,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 916,
+      "cost_usd": 0.00090307
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4905,
+    "output_tokens": 1281,
+    "thinking_tokens": 808,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0010855700000000001,
+    "text": "```python\ndef parse_csv_line(line):\n    # Drop one record terminator (CRLF or LF) at the end of the input, if present.\n    if line.endswith(\"\\r\\n\"):\n        line = line[:-2]\n    elif line.endswith(\"\\n\"):\n        line = line[:-1]\n\n    fields = []\n    i = 0\n    n = len(line)\n    while True:\n        if i < n and line[i] == '\"':\n            # Quoted field: commas and newlines are literal; \"\" means one quote.\n            i += 1\n            buf = []\n            while i < n:\n                c = line[i]\n                if c == '\"':\n                    if i + 1 < n and line[i + 1] == '\"':\n                        buf.append('\"')\n                        i += 2\n                    else:\n                        i += 1  # closing quote\n                        break\n                else:\n                    buf.append(c)\n                    i += 1\n            # Any stray characters after the closing quote up to the next comma are kept.\n            while i < n and line[i] != ',':\n                buf.append(line[i])\n                i += 1\n            fields.append(\"\".join(buf))\n        else:\n            # Unquoted field: everything up to the next comma, whitespace preserved.\n            j = line.find(',', i)\n            if j == -1:\n                j = n\n            fields.append(line[i:j])\n            i = j\n\n        if i >= n:\n            break\n        i += 1  # skip the separating comma\n\n    return fields\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1281,
+      "cost_usd": 0.0010855700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "coding_hard/limiter/setup:final": [
+   {
+    "input_tokens": 4897,
+    "output_tokens": 447,
+    "thinking_tokens": 205,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00066617,
+    "text": "```python\nfrom collections import deque\n\n\nclass SlidingWindowLimiter:\n    def __init__(self, limit, window):\n        self.limit = limit\n        self.window = window\n        self._hits = {}\n\n    def allow(self, key, now):\n        hits = self._hits.get(key)\n        if hits is None:\n            hits = deque()\n            self._hits[key] = hits\n\n        # Drop timestamps t where t <= now - window; they fall outside (now - window, now].\n        cutoff = now - self.window\n        while hits and hits[0] <= cutoff:\n            hits.popleft()\n\n        if len(hits) < self.limit:\n            hits.append(now)\n            return True\n        return False\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 447,
+      "cost_usd": 0.00066617
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 4897,
+    "output_tokens": 433,
+    "thinking_tokens": 203,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0008011700000000001,
+    "text": "```python\nfrom collections import deque\n\n\nclass SlidingWindowLimiter:\n    def __init__(self, limit, window):\n        self.limit = limit\n        self.window = window\n        self._hits = {}\n\n    def allow(self, key, now):\n        hits = self._hits.get(key)\n        if hits is None:\n            hits = deque()\n            self._hits[key] = hits\n\n        cutoff = now - self.window\n        while hits and hits[0] <= cutoff:\n            hits.popleft()\n\n        if len(hits) < self.limit:\n            hits.append(now)\n            return True\n        return False\n```",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.07,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 433,
+      "cost_usd": 0.0008011700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/diverging/setup:final": [
+   {
+    "input_tokens": 5246,
+    "output_tokens": 389,
+    "thinking_tokens": 186,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00073937,
+    "text": "Loss climbs steadily from 2.14 to 7.48 and then goes NaN, while the clipped gradient norm sits at 1.00 the whole time. Clipping is active but cannot stop the updates from being too large at lr=5e-3, which is far too high for a full fine-tune. The fix is to drop the learning rate to roughly 1e-5 to 5e-5, add a short warm-up, keep `max_grad_norm=1.0`, and confirm the loss falls over the first few hundred steps.\n\nFINAL: A",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 389,
+      "cost_usd": 0.00073937
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5246,
+    "output_tokens": 425,
+    "thinking_tokens": 146,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00060624,
+    "text": "The loss climbs steadily from 2.14 to 7.48 and then becomes NaN, while the clipped gradient norm stays pinned at 1.0. That means every step is taking a maximum-size update at lr=5e-3, which is far too large for full fine-tuning, so the optimiser is overshooting and diverging. Clipping limits the step size but cannot stop a learning rate this high from driving the weights away from a good region.\n\nFix: drop the learning rate to a typical full fine-tune range (about 1e-5 to 5e-5), add a short linear warm-up, and keep `max_grad_norm=1.0`. If the loss still rises, lower the rate further.\n\nFINAL: A",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.39,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 425,
+      "cost_usd": 0.00060624
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/no_warmup_exit/setup:final": [
+   {
+    "input_tokens": 5253,
+    "output_tokens": 395,
+    "thinking_tokens": 171,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00074527,
+    "text": "Option B is the main problem. `warmup_steps=50000` is 25\u00d7 the 2000 total steps, so the linear warm-up never finishes. The learning rate rises from 0 to only 8.0e-6 (4% of the 2e-4 peak), so the weights barely move and loss falls by about 0.008.\n\nFix: set `warmup_steps` to roughly 5\u201310% of total steps (about 100\u2013200), so the rate reaches 2e-4 and the cosine decay then covers the remaining steps. Then check that the lr column reaches about 2e-4 near step 200.\n\nFINAL: B",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.05,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 395,
+      "cost_usd": 0.00074527
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5253,
+    "output_tokens": 693,
+    "thinking_tokens": 153,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0010708700000000002,
+    "text": "The warm-up is set to 50,000 steps but the run is only 2,000 steps long, so the learning rate climbs linearly from 0 and never gets past 8.0e-6, about 4% of the configured 2e-4. The logged lr column confirms this, and the near-flat losses are what you'd expect from training at that rate.\n\nFix: set `warmup_steps` to a small fraction of `total_steps`, for example 100 (about 5%), so the schedule reaches 2e-4 early and then decays with cosine. Also check that the scheduler's total step count is 2,000 and not a different value.\n\nFINAL: B",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.15,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 693,
+      "cost_usd": 0.0010708700000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/overfit/setup:final": [
+   {
+    "input_tokens": 5215,
+    "output_tokens": 592,
+    "thinking_tokens": 142,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00100347,
+    "text": "Overfitting: training loss falls from 1.84 to 0.009 while validation loss bottoms at 1.388 (epoch 3) and then climbs to 2.70, and validation exact match peaks at 0.55 before dropping to 0.44.\n\nFix: stop training around epoch 3 (early stopping on validation loss or exact match), and add regularisation such as lower LoRA rank, higher LoRA dropout, weight decay, or fewer epochs. More training data would also help.\n\nFINAL: C",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 6.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 592,
+      "cost_usd": 0.00100347
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5215,
+    "output_tokens": 479,
+    "thinking_tokens": 139,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00077527,
+    "text": "Validation loss bottoms out at epoch 3 (1.388) and rises to 2.702 by epoch 10, while train loss falls to 0.009. The model is memorising the 412 training examples rather than generalising, and the rising val loss and falling exact match both show this. The validation set is a separate, de-duplicated source, so leakage (D) does not explain the gap.\n\n**Fix:** Stop training around epoch 3, or use early stopping on val_loss with the best checkpoint restored. Then add regularisation (LoRA dropout, weight decay, or a smaller r) and more or more varied training data.\n\nFINAL: C",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.55,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 479,
+      "cost_usd": 0.00077527
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/leak/setup:final": [
+   {
+    "input_tokens": 5201,
+    "output_tokens": 430,
+    "thinking_tokens": 205,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00074697,
+    "text": "The main problem is **D**: the validation set is a random 2% sample of the augmented file, so each validation row is often a paraphrase of a training row. Validation accuracy of 0.998 therefore measures memorisation of near-duplicates, not generalisation, which is why it diverges from the separately collected test accuracy of 0.612.\n\n**Fix:** Split the original examples into train, validation and test first, then generate paraphrases only from the training split. Keep the test set separate, and run the de-duplication step to catch any remaining near-duplicates. Then re-run and judge the model on a clean validation set.\n\nFINAL: D",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 430,
+      "cost_usd": 0.00074697
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5201,
+    "output_tokens": 646,
+    "thinking_tokens": 171,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0007080900000000001,
+    "text": "The main problem is **D**: the validation set is a random 2% sample of the augmented file, so each validation row is likely a paraphrase of a training row. Because the de-duplication step was skipped, the model is scored on near-copies of what it trained on, which explains the 0.998 validation accuracy against 0.612 on the separately collected test set.\n\n**Fix:** Split the source data into train and validation first, grouping each original example with all of its paraphrases so no group spans both sets. Generate paraphrases only for the training split, then run de-duplication and check for overlap before training. Re-run the evaluation and expect validation accuracy to fall toward the test figure.\n\nFINAL: D",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.38,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 646,
+      "cost_usd": 0.0007080900000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/frozen/setup:final": [
+   {
+    "input_tokens": 5224,
+    "output_tokens": 621,
+    "thinking_tokens": 128,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00084937,
+    "text": "The trainable parameter count is 0 and grad_norm is 0.00 at every step, so no adapter is attached: the target names `q_proj_typo` and `v_proj_typo` don't match any module in the model, so LoRA wraps nothing and the loss stays flat. Fix: change `target_modules` to the model's real projection names (usually `[\"q_proj\",\"v_proj\"]`), and confirm the log shows a non-zero trainable count and non-zero grad_norm before the next run.\n\nFINAL: E",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 6.7,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 621,
+      "cost_usd": 0.00084937
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5224,
+    "output_tokens": 355,
+    "thinking_tokens": 112,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00039432000000000003,
+    "text": "The main problem is E: the adapter has no trainable parameters. The target modules are named `q_proj_typo` and `v_proj_typo`, which don't exist in the model, so LoRA attaches to nothing (0 trainable params, grad_norm 0.00, loss frozen at 1.9342). The falling learning rate is just the schedule running normally and doesn't explain anything.\n\nFix: set `target_modules` to the model's real projection names (usually `[\"q_proj\", \"v_proj\"]`, but check the architecture's module names, e.g. with `model.named_modules()`). Then confirm the trainable-parameter count is greater than zero before starting the run.\n\nFINAL: E",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.22,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 355,
+      "cost_usd": 0.00039432000000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/misaligned_labels/setup:final": [
+   {
+    "input_tokens": 5252,
+    "output_tokens": 644,
+    "thinking_tokens": 231,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0008692700000000001,
+    "text": "Loss sits at ln(50257) \u2248 10.82 from step 200 to step 3200 while grad norm stays flat, which means the model is guessing uniformly: the labels were built before the inputs were shuffled, so each input is paired with the wrong target.\n\nFix: build the labels from the same shuffled tensor as the inputs (or shuffle inputs and labels together as one permutation, with the next-token shift applied after shuffling). Then check on one batch that `labels[i]` equals `inputs[i+1]` before rerunning.\n\nFINAL: F",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.84,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 644,
+      "cost_usd": 0.0008692700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5252,
+    "output_tokens": 456,
+    "thinking_tokens": 209,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0004479,
+    "text": "The loss sits at ln(50257) \u2248 10.82 for the whole run, which is chance level for a uniform guess over the vocabulary. The collator builds labels before shuffling the inputs within each batch, so each input is paired with the wrong target and there is no learnable signal.\n\n**Fix:** Shuffle inputs and labels together, or shuffle first and build labels from the shuffled batch, then confirm the pairing with a unit test that checks `labels[i]` is the next token of `inputs[i]`. Then overfit a single small batch to near-zero loss before a full run. The learning rate, schedule, and gradient norms look normal and are not the cause.\n\nFINAL: F",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.69,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 456,
+      "cost_usd": 0.0004479
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/exploding/setup:final": [
+   {
+    "input_tokens": 5263,
+    "output_tokens": 609,
+    "thinking_tokens": 155,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00085447,
+    "text": "The main problem is G: a single outlier batch, containing a 31,872-token sequence with no truncation, produced a gradient norm of 410 at step 437. With no gradient clipping, the next update blew up (grad_norm 9.3e4, loss 9.74), and the weights went to NaN at step 439. Steps 100 to 400 were stable, and the learning rate was fine, so A and B don't fit.\n\n**Fix:** set `max_grad_norm=1.0` (the usual default), and set `max_seq_len` to a sensible cap (for example 512 or 1024) so that long outliers are truncated or filtered. Then restart from the last good checkpoint before step 437, since the NaN weights can't be recovered, and check that the NaN is gone.\n\nFINAL: G",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.35,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 609,
+      "cost_usd": 0.00085447
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5263,
+    "output_tokens": 841,
+    "thinking_tokens": 267,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00064101,
+    "text": "The main problem is G: at step 437 a 31,872-token sequence (about 80x the usual ~400) produced a grad_norm of 410, and with no `max_grad_norm` clipping the next update blew up to a loss of 9.74 and then NaN. The learning rate of 2e-5 is normal for a full fine-tune, and the loss was falling steadily until the outlier batch, so A isn't the cause.\n\nFix: set `max_grad_norm=1.0` and `max_seq_len` to a fixed cap (for example 512 or 1024) so outlier batches are truncated or filtered, then resume from the last checkpoint before step 437 (around step 400) and watch that grad_norm stays bounded.\n\nFINAL: G",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 841,
+      "cost_usd": 0.00064101
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/no_eos/setup:final": [
+   {
+    "input_tokens": 5312,
+    "output_tokens": 302,
+    "thinking_tokens": 103,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.0007156700000000001,
+    "text": "The model never learns to stop: the formatter appends no `eos_token`, so the training targets have no end marker. Every sample runs on to `max_new_tokens` with a new Q/A pair, and 0 of 200 generations end early. The losses look healthy, which rules out a learning-rate or label problem.\n\n**Fix:** set `eos_token` appended to True in the data formatter, check that the tokenizer's EOS id is present at the end of each training target, then retrain and confirm that generations end before 512 tokens.\n\nFINAL: H",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 302,
+      "cost_usd": 0.0007156700000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5312,
+    "output_tokens": 373,
+    "thinking_tokens": 151,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00041240000000000005,
+    "text": "The main problem is H: the formatter doesn't append `eos_token`, so the model never learns where an answer ends. Its training targets have no stop signal, which is why all 200 generations run to 512 tokens, continuing the \"Q: ... A: ...\" pattern on their own.\n\n**Fix:** set `eos_token` on every training target (for example, `answer + tokenizer.eos_token`), confirm the tokenized targets end with the EOS id, and retrain. Then check that generations end before `max_new_tokens`. The loss curves don't show the problem, so the check has to be on generations.\n\nFINAL: H",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.63,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 373,
+      "cost_usd": 0.00041240000000000005
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "finetune_diagnosis/forgetting/setup:final": [
+   {
+    "input_tokens": 5211,
+    "output_tokens": 698,
+    "thinking_tokens": 186,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00088367,
+    "text": "The main problem is catastrophic forgetting: a full fine-tune on 8,000 examples of one narrow task, with no general data mixed in, drove general benchmark accuracy from 0.71 to 0.23 while task F1 rose. The fix is to mix general-domain data into training (replay), use a parameter-efficient method such as LoRA, lower the learning rate or stop earlier, and track the general benchmark during training as a stopping criterion.\n\nFINAL: I",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 6.83,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 698,
+      "cost_usd": 0.00088367
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 5211,
+    "output_tokens": 776,
+    "thinking_tokens": 266,
+    "web_searches": 0,
+    "turns": 1,
+    "cost_usd": 0.00060309,
+    "text": "The main problem is catastrophic forgetting. General benchmark accuracy falls from 0.71 to 0.23 while task F1 rises, because a full fine-tune on 8,000 narrow examples with no general data overwrote the model's general ability. The fix is to mix general-purpose data into training (replay), lower the learning rate or epoch count, or use a parameter-efficient method like LoRA, and then choose the checkpoint by general benchmark as well as task F1.\n\nFINAL: I",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 7.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 776,
+      "cost_usd": 0.00060309
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/count/setup:final": [
+   {
+    "input_tokens": 26246,
+    "output_tokens": 415,
+    "thinking_tokens": 214,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0022483600000000005,
+    "text": "The image has seven shapes that are both red and circular: one at top right, three in the second row, two in the third row, and one at the bottom centre. The other red shape is a square, and the other circles are green.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.57,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 415,
+      "cost_usd": 0.0022483600000000005
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 26294,
+    "output_tokens": 376,
+    "thinking_tokens": 113,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0033955400000000003,
+    "text": "The image has seven red circles: one at the top right, three in the second row, two in the third row, and one in the bottom row. The red squares and the green and blue shapes are excluded.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.96,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 376,
+      "cost_usd": 0.0033955400000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "build_shell/ledger/setup:final": [
+   {
+    "input_tokens": 86938,
+    "output_tokens": 20912,
+    "thinking_tokens": 12430,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.01850339,
+    "text": "Files created: ledger/__init__.py, ledger/errors.py, ledger/ledger.py, ledger/store.py, tests/test_ledger.py\n\nI created the `ledger` package in the current directory, and all 20 tests pass (`python3 -m unittest discover -s tests -v`). `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/store.py` holds `EventStore`, an in-memory store whose `append` checks the expected version and whose `append_all` applies several streams' appends atomically; reads and writes are copied, so callers cannot change stored data. `ledger/ledger.py` holds `Ledger`, which keeps no state of its own. Each successful command also writes a `$cmd:<command_id>` record in the same atomic append as its account events, so idempotency survives new `Ledger` instances over the same store, and failed commands are not remembered. `ledger/__init__.py` exports `Ledger`, `EventStore` and the error classes. `tests/test_ledger.py` covers the store, the ledger rules (idempotency, conflicts, atomic transfers, amount checks, account lookup), and two threaded tests for lost updates and duplicate command ids. A state file is at `.claude-state/session.md`.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 87.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 20912,
+      "cost_usd": 0.01850339
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "code_lines": 460,
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 154997,
+    "output_tokens": 19924,
+    "thinking_tokens": 10397,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.01895098,
+    "text": "Files created: ledger/__init__.py, ledger/core.py, ledger/errors.py, ledger/event_store.py, tests/__init__.py, tests/test_ledger.py\n\nI built the `ledger` package in the current directory using only the standard library, and all 27 tests pass (`python3 -m unittest discover -s tests -t .`). `ledger/errors.py` defines `LedgerError` and its seven subclasses. `ledger/event_store.py` holds the in-memory `EventStore`, which copies data on the way in and out and has an `append_many` method that checks every expected version before writing anything, so multi-stream writes are atomic. `ledger/core.py` holds `Ledger`, which derives all state from the store. Each succeeded command also writes a `$cmd:<command_id>` record in the same atomic append as its events, so a new `Ledger` over the same store gives the same balances and idempotency results. `ledger/__init__.py` exports `Ledger` and `EventStore`. `tests/test_ledger.py` (with an empty `tests/__init__.py`) covers the store semantics, the error ordering, atomic transfers, idempotent replays and conflicts, failed commands not being remembered, and a second `Ledger` over the same store. A state file is at `.claude-state/session.md`.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 87.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 19924,
+      "cost_usd": 0.01895098
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "code_lines": 511,
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "media_tool/difference/setup:final": [
+   {
+    "input_tokens": 29093,
+    "output_tokens": 654,
+    "thinking_tokens": 123,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00275759,
+    "text": "The two grids match everywhere except the middle row's right circle: it is blue in a.png and green in b.png, while every other circle has the same colour in both images. I compared them by eye from the full-size images, since the helper's `diff` command is for video frames.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.44,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 654,
+      "cost_usd": 0.00275759
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29243,
+    "output_tokens": 801,
+    "thinking_tokens": 371,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00303646,
+    "text": "The circle at row 2, column 3 differs: it is blue in a.png and green in b.png, and every other circle matches in colour and position.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.18,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 801,
+      "cost_usd": 0.00303646
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode/setup:final": [
+   {
+    "input_tokens": 75114,
+    "output_tokens": 1134,
+    "thinking_tokens": 545,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0026855900000000003,
+    "text": "The burnt-in timecode reads 01:23:45:17. I cropped the bottom-right corner of the full-size frame and read the digits at full detail, since the overview was too small to read reliably.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 21.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1134,
+      "cost_usd": 0.0026855900000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "crop.png",
+     "sheet.png",
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 115536,
+    "output_tokens": 1414,
+    "thinking_tokens": 592,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.00355449,
+    "text": "The burnt-in timecode reads `01:23:45:17`. I first read it from a reduced preview of the bottom-right overlay, then confirmed the digits at full resolution with a crop of that region.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 31.09,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1414,
+      "cost_usd": 0.00355449
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/fine_detail/setup:final": [
+   {
+    "input_tokens": 60764,
+    "output_tokens": 754,
+    "thinking_tokens": 203,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.0024049600000000003,
+    "text": "The serial number is 4071: the cropped bottom-left region at full detail shows it clearly as the only text in that corner.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 20.92,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 754,
+      "cost_usd": 0.0024049600000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "plate.png",
+     "serial_crop.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 60659,
+    "output_tokens": 791,
+    "thinking_tokens": 226,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.00225654,
+    "text": "The serial number, read from a full-detail crop of the bottom-left corner (`serial_crop.png`), is 4071 in small white type on the dark blue background.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 20.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 791,
+      "cost_usd": 0.00225654
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "plate.png",
+     "serial_crop.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/motion/setup:final": [
+   {
+    "input_tokens": 37237,
+    "output_tokens": 924,
+    "thinking_tokens": 410,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.00238,
+    "text": "The red square moves **right**. Across the sheet, its x-position within each tile rises steadily from frame to frame (about 9 px per frame at sheet scale) while its y-position stays roughly fixed, so it travels horizontally to the right.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.16,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 924,
+      "cost_usd": 0.00238
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 38635,
+    "output_tokens": 1691,
+    "thinking_tokens": 955,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.00291585,
+    "text": "The red square moves **right**: across the contact sheet its x-position within each tile rises steadily (about 9 px per frame) while its height stays the same, and `diff` shows uniform frame-to-frame change with no cuts.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1691,
+      "cost_usd": 0.00291585
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/cut/setup:final": [
+   {
+    "input_tokens": 23541,
+    "output_tokens": 293,
+    "thinking_tokens": 112,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0016414600000000002,
+    "text": "The cut tool reports a single shot boundary, with frame 15 as the first frame of the new shot, so the cut is measured rather than judged by eye.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.65,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 293,
+      "cost_usd": 0.0016414600000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 24004,
+    "output_tokens": 303,
+    "thinking_tokens": 0,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0015692000000000002,
+    "text": "The `cuts` command reports a single shot boundary at frame 15, and `diff` shows frame 15 changing by 44.12 against a median of 1.55, with no pop or freeze elsewhere, so the cut is at frame 15.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.62,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 303,
+      "cost_usd": 0.0015692000000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/glitch/setup:final": [
+   {
+    "input_tokens": 50671,
+    "output_tokens": 938,
+    "thinking_tokens": 386,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.0026459300000000003,
+    "text": "Frame 11 is the glitched one. The diff shows frames 11 and 12 both jumping (10.19 each, against a median of 1.06), which is an out-and-back pop, and `cuts` finds no shot change, so it is a glitch rather than a cut. The sheet confirms it: frame 11 has a grey band of noise across the top of the ball, and frame 12 is clean.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 19.11,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 938,
+      "cost_usd": 0.0026459300000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 51184,
+    "output_tokens": 1212,
+    "thinking_tokens": 424,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.00270921,
+    "text": "The glitch is in frame 11: it has a band of noise across the middle, while frames 10, 12 and 13 are clean. The diff shows frames 11 and 12 both spiking at 10.19 (the median is 1.06), which is the out-and-back signature of a pop; the image check shows the corruption is in 11, and frame 12 is the return to clean.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.66,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1212,
+      "cost_usd": 0.00270921
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/continuity/setup:final": [
+   {
+    "input_tokens": 50094,
+    "output_tokens": 999,
+    "thinking_tokens": 271,
+    "web_searches": 0,
+    "turns": 7,
+    "cost_usd": 0.0025226600000000004,
+    "text": "The measurements point to frame 9, but I couldn't confirm it visually. Reading the extracted frames was blocked by a permission prompt I haven't been granted, so this answer rests on the diff data alone.\n\nFrame 9 is the odd frame. Its change from frame 8 is 2.57, far above the 0.56 median, and frame 10 jumps back by the same amount, which is the out-and-back pattern of a one-frame pop.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 20.2,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 999,
+      "cost_usd": 0.0025226600000000004
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 78071,
+    "output_tokens": 1437,
+    "thinking_tokens": 509,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.00324013,
+    "text": "The yellow triangle is in frame 8 and missing from frame 9, while the red square and green circle stay put. The `diff` output agrees: frames 9 and 10 are the only large changes (2.57 each, against a median of about 0.56), which is the out-and-back pattern of a single odd frame at 9.\n\nFINAL: 9",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.4,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1437,
+      "cost_usd": 0.00324013
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/freeze/setup:final": [
+   {
+    "input_tokens": 24196,
+    "output_tokens": 527,
+    "thinking_tokens": 195,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0018879300000000003,
+    "text": "Frame 17 is an exact repeat of frame 16: the frame-to-frame change is 0.0 there, while every other frame changes by about 1.5, so the motion stalls for one step. Frame 1's 0.0 is only the placeholder for the first frame, which has no predecessor, and `repeats` does not list it.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.61,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 527,
+      "cost_usd": 0.0018879300000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 24067,
+    "output_tokens": 418,
+    "thinking_tokens": 85,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0018085800000000002,
+    "text": "Frame 17 is the frozen frame: `repeats` and `diff` both show it identical to frame 16 (change 0.0, against a steady 1.5 on every other frame). Frame 1 also reads 0.0, but that is only because it has no previous frame to compare against.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 11.51,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 418,
+      "cost_usd": 0.0018085800000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/timecode_jump/setup:final": [
+   {
+    "input_tokens": 49568,
+    "output_tokens": 856,
+    "thinking_tokens": 335,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00249771,
+    "text": "Frame 13 is the first frame after the jump. Frame 12 reads 00:00:10:11 and frame 13 reads 00:00:10:17, so timecodes 10:12 to 10:16 were dropped. The timecodes are the burnt-in labels read from the overview sheet, which has no cuts (`cuts` found none).\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.44,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 856,
+      "cost_usd": 0.00249771
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 169966,
+    "output_tokens": 4326,
+    "thinking_tokens": 1977,
+    "web_searches": 0,
+    "turns": 18,
+    "cost_usd": 0.0062682499999999995,
+    "text": "Frame 12 reads 00:00:10:11 and frame 13 reads 00:00:10:17, so frame 13 is the first frame after the jump. Frame-to-frame changes were uniform, so the dropped frames only show up in the burnt-in timecode, which I read at full size on frames 12 and 13.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 53.53,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4326,
+      "cost_usd": 0.0062682499999999995
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "crop12.png",
+     "crop12b.png",
+     "crop12c.png",
+     "crop13.png",
+     "crop13b.png",
+     "crop13c.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/label_change/setup:final": [
+   {
+    "input_tokens": 98729,
+    "output_tokens": 1675,
+    "thinking_tokens": 447,
+    "web_searches": 0,
+    "turns": 11,
+    "cost_usd": 0.0039046700000000003,
+    "text": "The number changes from 3 to 8 at frame 14. Frame 13 shows \"3\" and frame 14 shows \"8\" at full-width extraction, and the overview sheet agrees, with every frame from 1\u201313 showing 3 and frames 14\u201324 showing 8. The `diff` output doesn't locate the change, since the number swap is not a large pixel jump (every frame changes about 1.7 by the box motion).\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 29.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1675,
+      "cost_usd": 0.0039046700000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "crop13.png",
+     "crop14.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 37687,
+    "output_tokens": 923,
+    "thinking_tokens": 413,
+    "web_searches": 0,
+    "turns": 4,
+    "cost_usd": 0.0022857800000000003,
+    "text": "The orange box's digit changes from 3 to 8 between frames 13 and 14. In the overview sheet, frame 13 (row 3, first tile) still shows a 3, and frame 14 (row 3, second tile) shows an 8. The per-frame change values are uniform (about 1.7 each), so there is no cut or glitch to confuse the reading.\n\nFrame 14 is the first to show the new number.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 15.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 923,
+      "cost_usd": 0.0022857800000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_tool/tracking/setup:final": [
+   {
+    "input_tokens": 57987,
+    "output_tokens": 5932,
+    "thinking_tokens": 5153,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.00622255,
+    "text": "The marked disc starts in the middle, and the pair of discs that swap places rotate around their shared midpoint, so the marked disc travels over the top of that midpoint and ends in the right-hand slot, where it stays from frame 12 onward.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 43.31,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5932,
+      "cost_usd": 0.00622255
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 52591,
+    "output_tokens": 5551,
+    "thinking_tokens": 4899,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.005113360000000001,
+    "text": "The marked disc moves from the middle to the right in the first swap (frames 5\u201311) and stays there through the second swap (frames 14\u201320), which only moves the other two discs. Its path was tracked from the positions in `sheet.png` and the motion timing from `diff` (motion in frames 5\u201311 and 14\u201320, holds elsewhere); no cuts were found.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 41.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5551,
+      "cost_usd": 0.005113360000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "integration/orchestrator/setup:final": [
+   {
+    "input_tokens": 888569,
+    "output_tokens": 35940,
+    "thinking_tokens": 20255,
+    "web_searches": 0,
+    "turns": 23,
+    "cost_usd": 0.03706821,
+    "text": "Files created: integration/__init__.py, integration/orchestrator.py, tests/__init__.py, tests/test_orchestrator.py\n\nI built the orchestrator as a standard-library package, `integration/orchestrator.py`, and wrote `DESIGN.md` (400 words) before any code. All 20 acceptance tests in `tests/test_orchestrator.py` pass, run against the real `systems` package with a virtual clock and with `time.sleep` patched to fail. The service keeps no state in memory: an order's outcome is the event already in `queue.published`, the charge is found by its idempotency key `charge:<order_id>`, and reservation is idempotent per order, so a new `Orchestrator` over the same systems resumes where the last one stopped. Each order is reserved, waited on until done (polling at 1-second intervals, capped at 10 seconds), charged with up to three attempts on timeout (a timed-out charge is checked by key before retrying), and only then confirmed, so a confirmed reservation is never charged for by mistake. Every failure path releases stock and refunds any charge before publishing, and a refund that stays unavailable leaves the message unacknowledged for the next run. `RateLimited` is waited out, and `Unavailable` gets three attempts, after which the order stays on the queue. The main assumptions are that orders are single-currency, that a zero or negative total is left unacknowledged rather than charged, and that the systems fail only as documented (no crash between releasing stock and publishing). Two process notes: mid-session I accidentally created `integration/` and `tests/` under `systems/`, which I removed, and the harness created an empty `systems/.claude/.cc-writes`, which I left alone. Progress is recorded in `.claude-state/session.md`.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 201.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 35940,
+      "cost_usd": 0.03706821
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "design_text": "# Order fulfilment orchestrator: design\n\n## Understanding\n\nEach `OrderPlaced` message must end in exactly one event: `OrderFulfilled` or `OrderFailed`. Work spans CRM (price tier), warehouse (async reservation), billing (charge, refund) and the queue. Messages are at-least-once, and new instances may start later, so progress must live in the systems, not in memory.\n\n## Hard parts and handling\n\n- **Duplicates and restarts:** first check `queue.published` for an event on this order; if one exists, just ack. Publish happens before ack, so a lost ack is harmless.\n- **Double charge:** billing key `charge:<order_id>`. A timed-out charge may have succeeded; retrying with the same key returns the original, and `get_charge_by_key` checks without charging.\n- **Charge without goods, or goods without charge:** strict order is reserve, wait until done, charge, confirm. Confirm comes after charge because a confirmed reservation cannot be released.\n- **Lost reservation after charge:** confirm raises `ReservationExpired`, so refund (key `refund:<order_id>`) and fail with `reservation_expired`.\n- **Nothing left behind:** every failure releases the reservation (idempotent) and refunds any charge before publishing.\n- **Stuck refund:** if refund stays `Unavailable` after 3 tries, the order is neither published nor acked; the next run finds the charge and completes.\n- **Time:** only `clock.sleep`. Polls and retries are at least 1 virtual second apart; reservation wait is capped at 10 seconds.\n- **Money:** Decimal arithmetic; gold 10% off the total; round half-up once.\n\n## Components\n\n1. `run_once`: receive, process each message, ack final outcomes, return the count.\n2. `_process`: published check, charge-by-key recovery, then CRM, price, reserve, charge, finish.\n3. `_with_retry`: `RateLimited` waits and retries; `Unavailable` gets 3 attempts.\n4. `_reserve_and_wait`, `_charge` (3 attempts on `Timeout`), `_finish`.\n5. `reconcile`: counts from `queue.published`.\n\n## Test plan\n\nAcceptance tests against the real `systems` package with a virtual clock, and `time.sleep` patched to fail:\n- Happy path, gold half-up rounding, and each failure reason with stock, charge and refund checks.\n- Faults: CRM rate limit and unavailability, billing timeouts before and after charge, refund unavailable, reservation expiry, warehouse never completing, late completion.\n- Duplicates in one batch, and across a new `Orchestrator` after a lost ack.\n- Mixed batch: `reconcile` totals match the events.\n\n## Assumptions\n\n- One currency; `currency` is not checked.\n- A total of zero or less cannot be charged; such orders stay unacked.\n- Systems fail only as documented; there is no crash between release and publish.\n- `queue.published` is the authoritative event list.\n",
+    "code_lines": 473,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "note": "PASSED 18/18"
+   },
+   {
+    "input_tokens": 509641,
+    "output_tokens": 43357,
+    "thinking_tokens": 24944,
+    "web_searches": 0,
+    "turns": 21,
+    "cost_usd": 0.04005061,
+    "text": "Files created: integration/__init__.py, integration/orchestrator.py, tests/test_orchestrator.py\n\nI built the fulfilment service in `integration/orchestrator.py`, with a 382-word `DESIGN.md` written first. All 31 tests in `tests/test_orchestrator.py` pass (`python3 -m unittest discover -s tests -v`), and nothing under `systems/` was changed. The design keeps no state of its own: outcomes are read from `queue.published`, charges are found by an idempotency key derived from the order (`charge:<order_id>`), and warehouse reservations are idempotent per order, so a new `Orchestrator` picks up where an earlier one stopped. Each order runs reserve, wait for the job, charge, then confirm. A charge is never retried blindly: after a billing timeout the charge is looked up by key first. A confirm that reports the reservation expired triggers a refund and the `reservation_expired` outcome. Every failure after a reservation releases the stock. The tests cover each failure reason, each injected fault in the systems (billing timeouts before and after charging, refund unavailable, CRM rate limit and unavailable, expired reservation, a warehouse that never completes), duplicates within a batch and across runs, crashes between steps, and a check that `time.sleep` is never called. Each scenario also checks the invariants: one event per order, no stock held, and no charge kept for a failed order. Three assumptions go beyond the brief. Malformed or non-positive orders fail with a new reason, `invalid_order`, since no listed reason fits. A job that failed with reason `released` is reported as `warehouse_timeout`. The `currency` field is ignored, and the orchestrator is assumed to run one instance at a time.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 206.95,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 43357,
+      "cost_usd": 0.04005061
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "design_text": "# Design: automatic order fulfilment\n\n## Understanding\nEvery `OrderPlaced` message must end in exactly one published outcome, across duplicates, crashes and new `Orchestrator` instances. The systems fail: the queue redelivers; billing times out before or after charging; the warehouse reserves asynchronously; the CRM rate-limits and goes unavailable. The durable record lives in the systems, so the orchestrator keeps no state that matters; each step recomputes where an order stands.\n\n## Hard parts and handling\n- **Duplicates and restarts.** Before processing a message, check `queue.published` for the order. If an event exists, only acknowledge. Idempotency keys derive from the order: `charge:<order_id>`, `refund:<order_id>`.\n- **Lost billing responses.** After a `Timeout`, look the charge up by key before retrying. Three charge attempts in total; a charge found by lookup counts as success.\n- **Money and goods.** Strict order: reserve, wait for done, charge, confirm. Charging needs a completed reservation. If confirm reports the reservation expired, refund and publish `reservation_expired`.\n- **Cleanup.** Release after any failure following a reservation. Release is safe on pending or held jobs.\n- **Waiting.** Poll every 0.5 s with `clock.sleep`. The 10 s budget is my own sum of sleeps. On expiry: release, then `warehouse_timeout`.\n- **Retries.** `Unavailable`: 3 attempts in total, 1 s apart; if the CRM stays unavailable, defer the order untouched. `RateLimited`: sleep `retry_after`, retry.\n- **Money.** `Decimal` throughout; gold discount, then round half-up to cents.\n- **Same SKU on two lines.** Merge quantities before reserving, or the warehouse can oversell.\n\n## Components (`integration/orchestrator.py`)\nPricing; retry wrapper `_call`; reservation wait; charge with lookup; per-order `_process`; `run_once`; `reconcile`.\n\n## Test plan\n`unittest` suite in `tests/`: pricing and half-cent rounding; each failure reason, checking stock and charges; each injected fault (billing timeouts before and after charge, refund unavailable, CRM rate limit and unavailable, expired on confirm, never-completing warehouse); duplicates within a batch and across runs; crash between publish and ack; a new `Orchestrator` over the same systems; `time.sleep` patched to raise.\n\n## Assumptions\n- One currency; the `currency` field is ignored.\n- Malformed or non-positive orders fail with `invalid_order`, a reason outside the contract.\n- Orchestrators run one at a time.\n- A warehouse job failed with reason `released` (an earlier attempt gave up) reports `warehouse_timeout`.\n- Exceptions are matched by class name, so no import of `systems` is needed.\n",
+    "code_lines": 668,
+    "k": 18,
+    "n": 18,
+    "passed": true,
+    "note": "PASSED 18/18"
+   }
+  ],
+  "keyframe_tool/pose_difference/setup:final": [
+   {
+    "input_tokens": 29371,
+    "output_tokens": 659,
+    "thinking_tokens": 353,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00298688,
+    "text": "The blue arm is the one that moved: in key_a.png it hangs down and to the right from the shoulder, while in key_b.png it points up and to the right, and the red, green and yellow limbs are in the same positions in both images.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.58,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 659,
+      "cost_usd": 0.00298688
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 29235,
+    "output_tokens": 584,
+    "thinking_tokens": 293,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0027479500000000003,
+    "text": "The blue arm is the one that moved: in the first image it hangs down and to the right from the shoulder, and in the second it sticks up and out to the right, while the red, green and yellow limbs stay in the same places.\n\nFINAL: blue",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.55,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 584,
+      "cost_usd": 0.0027479500000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "key_a.png",
+     "key_b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/pop/setup:final": [
+   {
+    "input_tokens": 23922,
+    "output_tokens": 589,
+    "thinking_tokens": 347,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00186288,
+    "text": "Frame 10 is the pop. The per-frame change jumps to 0.42 going into frame 10 and 0.43 going into frame 11, while every other step stays between 0.07 and 0.20. Frame 11 is the return, since its change back to frame 12 (0.14) is back to normal, so the outlying frame at the odd angle is frame 10.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.93,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 589,
+      "cost_usd": 0.00186288
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 64927,
+    "output_tokens": 1542,
+    "thinking_tokens": 607,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.00308456,
+    "text": "The red limb jumps out of its path at frame 10. In the contact sheet (`<tmp>/media-clht8wdk/sheet.png`), frame 10 shows the red limb pointing up and to the right, while frames 9 and 11 sit on the smooth swing. The large change at frame 11 is the return from that jump, so the pop itself is frame 10.\n\nFINAL: 10",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.73,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1542,
+      "cost_usd": 0.00308456
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/hold/setup:final": [
+   {
+    "input_tokens": 24116,
+    "output_tokens": 565,
+    "thinking_tokens": 243,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00189018,
+    "text": "The hold is frames 8 to 12. Frame 8 is the last frame that changes from frame 7, and frames 9, 10, 11 and 12 each match the frame before them exactly (change 0.0), so frames 8 through 12 are all identical. Frame 13 moves again (change 0.38).\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.72,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 565,
+      "cost_usd": 0.00189018
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 24173,
+    "output_tokens": 581,
+    "thinking_tokens": 225,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0019017200000000002,
+    "text": "Frames 8 through 12 are identical. `diff` shows zero change at frames 9\u201312, so each of those repeats the frame before it. Frame 8 is the first frame of the run: it differs from frame 7 (change 0.38), but frame 9 matches it exactly. The motion resumes at frame 13 (change 0.38).\n\nFINAL: 8-12",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.45,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 581,
+      "cost_usd": 0.0019017200000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/foot_slide/setup:final": [
+   {
+    "input_tokens": 23962,
+    "output_tokens": 884,
+    "thinking_tokens": 630,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00201864,
+    "text": "Frame 14 is the glitch. The frame-change data shows frames 14 and 15 both jumping (1.33 and 1.35, against a median of 0.3), which is the out-and-back pattern of a pop. Frame 13 matches the frames before it, and frame 15 matches the frames after it (16 changes by only 0.29), so frame 14 is the one that is off.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 12.24,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 884,
+      "cost_usd": 0.00201864
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 23976,
+    "output_tokens": 873,
+    "thinking_tokens": 342,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00200953,
+    "text": "Frames 14 and 15 are the only large changes (about 1.3 each, against a median of 0.3), which is the out-and-back signature of a pop. Frame 14 is the odd one out, since it jumps away from frame 13 and frame 15 jumps back. I did not open the images to confirm which leg end moved.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 10.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 873,
+      "cost_usd": 0.00200953
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/count/setup:final": [
+   {
+    "input_tokens": 14058,
+    "output_tokens": 319,
+    "thinking_tokens": 130,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00203141,
+    "text": "The image has 7 red circles: one at the top right, three in the second row, two in the third row, and one at the bottom centre. The other shapes are red squares, blue squares, and green circles, which are excluded.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.41,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 319,
+      "cost_usd": 0.00203141
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14055,
+    "output_tokens": 321,
+    "thinking_tokens": 133,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0011599000000000002,
+    "text": "Seven red circles are visible: one at the top right, three in the second row, two in the third row, and one at the bottom centre. The other red shape is a square, which doesn't count, and the remaining circles are green.\n\nFINAL: 7",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.59,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 321,
+      "cost_usd": 0.0011599000000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "count.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "keyframe_tool/ordering/setup:final": [
+   {
+    "input_tokens": 35023,
+    "output_tokens": 1639,
+    "thinking_tokens": 965,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00460557,
+    "text": "The order is 2, 3, 1, 4: key_2 is the crouch (feet planted, arms down), key_3 is take-off (feet still on the ground, arms swinging out), key_1 is the apex (highest body position, limbs up), and key_4 is the landing (feet almost back on the ground, body lower after the apex).\n\nFINAL: 2 3 1 4",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 13.52,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1639,
+      "cost_usd": 0.00460557
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '2 3 1 4', expected '2 4 1 3'"
+   },
+   {
+    "input_tokens": 34893,
+    "output_tokens": 1994,
+    "thinking_tokens": 1466,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00475555,
+    "text": "Ordered by the figure's height above the ground: key_2 is the lowest (crouch), key_3 has the arms rising with the feet just leaving the ground (take-off), key_1 is the highest with the arms up (apex), and key_4 has the feet back on the ground with the arms spread for balance (landing).\n\nFINAL: 2 3 1 4",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.87,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1994,
+      "cost_usd": 0.00475555
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "key_1.png",
+     "key_2.png",
+     "key_3.png",
+     "key_4.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '2 3 1 4', expected '2 4 1 3'"
+   }
+  ],
+  "keyframe_tool/peak/setup:final": [
+   {
+    "input_tokens": 66527,
+    "output_tokens": 2038,
+    "thinking_tokens": 1215,
+    "web_searches": 0,
+    "turns": 8,
+    "cost_usd": 0.00351312,
+    "text": "The red limb is highest and closest to vertical in frame 13: its tip sits at the top of the frame-13 crop and it leans only slightly (about 6\u00b0), while frames 12 and 14 lean further right.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 26.75,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2038,
+      "cost_usd": 0.00351312
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "crop13.png",
+     "crop14.png",
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 38499,
+    "output_tokens": 1781,
+    "thinking_tokens": 1204,
+    "web_searches": 0,
+    "turns": 5,
+    "cost_usd": 0.00294761,
+    "text": "The red limb looks most nearly vertical at frame 13: the sheet shows it pointing straight up there, while frames 12 and 14 lean to either side. The `diff` peak at frames 13\u201314 measures how fast the whole picture changes, not the limb's angle, so it doesn't settle the question on its own. The apex is read by eye from the overview sheet (`sheet.png`), so this is a visual judgement, not a measured angle.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.75,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1781,
+      "cost_usd": 0.00294761
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "sheet.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/timecode/setup:final": [
+   {
+    "input_tokens": 14090,
+    "output_tokens": 260,
+    "thinking_tokens": 73,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00119557,
+    "text": "The burnt-in timecode in the bottom-right corner reads 01:23:45:17 in the white pixel font on the black box, with no ambiguous digits at this resolution.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.56,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 260,
+      "cost_usd": 0.00119557
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14087,
+    "output_tokens": 258,
+    "thinking_tokens": 81,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0011303200000000002,
+    "text": "The burnt-in timecode in the bottom-right corner reads 01:23:45:17, with clearly legible digits on a black box.\n\nFINAL: 01:23:45:17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.32,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 258,
+      "cost_usd": 0.0011303200000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "still.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/difference/setup:final": [
+   {
+    "input_tokens": 16982,
+    "output_tokens": 350,
+    "thinking_tokens": 84,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.0018174600000000001,
+    "text": "The difference is in row 2, column 3: a.png has a blue circle there and b.png has a green one, while the other eight circles match.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.39,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 350,
+      "cost_usd": 0.0018174600000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 17039,
+    "output_tokens": 466,
+    "thinking_tokens": 182,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00195764,
+    "text": "The difference is in the middle row, right column: that circle is blue in a.png and green in b.png, and every other circle matches.\n\nFINAL: row 2 column 3",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 8.79,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 466,
+      "cost_usd": 0.00195764
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "a.png",
+     "b.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/fine_detail/setup:final": [
+   {
+    "input_tokens": 14197,
+    "output_tokens": 442,
+    "thinking_tokens": 235,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.00130934,
+    "text": "The text in the bottom-left corner reads 4071 at the image's native 1920\u00d71080 size, though the characters are tiny and I could not enlarge them to confirm each digit. I used only the image viewer, since I had no tool to crop or measure the image.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.14,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 442,
+      "cost_usd": 0.00130934
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 14122,
+    "output_tokens": 449,
+    "thinking_tokens": 242,
+    "web_searches": 0,
+    "turns": 2,
+    "cost_usd": 0.0014332400000000001,
+    "text": "The serial number in the bottom-left corner reads 4071. I read it from the full-size image, where the characters are small but legible, so the 1 versus 7 distinction is the least certain part.\n\nFINAL: 4071",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.01,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 449,
+      "cost_usd": 0.0014332400000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "plate.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/motion/setup:final": [
+   {
+    "input_tokens": 17084,
+    "output_tokens": 515,
+    "thinking_tokens": 236,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00192135,
+    "text": "The red square moves **right**: between frame 1 and frame 24 its top-left corner goes from about x=100 to x=1710, while its y-position stays at about 250\u2013410.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.43,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 515,
+      "cost_usd": 0.00192135
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 17071,
+    "output_tokens": 585,
+    "thinking_tokens": 284,
+    "web_searches": 0,
+    "turns": 3,
+    "cost_usd": 0.00202542,
+    "text": "The red square moves **right**: its center goes from about x=180 in frame_01 to about x=1790 in frame_24, while its vertical position (y\u2248250\u2013410) stays the same.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 9.21,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 585,
+      "cost_usd": 0.00202542
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/cut/setup:final": [
+   {
+    "input_tokens": 79151,
+    "output_tokens": 3460,
+    "thinking_tokens": 690,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01580654,
+    "text": "The new shot begins at frame 15: frames 1\u201314 show a navy background with a yellow circle moving right and a red square, and frame 15 is the first with a teal background, orange rectangle and white triangle, with the rectangle then moving down each frame.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 19.94,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3460,
+      "cost_usd": 0.01580654
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 90121,
+    "output_tokens": 5547,
+    "thinking_tokens": 209,
+    "web_searches": 0,
+    "turns": 6,
+    "cost_usd": 0.012510640000000002,
+    "text": "The first frame of the new shot is frame 15. Frame 14 still shows the navy background with the yellow circle and red square, and frame 15 is the first with the teal background, orange rectangle and white triangle, with every later frame showing that same new shot.\n\nI confirmed this by viewing the frames directly, not by measuring pixel differences: the background measurement failed because the agent had no shell access.\n\nFINAL: 15",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 51.13,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 5547,
+      "cost_usd": 0.012510640000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/glitch/setup:final": [
+   {
+    "input_tokens": 79143,
+    "output_tokens": 2629,
+    "thinking_tokens": 132,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01538878,
+    "text": "Frame 14 is the only one with a band of corrupted pixels: a horizontal strip of colored noise across the full width of the frame, near y\u2248380\u2013520, where the ball is partly hidden. Every other frame shows only the clean green ball moving across a dark background above a blue bar.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.67,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2629,
+      "cost_usd": 0.01538878
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '14', expected '11'"
+   },
+   {
+    "input_tokens": 85466,
+    "output_tokens": 3370,
+    "thinking_tokens": 648,
+    "web_searches": 0,
+    "turns": 26,
+    "cost_usd": 0.01588159,
+    "text": "The glitch is in frame 11: a horizontal band of random noise crosses the middle of the image, and the ball is partly hidden by it. The ball's x-position rises by about 55 px per frame (355, 410, \u2026 850, then 905 in this frame), so the noisy frame sits exactly where the sequence expects frame 11, and every other frame is clean. I couldn't measure this with mediakit because Bash is disabled in this session, so the result comes from viewing each frame.\n\nFINAL: 11",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 19.76,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3370,
+      "cost_usd": 0.01588159
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/continuity/setup:final": [
+   {
+    "input_tokens": 79111,
+    "output_tokens": 2733,
+    "thinking_tokens": 310,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01543439,
+    "text": "Frame 8 is the only one missing the yellow triangle; frames 1\u20137 and 9\u201324 all show it at the same position near the top centre. Opened and checked by eye, not measured with a script.\n\nFINAL: 8",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.03,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2733,
+      "cost_usd": 0.01543439
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '8', expected '9'"
+   },
+   {
+    "input_tokens": 79113,
+    "output_tokens": 2622,
+    "thinking_tokens": 190,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015449689999999999,
+    "text": "The yellow triangle is present in every frame except frame 8, where only the red square and green circle appear.\n\nFINAL: 8",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 16.23,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2622,
+      "cost_usd": 0.015449689999999999
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": false,
+    "note": "FINAL was '8', expected '9'"
+   }
+  ],
+  "media_hi/timecode_jump/setup:final": [
+   {
+    "input_tokens": 79130,
+    "output_tokens": 2994,
+    "thinking_tokens": 498,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.015566350000000001,
+    "text": "Frame 13 is the first one after the jump: frames 01 to 12 read 00:00:10:00 through 00:00:10:11, but frame 13 reads 00:00:10:17, so frames 12 to 16 of the timecode sequence are missing. The read-off of all 24 timecodes showed no other gaps (the 11:00 at frame 21 is a normal one-frame step after 10:24).\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 18.42,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 2994,
+      "cost_usd": 0.015566350000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 79130,
+    "output_tokens": 3943,
+    "thinking_tokens": 1513,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.0159677,
+    "text": "The first frame after the jump is frame_13, which reads 00:00:10:17; frame_12 reads 00:00:10:11, so timecodes 10:12 through 10:16 are missing.\n\nFINAL: 13",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 22.19,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 3943,
+      "cost_usd": 0.0159677
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/freeze/setup:final": [
+   {
+    "input_tokens": 79101,
+    "output_tokens": 4703,
+    "thinking_tokens": 2299,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.016416510000000002,
+    "text": "Frame 17 repeats frame 16. The orange circle's centre advances 62 px per frame, but frames 16 and 17 both sit at x\u22481192, after which the motion resumes at frame 18 (x\u22481254).\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 25.77,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4703,
+      "cost_usd": 0.016416510000000002
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 121892,
+    "output_tokens": 6866,
+    "thinking_tokens": 2986,
+    "web_searches": 0,
+    "turns": 26,
+    "cost_usd": 0.018760165,
+    "text": "The repeat is frame 17. Frame 17 shows the orange circle at the same position as frame 16, while every other step moves it about 62 px to the right. I checked this by eye, not by file hash: neither I nor the subagent had a shell, so no checksum comparison was possible.\n\nFINAL: 17",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 45.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 6866,
+      "cost_usd": 0.018760165
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "sql_engine/minisql/setup:final": [
+   {
+    "input_tokens": 507769,
+    "output_tokens": 72869,
+    "thinking_tokens": 45828,
+    "web_searches": 0,
+    "turns": 14,
+    "cost_usd": 0.057038000000000005,
+    "text": "Files created: minisql/__init__.py, minisql/db.py, minisql/errors.py, minisql/executor.py, minisql/lexer.py, minisql/parser.py, minisql/values.py, tests/test_minisql.py\n\nI wrote `DESIGN.md` first, then built the `minisql` package in the current directory using only the standard library. It does not import or use `sqlite3`. `Database().execute(sql)` returns a list of tuples for SELECT and `[]` for other statements. Invalid statements raise `SQLError`. The engine covers the requested CREATE/INSERT/UPDATE/DELETE and SELECT subset (joins, GROUP BY/HAVING, DISTINCT, ORDER BY with aliases, LIMIT/OFFSET, scalar and IN subqueries), with the NULL rules, integer/real arithmetic, SQLite type affinity and comparison rules, and the built-in functions. Column and aggregate errors are detected before any row is read, so a bad statement changes nothing. The test suite in `tests/test_minisql.py` uses sqlite3 only as the reference. It runs about 80 fixed queries and 300 random expression queries against it, plus targeted and error tests, and all 18 tests pass. The main gap is ORDER BY ties, where SQLite's order is unspecified, so the tests add tiebreakers. Joins without ORDER BY follow insertion order, which may differ from SQLite's join plan. Correlated subqueries are not supported, as the spec excludes them.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 309.44,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 72869,
+      "cost_usd": 0.057038000000000005
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "design_text": "# DESIGN.md: minisql\n\n## Understanding\nminisql is an in-memory SQL engine behind `Database.execute(sql)`. It must return the same results as SQLite for a defined subset: CREATE TABLE with three types, INSERT/UPDATE/DELETE, and SELECT with joins, grouping, ordering, LIMIT and non-correlated subqueries. Invalid input raises `SQLError`. The hard part is semantics rather than parsing: three-valued logic, integer versus real arithmetic, SQLite's type affinity and comparison rules, and NULL ordering. sqlite3 is used only in tests.\n\n## Hard parts and handling\n- **Precedence**: recursive descent using SQLite's order: OR < AND < NOT < equality/IS/IN/LIKE/BETWEEN < comparison < +- < */% < || < unary.\n- **Numbers**: int/int truncates toward zero; x/0 and x%0 are NULL; results outside int64 become REAL; text operands in arithmetic use their numeric prefix.\n- **Affinity**: INTEGER, REAL and TEXT columns coerce values on store. A comparison applies affinity when one side is a bare column, following SQLite's rules.\n- **Ordering**: NULL < numbers < text; text compares by code point.\n- **Logic**: AND, OR, NOT, IN and BETWEEN use three-valued logic. WHERE, ON and HAVING keep only true rows.\n- **Aggregates**: GROUP BY keys treat NULL as equal. Without GROUP BY, an empty input still yields one row. Bare columns take the group's last row. Groups are emitted in key order, as SQLite does.\n- **Early errors**: every name and aggregate placement is checked before any row is read, so a bad statement changes nothing, even on an empty table. UPDATE computes all new values before writing.\n- **Subqueries**: run once per statement and cached.\n- **LIKE**: ASCII-only case folding, done by lowering ASCII and translating the pattern to a regex.\n- **REAL text**: formatted like SQLite's `%!.15g`, so 0.1+0.2 prints 0.3.\n\n## Components\n- `errors.py`: SQLError.\n- `lexer.py`: tokens; keywords are case-insensitive; strings with `''` escapes; numbers.\n- `parser.py`: recursive descent into tuple ASTs for statements and SELECT.\n- `values.py`: NULL-aware operators, numeric conversion, comparison, affinity, REAL formatting, LIKE, scalar and aggregate functions.\n- `executor.py`: catalog, DDL and DML, and the SELECT pipeline: FROM and joins, WHERE, grouping and aggregates, HAVING, projection, DISTINCT, ORDER BY, LIMIT.\n- `db.py` and `__init__.py`: Database and exports.\n\n## Test plan\n1. Differential tests: a corpus of statements run against minisql and sqlite3. Results are compared exactly when ORDER BY is present, otherwise as multisets.\n2. Targeted tests: truth tables for NULL logic, division and modulo signs, LIKE, affinity, NULL ordering, GROUP BY and DISTINCT with NULL, LEFT JOIN padding, empty aggregates.\n3. Error tests: syntax errors, unknown table or column, ambiguous column, bad arity, duplicate table. Each must raise SQLError and leave the table unchanged.\n4. Randomised differential tests: generated expressions and queries over random tables.\n",
+    "code_lines": 1613,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "note": "PASSED 68/68"
+   },
+   {
+    "input_tokens": 1497233,
+    "output_tokens": 115015,
+    "thinking_tokens": 85260,
+    "web_searches": 0,
+    "turns": 23,
+    "cost_usd": 0.22068868000000003,
+    "text": "Files created: minisql/__init__.py, minisql/engine.py, minisql/errors.py, minisql/lexer.py, minisql/parser.py, minisql/values.py, tests/test_minisql.py\n\nI wrote `DESIGN.md` first, then built the `minisql` package in the current directory (`minisql/`: `errors.py`, `lexer.py`, `parser.py`, `values.py`, `engine.py`, `__init__.py`). It is pure Python using only the standard library, and nothing in the package mentions `sqlite3`. `Database().execute(sql)` returns a list of tuples for SELECT and `[]` for other statements, and any invalid statement raises `SQLError`. The engine covers everything in the spec: typed tables with SQLite's storage and comparison affinity, INSERT/UPDATE/DELETE, inner and left joins, WHERE, GROUP BY/HAVING, DISTINCT, ORDER BY (including aliases and ordinals), LIMIT/OFFSET, and uncorrelated scalar and IN subqueries. NULL handling is three-valued, and the arithmetic, LIKE and aggregate rules follow the spec. Column, function and aggregate-misuse errors are checked before any row is read, so they fire even on empty tables. `tests/test_minisql.py` runs about 150 SELECTs, plus UPDATE/DELETE/INSERT sequences, against sqlite3 on identical data, comparing values and Python types, and checks 23 invalid statements. All six tests pass (`python3 -m unittest discover -s tests`). Two real mismatches surfaced and were fixed: `%` returns REAL when either operand is REAL, and `ABS` of text returns REAL. Known gaps, all outside the spec: comma and CROSS joins, EXISTS, CAST, blobs, and multiple statements per call. Bare non-aggregated columns in grouped queries follow the group's last row, which SQLite leaves unspecified. Session notes are in `.claude-state/session.md`.",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 478.28,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 115015,
+      "cost_usd": 0.22068868000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "design_text": "# minisql design\n\n## Understanding\nminisql is an in-memory SQL engine in pure Python (standard library only, no sqlite3). For a defined subset it must return exactly what SQLite returns: typed tables (INTEGER, REAL, TEXT), INSERT/UPDATE/DELETE, SELECT with inner and left joins, WHERE, GROUP BY/HAVING, DISTINCT, ORDER BY, LIMIT/OFFSET, uncorrelated scalar and IN subqueries, and the listed operators, functions and aggregates. Invalid statements raise SQLError.\n\n## Hard or risky parts and handling\n- **NULL logic.** Truth is True/False/None. AND/OR are three-valued; WHERE, ON and HAVING keep only True. IN, BETWEEN and LIKE follow SQL NULL rules. GROUP BY and DISTINCT treat NULLs as equal.\n- **Type affinity.** Columns convert on store (INTEGER/REAL turn numeric text into numbers; TEXT turns numbers into text). When one comparison operand is a column, SQLite's affinity rules apply (values.coerce_pair). Reals print like SQLite (%.15g plus \".0\").\n- **Numeric rules.** Integer `/` truncates toward zero; `%` takes the dividend's sign; division by zero is NULL; text in arithmetic uses its numeric prefix; integer overflow becomes REAL.\n- **Ordering.** NULL < numbers < text. ORDER BY puts NULLs first ascending and last descending. Sorting is stable. Grouped output is sorted by group key, as SQLite does in practice.\n- **Aggregates.** Without GROUP BY there is always one group, even over zero rows. SUM is integer only if every input is an integer; AVG is always REAL. Bare columns in grouped queries come from the group's last row.\n- **LIKE.** ASCII-only case folding: lowercase ASCII letters, then match a translated regex. Avoids Unicode IGNORECASE.\n- **Early errors.** Column references, function names, arity and aggregate misuse are checked before any row is read, so an empty table still raises.\n- **Subqueries** are uncorrelated and run once per statement, before the outer query.\n\n## Components\n- `errors.py`: SQLError.\n- `lexer.py`: regex tokenizer; keywords and function names case-insensitive; identifiers lowercased.\n- `parser.py`: recursive descent to a tuple AST. Precedence follows SQLite: unary minus, `||`, `* / %`, `+ -`, comparisons, predicates, NOT, AND, OR.\n- `values.py`: conversions, comparison, arithmetic, LIKE, aggregate folding.\n- `engine.py`: Database (catalog) and Executor (per statement): FROM and joins into full-width rows, WHERE, grouping, HAVING, projection, DISTINCT, ORDER BY, LIMIT, and the expression evaluator.\n\n## Test plan\n- `tests/test_minisql.py` runs a corpus of statements on minisql and on sqlite3 over identical data. sqlite3 appears only in tests. Results must match exactly in order when ORDER BY is present, and as a multiset otherwise. Python types are compared too (int, float, str, None).\n- Mutation sequences (UPDATE and DELETE, including swap semantics) are checked the same way.\n- Error tests: syntax errors, unknown table, column and function, ambiguous column, aggregate misuse, and errors on empty tables.\n- Run with `python3 -m unittest discover -s tests`.\n",
+    "code_lines": 1521,
+    "k": 68,
+    "n": 68,
+    "passed": true,
+    "note": "PASSED 68/68"
+   }
+  ],
+  "media_hi/label_change/setup:final": [
+   {
+    "input_tokens": 72038,
+    "output_tokens": 1433,
+    "thinking_tokens": 448,
+    "web_searches": 0,
+    "turns": 9,
+    "cost_usd": 0.006239110000000001,
+    "text": "The number changes from 3 to 8 at frame 14. Frame 13 still shows a 3 in the orange box, and frame 14 shows an 8 in the same box at its new position, with the box moving left to right across the frame.\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 17.29,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 1433,
+      "cost_usd": 0.006239110000000001
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 79283,
+    "output_tokens": 4289,
+    "thinking_tokens": 1813,
+    "web_searches": 0,
+    "turns": 25,
+    "cost_usd": 0.01617615,
+    "text": "Frame 14 is the first to show the new number: frames 01\u201313 all show a \"3\" on the orange box, and frame 14 is the first with an \"8\" (the box is at x\u2248930 there, moving about 60 px per frame).\n\nFINAL: 14",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 23.88,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 4289,
+      "cost_usd": 0.01617615
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ],
+  "media_hi/tracking/setup:final": [
+   {
+    "input_tokens": 60148,
+    "output_tokens": 6501,
+    "thinking_tokens": 5004,
+    "web_searches": 0,
+    "turns": 14,
+    "cost_usd": 0.01124694,
+    "text": "The marked disc ends up on the **right**. Frames 2\u20134 show the discs at rest in a row, and in frames 5\u201310 the middle disc moves up and over to the right-hand slot while the right disc moves down and back to the middle. The discs are identical, so this relies on that continuous path from the middle slot, not on any visible mark. I did not open frames 13\u201323; frame 24 is a static row.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 39.34,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 6501,
+      "cost_usd": 0.01124694
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   },
+   {
+    "input_tokens": 156611,
+    "output_tokens": 14013,
+    "thinking_tokens": 11063,
+    "web_searches": 0,
+    "turns": 26,
+    "cost_usd": 0.022627070000000003,
+    "text": "The marked disc ends on the right. It starts in the middle and travels over the top in a continuous arc around the midpoint of the middle and right positions, so it lands at the right position (x\u22481440) and stays there after the later swap of the other two discs.\n\nI could not run a measurement script (Bash is disabled here), so these positions are read by eye from the frames and are approximate.\n\nFINAL: right",
+    "served_by": [
+     "claude-haiku-5-5"
+    ],
+    "seconds": 69.68,
+    "stop_reason": "success",
+    "model_usage": {
+     "claude-haiku-5-5": {
+      "output_tokens": 14013,
+      "cost_usd": 0.022627070000000003
+     }
+    },
+    "main_model": "claude-haiku-5-5",
+    "authors": [
+     "claude-haiku-5-5"
+    ],
+    "files": [
+     "frame_01.png",
+     "frame_02.png",
+     "frame_03.png",
+     "frame_04.png",
+     "frame_05.png",
+     "frame_06.png",
+     "frame_07.png",
+     "frame_08.png",
+     "frame_09.png",
+     "frame_10.png",
+     "frame_11.png",
+     "frame_12.png",
+     "frame_13.png",
+     "frame_14.png",
+     "frame_15.png",
+     "frame_16.png",
+     "frame_17.png",
+     "frame_18.png",
+     "frame_19.png",
+     "frame_20.png",
+     "frame_21.png",
+     "frame_22.png",
+     "frame_23.png",
+     "frame_24.png"
+    ],
+    "passed": true,
+    "note": ""
+   }
+  ]
+ }
+}
