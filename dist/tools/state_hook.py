@@ -4,8 +4,9 @@
 SessionStart: tells the session where its state file is and, unless the conversation is being
               resumed with its history, gives it the contents.
 Stop:         in a worktree, copies the file to the main checkout. It never asks for anything:
-              asking for an update after each working turn was estimated to cost 11 to 13% of
-              usage on real sessions, about as much as the reloads it was meant to avoid or more.
+              asking for an update after each working turn was estimated to cost 9 to 11% of
+              usage on three real sessions, more in total than the reloads it was meant to avoid
+              (5 to 17%).
 
 It stays silent in scripted runs (claude -p) and subagents, and in any project that has a file
 named .claude-state/OFF. Any internal error is ignored: a session must never break because of

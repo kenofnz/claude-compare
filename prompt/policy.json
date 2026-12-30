@@ -4,7 +4,7 @@
   "state_max_lines": 60,
   "fallback_model": "claude-haiku-5-5",
   "window": {
-    "claude-haiku-5-5": 200000
+    "claude-haiku-5-5": 100000
   },
   "delegation_rule": "if this session is running on an Opus model and the project does not say how or on which model to build, hand any build of more than one file to the `builder` subagent, and keep small changes here.",
   "pinned_sessions": [
