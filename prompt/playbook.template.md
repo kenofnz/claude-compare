@@ -22,6 +22,16 @@ Notes:
 - The small window is proven for text-heavy work. If a session must open many full-size images itself, raise its window for that session; better, have it measure with the media helper and look at reduced size.
 - Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus, the instructions have it hand multi-file builds to the `builder` subagent.
 
+## Orchestrator and region sessions
+
+1. Start the orchestrator with its row above, in the project root.
+2. Create each region session blank, with the region row above, in the same project root. Give it nothing else; the orchestrator fills it in.
+3. Tell the orchestrator the names of the region sessions. It names each one in its first message to it, sequences the work so nothing is briefed before what it depends on is finished, and reads the regions' state files to see where they stand.
+4. Keep region sessions for the life of the project. Do not recreate them: each one's state file carries it through compaction and restarts.
+5. Step into any region session to check or redirect it; it records your decisions in its state file, where the orchestrator will see them.
+
+Measured on one connected three-region project: the orchestrator's model made no difference to the result, so it runs on the same cheap setting as the regions. The structure costs about the same as one session doing everything; use it for oversight, not to save usage.
+
 ## Roleplay sessions: starting text
 
 Roleplay runs directly in its session, one reply per turn, with no review loop. Paste this at the start, after the character sheet:

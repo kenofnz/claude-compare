@@ -60,6 +60,6 @@ Set when a session starts; a session cannot change its own model.
 | Session | Model | Effort | Auto-compact window |
 |---|---|---|---|
 | Orchestrator | Haiku 5.5 | low | 100k |
-| Engineering, 3D, media, or any mix | Haiku 5.5 | low | 100k |
+| Region session: engineering, 3D, media, or any mix | Haiku 5.5 | low | 100k |
 | Roleplay | Opus 5.5 | low | default |
 | Fiction write-up | Opus 5.5 or Sonnet 5.5 | low | default |

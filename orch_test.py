@@ -34,6 +34,7 @@ from pathlib import Path
 
 import blender_tasks as bt
 import compare_models as c
+from ctx_test import own_cost
 
 HERE = Path(__file__).resolve().parent
 REGIONS = ["rigging", "tooling", "media"]
@@ -364,18 +365,21 @@ def run_orch(model, run, plain=False, plain_effort="medium"):
     osid = str(uuid.uuid4())
     rsid = {r: str(uuid.uuid4()) for r in REGIONS}
     started = set()
+    oseen = [0.0]
+    rseen = {r: [0.0] for r in REGIONS}
     rec = {"variant": ("plain-all:" if plain else "orch:") + model.replace("claude-", ""), "orch_model": model, "run": run, "effort": oeffort,
            "dir": d, "rounds": [], "orch_cost": 0.0, "region_cost": {r: 0.0 for r in REGIONS},
            "briefs_sent": {r: 0 for r in REGIONS}, "done": False}
     t0 = time.monotonic()
     msg = ORCH_INTRO.format(rounds=ROUNDS)
     for rnd in range(1, ROUNDS + 1):
-        o = turn(model, oeffort, msg, d, osid, rnd == 1, system, ORCH_TOOLS, False, timeout=900)
+        o = own_cost(turn(model, oeffort, msg, d, osid, rnd == 1, system, ORCH_TOOLS, False,
+                          timeout=900), oseen)
         rec["orch_cost"] += o["cost"]
         plan = parse_briefs(o["text"]) if not o.get("error") else None
         if plan is None and not o.get("error"):
-            o = turn(model, oeffort, "Reply with only the JSON object described at the start.", d,
-                     osid, False, system, ORCH_TOOLS, False, timeout=900)
+            o = own_cost(turn(model, oeffort, "Reply with only the JSON object described at the start.",
+                              d, osid, False, system, ORCH_TOOLS, False, timeout=900), oseen)
             rec["orch_cost"] += o["cost"]
             plan = parse_briefs(o["text"]) if not o.get("error") else None
         entry = {"round": rnd, "orch_error": o.get("error"), "orch_text": o["text"][:4000],
@@ -394,7 +398,8 @@ def run_orch(model, run, plain=False, plain_effort="medium"):
             first = r not in started
             started.add(r)
             text = (env + "\n" if first else "") + "Message from the orchestrator session:\n\n" + b["message"]
-            return r, turn(*region_model, text, d, rsid[r], first, system, REGION_TOOLS, True)
+            return r, own_cost(turn(*region_model, text, d, rsid[r], first, system, REGION_TOOLS,
+                                    True), rseen[r])
 
         merged = {}
         for b in plan["briefs"]:      # one message per region per round

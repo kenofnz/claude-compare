@@ -24,10 +24,10 @@ def panels():
     pool = bp.load_results()
     out = []
 
-    d = bp.latest("*-context/context.json")
+    d = [r for r in bp.long_sessions() if r.get("effort", "low") == "low" and not r.get("setup")]
     if d:
         rows = []
-        for model in ("claude-haiku-5-5", "claude-sonnet-5-5"):
+        for model in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
             for w in sorted({r["window"] for r in d if r["model"] == model}):
                 rs = [r for r in d if r["model"] == model and r["window"] == w]
                 ok = sum(r["final_k"] == r["final_n"] for r in rs)

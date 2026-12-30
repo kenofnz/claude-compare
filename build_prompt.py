@@ -78,6 +78,18 @@ def latest(pattern):
     return json.loads(Path(files[-1]).read_text()) if files else None
 
 
+def long_sessions():
+    """Every finished long-build session from every context run; sessions that were stopped
+    or cut short (a stage with an error or no cost) are left out."""
+    d = []
+    for f in sorted((HERE / "runs").glob("*-context/context.json")):
+        d += [r for r in json.loads(f.read_text())
+              if not r.get("stopped")
+              and not any(s.get("error") or not (s.get("cost") or s.get("session_total"))
+                          for s in r.get("stages", []))]
+    return d
+
+
 def evidence(pool):
     """Short evidence lines computed from saved results; a missing test is simply skipped."""
     out = []
@@ -86,10 +98,7 @@ def evidence(pool):
         out.append(("Engineering", f"{nice(eng[0])} at low effort passed {eng[1]} of {eng[2]} hidden "
                     "checks across hard coding and the two complex builds, at the lowest cost of any "
                     "model that cleared 95%."))
-    d = []
-    for f in sorted((HERE / "runs").glob("*-context/context.json")):
-        d += [r for r in json.loads(f.read_text())      # leave out sessions that were cut short
-              if not r.get("stopped") and not any(s.get("error") or not s.get("cost") for s in r.get("stages", []))]
+    d = long_sessions()
     groups = sorted({(r["model"], r.get("effort", "low"), bool(r.get("setup"))) for r in d})
     for model, effort, setup in groups:
         g = [r for r in d if (r["model"], r.get("effort", "low"), bool(r.get("setup"))) == (model, effort, setup)]
@@ -162,7 +171,7 @@ def main():
     same = (not media) or media[0] == work
     sessions = [
         {"session": "Orchestrator", "model": work, "effort": "low", "window": window, "basis": "measured"},
-        {"session": "Engineering, 3D, media, or any mix" if same else "Engineering and 3D",
+        {"session": "Region session: engineering, 3D, media, or any mix" if same else "Region session: engineering and 3D",
          "model": work, "effort": "low", "window": window, "basis": "measured"}]
     if not same:
         sessions.append({"session": "Media", "model": media[0], "effort": "low",

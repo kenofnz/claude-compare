@@ -143,15 +143,28 @@ def compactions(sid):
     return n
 
 
+
+def own_cost(r, seen):
+    """`claude -p --resume` reports the session's running total as total_cost_usd, not the
+    cost of the message just sent. Turn it into this message's own cost. `seen` is a
+    one-item list holding the running total so far for that session."""
+    total = r.get("cost") or 0.0
+    r["session_total"] = total
+    r["cost"] = max(0.0, total - seen[0]) if total else 0.0
+    if total:
+        seen[0] = total
+    return r
+
 def chain(model, effort, window, notes, run):
     d = tempfile.mkdtemp(prefix="ctx-")
     sid = str(uuid.uuid4())
     rec = {"model": model, "effort": effort, "window": window, "notes": notes, "run": run,
            "setup": SYSTEM_PROMPT != c.SYSTEM,
            "session_id": sid, "dir": d, "stages": []}
+    seen = [0.0]
     for i, stage in enumerate(STAGES):
         prompt = (INTRO.format(notes=NOTES if notes else "") + "\n" + stage) if i == 0 else stage
-        r = turn(model, effort, prompt, d, sid, i == 0, window)
+        r = own_cost(turn(model, effort, prompt, d, sid, i == 0, window), seen)
         k, n, fails = st.checks(d, TASK, visible=False)
         failed = {f.split(": ")[0] for f in fails}
         r.pop("text", None)
@@ -177,12 +190,16 @@ def chain(model, effort, window, notes, run):
 def probe():
     d = tempfile.mkdtemp(prefix="ctx-probe-")
     sid = str(uuid.uuid4())
+    seen = [0.0]
     a = turn("claude-haiku-5-5", "low", "Remember this code word: HERON-42. Reply with just OK.",
              d, sid, True, 100000, 300)
     b = turn("claude-haiku-5-5", "low", "What was the code word? Reply with just the word.",
              d, sid, False, 100000, 300)
     print("first turn:", a.get("error") or a["text"][:80])
     print("second turn:", b.get("error") or b["text"][:80])
+    c3 = turn("claude-haiku-5-5", "low", "Reply with just OK.", d, sid, False, 100000, 300)
+    print("running total reported per turn:", a.get("cost"), b.get("cost"), c3.get("cost"),
+          "| output tokens:", a.get("output_tokens"), b.get("output_tokens"), c3.get("output_tokens"))
     print("transcript found:", bool(list((Path.home() / ".claude" / "projects").glob(f"*/{sid}.jsonl"))))
     print("PROBE", "PASSED" if "HERON-42" in (b.get("text") or "") else "FAILED")
 

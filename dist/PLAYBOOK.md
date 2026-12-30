@@ -15,7 +15,7 @@ Installs the instructions into `~/.claude/CLAUDE.md`, the `builder` subagent int
 | Session | Start it with | Basis |
 |---|---|---|
 | Orchestrator | `claude --model claude-haiku-5-5 --effort low --autocompact 100000` | measured |
-| Engineering, 3D, media, or any mix | `claude --model claude-haiku-5-5 --effort low --autocompact 100000` | measured |
+| Region session: engineering, 3D, media, or any mix | `claude --model claude-haiku-5-5 --effort low --autocompact 100000` | measured |
 | Roleplay | `claude --model claude-opus-5-5 --effort low` | measured on panel scores; provisional on taste |
 | Fiction write-up | `claude --model claude-opus-5-5 --effort low` | provisional |
 
@@ -26,6 +26,16 @@ In the desktop app, pick the same model and effort in the session's model menu a
 Notes:
 - The small window is proven for text-heavy work. If a session must open many full-size images itself, raise its window for that session; better, have it measure with the media helper and look at reduced size.
 - Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus, the instructions have it hand multi-file builds to the `builder` subagent.
+
+## Orchestrator and region sessions
+
+1. Start the orchestrator with its row above, in the project root.
+2. Create each region session blank, with the region row above, in the same project root. Give it nothing else; the orchestrator fills it in.
+3. Tell the orchestrator the names of the region sessions. It names each one in its first message to it, sequences the work so nothing is briefed before what it depends on is finished, and reads the regions' state files to see where they stand.
+4. Keep region sessions for the life of the project. Do not recreate them: each one's state file carries it through compaction and restarts.
+5. Step into any region session to check or redirect it; it records your decisions in its state file, where the orchestrator will see them.
+
+Measured on one connected three-region project: the orchestrator's model made no difference to the result, so it runs on the same cheap setting as the regions. The structure costs about the same as one session doing everything; use it for oversight, not to save usage.
 
 ## Roleplay sessions: starting text
 
@@ -53,13 +63,14 @@ Each long-lived session keeps `.claude-state/<session-name>.md` in the project r
 ## Evidence
 
 - **Engineering:** Haiku 5.5 at low effort passed 101 of 101 hidden checks across hard coding and the two complex builds, at the lowest cost of any model that cleared 95%.
-- **Long sessions:** Haiku 5.5 at low effort, seven-stage build in one continuing session, every run passing: $1.60 to $2.08 at 100k; $5.42 to $7.59 at 200k; $9.53 to $12.28 at 350k; $10.82 to $11.67 at 400k.
-- **Long sessions:** Haiku 5.5 at low effort with these instructions, seven-stage build in one continuing session, every run passing: $1.41 to $1.67 at 100k.
-- **Long sessions:** Sonnet 5.5 at low effort, seven-stage build in one continuing session, every run passing: $11.85 to $14.32 at 100k; $11.56 to $18.18 at 200k; $15.58 to $17.68 at 350k; $9.72 to $21.96 at 400k.
+- **Long sessions:** Haiku 5.5 at low effort, seven-stage build in one continuing session, every run passing: $0.38 to $0.50 at 100k; $1.38 to $1.89 at 200k; $2.20 to $2.86 at 350k; $2.44 to $2.87 at 400k.
+- **Long sessions:** Haiku 5.5 at low effort with these instructions, seven-stage build in one continuing session, every run passing: $0.33 to $0.37 at 100k.
+- **Long sessions:** Opus 5.5 at low effort, seven-stage build in one continuing session, every run passing: $15.56 at 100k; $26.99 at 400k.
+- **Long sessions:** Sonnet 5.5 at low effort, seven-stage build in one continuing session, every run passing: $2.91 to $3.35 at 100k; $3.12 to $4.41 at 200k; $4.14 to $4.49 at 350k; $2.53 to $6.32 at 400k.
 - **Retries:** One retry with the failing checks quoted recovered 9 of 10 failed builds; further retries recovered none.
 - **Reviews:** Read-through reviewers rejected 37 of 40 working builds, so a review is not used as a gate.
-- **3D sessions:** Haiku 5.5, five-stage rig session, every check passing: measure $0.06 to $0.08; look $0.08 to $0.13; delegate $0.85 to $1.21.
-- **3D sessions:** Opus 5.5, five-stage rig session, every check passing: measure $1.57 to $1.80; look $2.94 to $3.50; delegate $2.83 to $3.70.
+- **3D sessions:** Haiku 5.5, five-stage rig session, every check passing: measure $0.02 to $0.03; look $0.03 to $0.04; delegate $0.30 to $0.43.
+- **3D sessions:** Opus 5.5, five-stage rig session, every check passing: measure $0.53 to $0.63; look $1.11 to $1.28; delegate $0.98 to $1.40.
 - **Media:** Fable 5.2 with the media helper: 36 of 36 at $0.1347 a task. By eye on full-size frames: 36 of 36 at $0.7951.
 - **Media:** Haiku 5.5 with the media helper: 36 of 36 at $0.0027 a task. By eye on full-size frames: 27 of 36 at $0.0107.
 - **Media:** Opus 5.5 with the media helper: 36 of 36 at $0.0658 a task. By eye on full-size frames: 35 of 36 at $0.2473.

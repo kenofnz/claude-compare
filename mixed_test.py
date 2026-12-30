@@ -25,7 +25,7 @@ from pathlib import Path
 
 import blender_tasks as bt
 import compare_models as c
-from ctx_test import compactions
+from ctx_test import compactions, own_cost
 
 HERE = Path(__file__).resolve().parent
 MODELS = [("claude-haiku-5-5", "low"), ("claude-opus-5-5", "low")]
@@ -88,10 +88,11 @@ def chain(model, effort, window, mode, run, agents_file):
     rec = {"model": model, "effort": effort, "window": window, "mode": mode, "run": run,
            "session_id": sid, "dir": d, "stages": []}
     passed_before = {}
+    seen = [0.0]
     for i, stage in enumerate(bt.STAGES, 1):
         prompt = stage if i > 1 else INTRO.format(blender=bt.blender(), check=CHECK[mode]) + "\n" + stage
-        r = turn(model, effort, prompt, d, sid, i == 1, window,
-                 agents_file if mode == "delegate" else None)
+        r = own_cost(turn(model, effort, prompt, d, sid, i == 1, window,
+                          agents_file if mode == "delegate" else None), seen)
         k, n, fails = bt.check(d, i)
         r.update(stage=i, k=k, n=n, failed=fails)
         rec["stages"].append(r)
@@ -102,10 +103,10 @@ def chain(model, effort, window, mode, run, agents_file):
     rec["stages_done"] = len(rec["stages"])
     rec["cost"] = sum(s["cost"] for s in rec["stages"])
     rec["seconds"] = sum(s["seconds"] for s in rec["stages"])
-    by = {}
+    by = {}      # per-model figures are running totals too, so take the largest seen
     for s in rec["stages"]:
         for m, v in s["by_model"].items():
-            by[m] = round(by.get(m, 0) + v, 4)
+            by[m] = max(by.get(m, 0), v)
     rec["cost_by_model"] = by
     rec["compactions"] = compactions(sid)
     rec["images_left"] = len([p for p in Path(d).glob("*.png")])

@@ -91,7 +91,9 @@
       },
       "k": 38,
       "n": 38
-    }
+    },
+    "cost_before_correction": 1.3157285,
+    "orch_cost_is_upper_bound": true
   },
   {
     "variant": "plain-all:opus-5-5",
@@ -185,7 +187,9 @@
       },
       "k": 38,
       "n": 38
-    }
+    },
+    "cost_before_correction": 1.4774105999999998,
+    "orch_cost_is_upper_bound": true
   },
   {
     "variant": "plain-all:opus-5-5",
@@ -266,7 +270,7 @@
     ],
     "orch_cost": 1.1470067999999998,
     "region_cost": {
-      "rigging": 0.9762237999999999,
+      "rigging": 0.6383298999999999,
       "tooling": 0.19028710000000001,
       "media": 0.26259479999999996
     },
@@ -277,7 +281,7 @@
     },
     "done": true,
     "seconds": 354.6,
-    "cost": 2.5761125,
+    "cost": 2.2382185999999997,
     "state_files": [],
     "grade": {
       "rigging": {
@@ -297,6 +301,8 @@
       },
       "k": 38,
       "n": 38
-    }
+    },
+    "cost_before_correction": 2.5761125,
+    "orch_cost_is_upper_bound": true
   }
 ]
