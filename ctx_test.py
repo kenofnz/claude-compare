@@ -79,6 +79,8 @@ EXTRA_MUTATIONS = [
 ]
 
 
+SYSTEM_PROMPT = c.SYSTEM
+
 def build_tests():
     src = ct.SQL_TESTS
     q = ct.SQL_QUERIES + EXTRA_QUERIES
@@ -98,7 +100,7 @@ ALL_CHECKS = ({q[:60] for q in ct.SQL_QUERIES + EXTRA_QUERIES}
 
 def turn(model, effort, prompt, d, sid, first, window, timeout=2400):
     cmd = [c.CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "json",
-           "--system-prompt", c.SYSTEM, "--strict-mcp-config", "--disable-slash-commands",
+           "--system-prompt", SYSTEM_PROMPT, "--strict-mcp-config", "--disable-slash-commands",
            "--settings", c.SANDBOX_SETTINGS, "--autocompact", str(window),
            "--tools", c.SHELL_TOOLS, "--permission-mode", "acceptEdits",
            *(["--session-id", sid] if first else ["--resume", sid]),
@@ -145,6 +147,7 @@ def chain(model, effort, window, notes, run):
     d = tempfile.mkdtemp(prefix="ctx-")
     sid = str(uuid.uuid4())
     rec = {"model": model, "effort": effort, "window": window, "notes": notes, "run": run,
+           "setup": SYSTEM_PROMPT != c.SYSTEM,
            "session_id": sid, "dir": d, "stages": []}
     for i, stage in enumerate(STAGES):
         prompt = (INTRO.format(notes=NOTES if notes else "") + "\n" + stage) if i == 0 else stage
@@ -189,12 +192,21 @@ def main():
     ap.add_argument("mode", choices=["probe", "run"])
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--effort", default="low")
+    ap.add_argument("--setup", action="store_true", help="give sessions the rendered instructions")
+    ap.add_argument("--models", nargs="+", help="model ids, each run at low effort")
+    ap.add_argument("--windows", nargs="+", type=int, help="auto-compact windows in tokens")
     a = ap.parse_args()
     if a.mode == "probe":
         return probe()
     outdir = HERE / "runs" / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-context")
     outdir.mkdir(parents=True)
-    jobs = [(m, e, w, n, i) for m, e in MODELS for w, n in CONDITIONS for i in range(a.runs)]
+    if a.setup:
+        global SYSTEM_PROMPT
+        SYSTEM_PROMPT = (HERE / "dist" / "system-prompt.md").read_text()
+    models = [(m, a.effort) for m in a.models] if a.models else MODELS
+    conditions = [(w, False) for w in a.windows] if a.windows else CONDITIONS
+    jobs = [(m, e, w, n, i) for m, e in models for w, n in conditions for i in range(a.runs)]
     print(f"{len(jobs)} chains of {len(STAGES)} stages, {a.workers} at a time", flush=True)
     done = []
     with ThreadPoolExecutor(max_workers=a.workers) as pool:

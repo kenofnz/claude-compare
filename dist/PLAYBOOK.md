@@ -25,7 +25,7 @@ In the desktop app, pick the same model and effort in the session's model menu a
 
 Notes:
 - The small window is proven for text-heavy work. If a session must open many full-size images itself, raise its window for that session; better, have it measure with the media helper and look at reduced size.
-- Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus or Fable, the instructions have it hand multi-file builds to the `builder` subagent.
+- Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus, the instructions have it hand multi-file builds to the `builder` subagent.
 
 ## Roleplay sessions: starting text
 
@@ -48,13 +48,14 @@ Single attempts, judged by you, working from the project's bible and log. No edi
 
 ## State files
 
-Each long-lived session keeps `.claude-state/<session-name>.md` in the project root. Name each session in your first message to it. The orchestrator reads these files to see where every region stands. They are untracked, so copy the folder if a project moves between machines.
+Each long-lived session keeps `.claude-state/<session-name>.md` in the project root. Name each session in your first message to it. The orchestrator reads these files to see where every region stands. When you message the orchestrator, do not tell it to reply only in a fixed format: in testing, "reply with only X" stopped a Haiku orchestrator from keeping its own state file in 8 of 8 projects; asking it to end its reply with X did not. They are untracked, so copy the folder if a project moves between machines.
 
 ## Evidence
 
 - **Engineering:** Haiku 5.5 at low effort passed 101 of 101 hidden checks across hard coding and the two complex builds, at the lowest cost of any model that cleared 95%.
-- **Long sessions:** Haiku 5.5, seven-stage build in one continuing session, every run passing: $1.60 to $2.08 at 100k; $5.42 to $7.59 at 200k; $9.53 to $12.28 at 350k; $10.82 to $11.67 at 400k.
-- **Long sessions:** Sonnet 5.5, seven-stage build in one continuing session, every run passing: $11.85 to $14.32 at 100k; $11.56 to $18.18 at 200k; $15.58 to $17.68 at 350k; $9.72 to $21.96 at 400k.
+- **Long sessions:** Haiku 5.5 at low effort, seven-stage build in one continuing session, every run passing: $1.60 to $2.08 at 100k; $5.42 to $7.59 at 200k; $9.53 to $12.28 at 350k; $10.82 to $11.67 at 400k.
+- **Long sessions:** Haiku 5.5 at low effort with these instructions, seven-stage build in one continuing session, every run passing: $1.41 to $1.67 at 100k.
+- **Long sessions:** Sonnet 5.5 at low effort, seven-stage build in one continuing session, every run passing: $11.85 to $14.32 at 100k; $11.56 to $18.18 at 200k; $15.58 to $17.68 at 350k; $9.72 to $21.96 at 400k.
 - **Retries:** One retry with the failing checks quoted recovered 9 of 10 failed builds; further retries recovered none.
 - **Reviews:** Read-through reviewers rejected 37 of 40 working builds, so a review is not used as a gate.
 - **3D sessions:** Haiku 5.5, five-stage rig session, every check passing: measure $0.06 to $0.08; look $0.08 to $0.13; delegate $0.85 to $1.21.

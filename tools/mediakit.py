@@ -6,7 +6,7 @@ plain arguments (no filter syntax to quote), and prints short text or JSON.
 
   mediakit.py info    VIDEO                      duration, fps, frame count, resolution
   mediakit.py cuts    VIDEO [--sensitivity S]    frame numbers where the shot changes
-  mediakit.py repeats VIDEO                      frames identical to the frame before
+  mediakit.py repeats VIDEO [--level L]          frames identical to the frame before
   mediakit.py diff    VIDEO [--top N]            change score per frame vs the frame before
   mediakit.py sheet   VIDEO OUT.png [--cols C] [--width W] [--every N]
                                                  numbered contact sheet at reduced size
@@ -14,6 +14,8 @@ plain arguments (no filter syntax to quote), and prints short text or JSON.
                                                  selected frames as PNG files
   mediakit.py crop    SOURCE OUT.png --box X,Y,W,H [--frame N] [--scale S]
                                                  a region of an image or video frame, full detail
+  mediakit.py assemble FRAMESDIR OUT.mp4 [--fps N]
+                                                 numbered image files into a video
 
 Frame numbers are 1-based throughout. Measuring commands (info, cuts, repeats, diff) put no
 image in the model's context. Use them first; use sheet for an overview; use frames or crop
@@ -98,16 +100,48 @@ def cmd_info(a):
     print(json.dumps(probe(a.video)))
 
 
+def changed_pixels(video, level):
+    """For each frame, the number of pixels that differ from the frame before by more than
+    `level` (0-255), measured at full resolution (capped at 1280 wide). Frame 1 is 0.
+    Unlike the mean in frame_diffs, this does not lose a small or slow movement in the
+    average: a thin edge that moves one pixel still changes those pixels a lot."""
+    info = probe(video)
+    w, h = info["width"], info["height"]
+    scale = ""
+    if w > 1280:
+        h = max(2, round(1280 * h / w / 2) * 2)
+        w = 1280
+        scale = f"scale={w}:{h},"
+    size = w * h
+    p = subprocess.Popen([tool("ffmpeg"), "-v", "error", "-i", str(video), "-vf",
+                          f"{scale}format=gray,tblend=all_mode=difference,"
+                          f"lut=y=gt(val\\,{int(level)})*255",
+                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE)
+    out = [0]
+    while True:
+        buf = p.stdout.read(size)
+        if len(buf) < size:
+            break
+        out.append(buf.count(255))
+    p.wait()
+    return out, size
+
+
 def cmd_repeats(a):
-    # Compressed video rarely repeats a frame bit for bit, so a repeat is a frame whose change
-    # from the previous one is near zero while the rest of the clip is moving.
-    d = frame_diffs(a.video)
-    moving = sorted(v for v in d[1:] if v > 0.05)
-    med = moving[len(moving) // 2] if moving else 0.0
-    limit = min(0.25, med * 0.15) if med else 0.05
-    rep = [i + 1 for i in range(1, len(d)) if d[i] <= limit]
-    print(json.dumps({"frames": len(d), "repeats_of_previous_frame": rep,
-                      "typical_change_between_frames": round(med, 2)}))
+    # A repeat is a frame in which no part of the picture changed from the frame before.
+    # Compression leaves faint noise on a truly repeated frame, so a pixel counts as changed
+    # only when it moves by more than --level, and up to 0.002% of pixels may do so.
+    # Slow or small motion still changes edge pixels strongly, so it is not taken for a hold.
+    counts, size = changed_pixels(a.video, a.level)
+    allowed = max(1, int(size * 0.00002))
+    rep = [i + 1 for i in range(1, len(counts)) if counts[i] <= allowed]
+    moving = sorted(c for c in counts[1:] if c > allowed)
+    print(json.dumps({"frames": len(counts), "repeats_of_previous_frame": rep,
+                      "typical_pixels_changed_between_moving_frames":
+                          moving[len(moving) // 2] if moving else 0,
+                      "note": "A frame is a repeat when at most %d pixels changed by more than "
+                              "%d levels. Very low-contrast motion can still read as a repeat; "
+                              "lower --level to check." % (allowed, a.level)}))
 
 
 def cmd_diff(a):
@@ -195,6 +229,20 @@ def cmd_crop(a):
     print(json.dumps({"written": str(a.out), "box": [x, y, w, h], "frame": a.frame or 1}))
 
 
+def cmd_assemble(a):
+    files = sorted(p for p in Path(a.framesdir).iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    if not files:
+        sys.exit("no image files found in " + a.framesdir)
+    m = re.match(r"^(.*?)(\d+)(\.[A-Za-z]+)$", files[0].name)
+    if not m:
+        sys.exit("frame files must end in a number, for example frame_01.png")
+    pattern = str(Path(a.framesdir) / f"{m.group(1)}%0{len(m.group(2))}d{m.group(3)}")
+    run([tool("ffmpeg"), "-v", "error", "-y", "-framerate", str(a.fps), "-start_number",
+         str(int(m.group(2))), "-i", pattern, "-c:v", "libx264", "-crf", "12", "-pix_fmt",
+         "yuv420p", str(a.out)])
+    print(json.dumps({"written": str(a.out), "frames_in": len(files), "fps": a.fps}))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -202,7 +250,8 @@ def main():
     s = sub.add_parser("info"); s.add_argument("video"); s.set_defaults(fn=cmd_info)
     s = sub.add_parser("cuts"); s.add_argument("video")
     s.add_argument("--sensitivity", type=float, default=6.0); s.set_defaults(fn=cmd_cuts)
-    s = sub.add_parser("repeats"); s.add_argument("video"); s.set_defaults(fn=cmd_repeats)
+    s = sub.add_parser("repeats"); s.add_argument("video")
+    s.add_argument("--level", type=int, default=24); s.set_defaults(fn=cmd_repeats)
     s = sub.add_parser("diff"); s.add_argument("video")
     s.add_argument("--top", type=int, default=5); s.set_defaults(fn=cmd_diff)
     s = sub.add_parser("sheet"); s.add_argument("video"); s.add_argument("out")
@@ -214,6 +263,8 @@ def main():
     s = sub.add_parser("crop"); s.add_argument("source"); s.add_argument("out")
     s.add_argument("--box", required=True); s.add_argument("--frame", type=int, default=0)
     s.add_argument("--scale", type=float, default=1); s.set_defaults(fn=cmd_crop)
+    s = sub.add_parser("assemble"); s.add_argument("framesdir"); s.add_argument("out")
+    s.add_argument("--fps", type=int, default=25); s.set_defaults(fn=cmd_assemble)
     a = ap.parse_args()
     a.fn(a)
 

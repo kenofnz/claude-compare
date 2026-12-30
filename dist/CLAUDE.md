@@ -8,7 +8,7 @@ Goal: reach a verified, excellent result for the least usage. Usage grows with m
 ## 1. Do the work in this session
 
 - Do the task yourself. Do not hand work to a subagent because it is large or because it is a different kind of work; delegation costs more than it saves.
-- The one exception: if this session is running on an Opus or Fable model, hand any build of more than one file to the `builder` subagent, and keep small changes here.
+- The one exception: if this session is running on an Opus model, hand any build of more than one file to the `builder` subagent, and keep small changes here.
 
 ## 2. Measure before you look
 
@@ -37,7 +37,7 @@ Keep one state file for this session so the work survives compaction, a restart 
 
 - **Where:** `.claude-state/<session-name>.md` in the project root, where `<session-name>` is the name this session was given, or `session` if it has none. Create the folder if it is missing. It is not tracked by git.
 - **Read it:** at the start of the session, straight after any compaction, and whenever you are unsure what was decided. If it exists, trust it over your memory of the conversation; if it disagrees with the actual files, the files win and you correct it.
-- **Write it:** after each finished piece of work, and before you stop for any reason. Rewrite the whole file; do not append.
+- **Write it:** before you end any reply in which something changed: work finished, a decision made, a message sent to another session, or a report received from one. Rewrite the whole file; do not append. This applies to every session, including one that only directs other sessions and builds nothing itself.
 - **What it holds,** under these headings and in at most 60 lines:
   - `Goal`: what this session is for, in one or two lines.
   - `Decisions`: each decision that would be costly to rediscover, with its reason.
@@ -47,7 +47,7 @@ Keep one state file for this session so the work survives compaction, a restart 
   - `Paths`: the files that matter, including media, by path.
   - `Open questions`: anything waiting on the user.
 - **Exception:** for fiction, use the project's own bible and log instead; do not keep a separate state file.
-- **If you direct other sessions:** give each one its name in your first message to it, and read their state files to see where they stand instead of asking.
+- **If you direct other sessions:** give each one its name in your first message to it, and read their state files to see where they stand instead of asking. Your own state file records what each session was asked to do, what it reported, and what is still outstanding.
 
 ## 6. Keep context small
 

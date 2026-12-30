@@ -86,16 +86,23 @@ def evidence(pool):
         out.append(("Engineering", f"{nice(eng[0])} at low effort passed {eng[1]} of {eng[2]} hidden "
                     "checks across hard coding and the two complex builds, at the lowest cost of any "
                     "model that cleared 95%."))
-    d = latest("*-context/context.json")
-    if d:
-        for model in sorted({r["model"] for r in d}):
-            parts = []
-            for w in sorted({r["window"] for r in d if r["model"] == model}):
-                v = [r["cost"] for r in d if r["model"] == model and r["window"] == w]
-                parts.append(f"${min(v):.2f} to ${max(v):.2f} at {w // 1000}k")
-            good = all(r["final_k"] == r["final_n"] for r in d if r["model"] == model)
-            out.append(("Long sessions", f"{nice(model)}, seven-stage build in one continuing session"
-                        f"{', every run passing' if good else ''}: " + "; ".join(parts) + "."))
+    d = []
+    for f in sorted((HERE / "runs").glob("*-context/context.json")):
+        d += [r for r in json.loads(f.read_text())      # leave out sessions that were cut short
+              if not r.get("stopped") and not any(s.get("error") or not s.get("cost") for s in r.get("stages", []))]
+    groups = sorted({(r["model"], r.get("effort", "low"), bool(r.get("setup"))) for r in d})
+    for model, effort, setup in groups:
+        g = [r for r in d if (r["model"], r.get("effort", "low"), bool(r.get("setup"))) == (model, effort, setup)]
+        parts = []
+        for w in sorted({r["window"] for r in g}):
+            v = [r["cost"] for r in g if r["window"] == w]
+            parts.append((f"${min(v):.2f} to ${max(v):.2f}" if len(v) > 1 else f"${v[0]:.2f}") + f" at {w // 1000}k")
+        good = all(r["final_k"] == r["final_n"] for r in g)
+        passed = sum(r["final_k"] == r["final_n"] for r in g)
+        out.append(("Long sessions", f"{nice(model)} at {effort} effort"
+                    f"{' with these instructions' if setup else ''}, seven-stage build in one "
+                    f"continuing session, {'every run passing' if good else f'{passed} of {len(g)} runs passing'}: "
+                    + "; ".join(parts) + "."))
     d = latest("*-retry/retry.json")
     if d:
         first = [x for x in d if x["retries"]]

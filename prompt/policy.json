@@ -6,7 +6,7 @@
   "window": {
     "claude-haiku-5-5": 100000
   },
-  "delegation_rule": "if this session is running on an Opus or Fable model, hand any build of more than one file to the `builder` subagent, and keep small changes here.",
+  "delegation_rule": "if this session is running on an Opus model, hand any build of more than one file to the `builder` subagent, and keep small changes here.",
   "pinned_sessions": [
     {
       "session": "Roleplay",

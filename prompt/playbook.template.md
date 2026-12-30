@@ -20,7 +20,7 @@ In the desktop app, pick the same model and effort in the session's model menu a
 
 Notes:
 - The small window is proven for text-heavy work. If a session must open many full-size images itself, raise its window for that session; better, have it measure with the media helper and look at reduced size.
-- Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus or Fable, the instructions have it hand multi-file builds to the `builder` subagent.
+- Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus, the instructions have it hand multi-file builds to the `builder` subagent.
 
 ## Roleplay sessions: starting text
 
@@ -36,7 +36,7 @@ Single attempts, judged by you, working from the project's bible and log. No edi
 
 ## State files
 
-Each long-lived session keeps `{{STATE_DIR}}/<session-name>.md` in the project root. Name each session in your first message to it. The orchestrator reads these files to see where every region stands. They are untracked, so copy the folder if a project moves between machines.
+Each long-lived session keeps `{{STATE_DIR}}/<session-name>.md` in the project root. Name each session in your first message to it. The orchestrator reads these files to see where every region stands. When you message the orchestrator, do not tell it to reply only in a fixed format: in testing, "reply with only X" stopped a Haiku orchestrator from keeping its own state file in 8 of 8 projects; asking it to end its reply with X did not. They are untracked, so copy the folder if a project moves between machines.
 
 ## Evidence
 
