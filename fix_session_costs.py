@@ -45,6 +45,8 @@ for f in sorted((HERE / "runs").glob("*-context/context.json")) + sorted((HERE /
 # Orchestrator runs: region costs can be recovered (largest running total per region); the
 # orchestrator's own per-round figures were not kept, so its cost is marked as an upper bound.
 for f in sorted((HERE / "runs").glob("*-orch/orch.json")):
+    if f.parent.name > "20261230-19":      # runs made after the tests were fixed are already right
+        continue
     d = json.loads(f.read_text())
     n = 0
     for r in d:
