@@ -16,10 +16,11 @@ Start with `dist/PLAYBOOK.md`. To install the setup on a machine (macOS or Ubunt
 |---|---|
 | `dist/PLAYBOOK.md` | Session settings, starting text for roleplay sessions, and the evidence |
 | `dist/CLAUDE.md` | The instruction block `install.sh` puts into `~/.claude/CLAUDE.md` |
-| `dist/agents/`, `dist/tools/` | The one subagent the results justify, and the media helper |
+| `dist/agents/`, `dist/tools/` | The one subagent the results justify, and the media helper and the state hook |
 | `dist/system-prompt.md`, `dist/sessions.json` | The same setup for a custom harness |
 | `prompt/` | The templates and `policy.json`: edit these to change the way of working |
 | `tools/mediakit.py` | Measures video and images with ffmpeg so a model only looks when it must |
+| `tools/state_hook.py` | Gives each session its own state file back after `/clear` or compaction; test with `python3 tools/test_state_hook.py` |
 | `charts.html`, `charts-setup.html` | Model results, and the recommended setup against alternatives |
 | `runs/` | Graded results, summaries and every model response |
 

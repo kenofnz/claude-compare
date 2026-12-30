@@ -12,7 +12,7 @@ Outputs, under dist/:
   CLAUDE.md          the instruction block the installer puts in ~/.claude/CLAUDE.md
   PLAYBOOK.md        session settings, starting text for special sessions, and the evidence
   agents/*.md        subagent definitions (only those the results justify)
-  tools/mediakit.py  the media helper
+  tools/             the media helper, the state hook and the script that registers it
   system-prompt.md   the same instructions as plain text, for a custom harness
   sessions.json      the session settings as data, for code that picks models itself
 """
@@ -197,8 +197,9 @@ def main():
     b = policy["builder"]
     (out / "agents" / "builder.md").write_text(
         "---\nname: builder\ndescription: " + b["description"] + f"\nmodel: {work}\neffort: low\n"
-        "tools: Read, Write, Edit, Glob, Grep, Bash\nomitClaudeMd: true\n---\n\n" + b["prompt"] + "\n")
-    shutil.copy(HERE / "tools" / "mediakit.py", out / "tools" / "mediakit.py")
+        "tools: Read, Write, Edit, Glob, Grep, Bash\n---\n\n" + b["prompt"] + "\n")
+    for tool in ("mediakit.py", "state_hook.py", "register_hook.py"):
+        shutil.copy(HERE / "tools" / tool, out / "tools" / tool)
     (out / "sessions.json").write_text(json.dumps(sessions, indent=2))
     # For the test harness: lets compare_models.py run this setup as a contestant.
     (out / "routed.json").write_text(json.dumps({"main_model": work, "main_effort": "low"}))

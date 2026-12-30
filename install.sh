@@ -4,6 +4,8 @@
 #     that file is left alone, and an earlier block is replaced
 #   - the builder subagent into ~/.claude/agents/
 #   - the media helper into ~/.claude/tools/
+#   - the state hook into ~/.claude/tools/, registered in ~/.claude/settings.json with
+#     a lower idle compaction threshold (other settings and hooks are left alone)
 #   - .claude-state/ into your global git ignore file
 # Run `python3 build_prompt.py` first if dist/ is missing or stale.
 set -e
@@ -38,9 +40,10 @@ if entry not in lines:
     print(f"Added {entry} to {ignore}")
 PY
 cp "$DIST"/agents/*.md "$CLAUDE_DIR/agents/"
-cp "$DIST"/tools/mediakit.py "$CLAUDE_DIR/tools/mediakit.py"
+cp "$DIST"/tools/mediakit.py "$DIST"/tools/state_hook.py "$CLAUDE_DIR/tools/"
+python3 "$DIST/tools/register_hook.py" "$CLAUDE_DIR"
 echo "Installed the instruction block into $TARGET"
 [ -f "$TARGET.bak" ] && echo "  (previous version saved as CLAUDE.md.bak)"
-echo "Installed the builder subagent into $CLAUDE_DIR/agents/ and mediakit.py into $CLAUDE_DIR/tools/"
+echo "Installed the builder subagent into $CLAUDE_DIR/agents/, and mediakit.py and state_hook.py into $CLAUDE_DIR/tools/"
 command -v ffmpeg >/dev/null 2>&1 || echo "Note: ffmpeg is not installed; the media helper needs it (macOS: brew install ffmpeg; Ubuntu: sudo apt install ffmpeg)."
 echo "Next: open dist/PLAYBOOK.md for the model, effort and window to start each session on."
