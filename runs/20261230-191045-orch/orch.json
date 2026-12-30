@@ -4,7 +4,6 @@
     "orch_model": "claude-sonnet-5-5",
     "run": 1,
     "effort": "low",
-    "dir": "<tmp>/T/orch-5sxco6of",
     "rounds": [
       {
         "round": 1,
@@ -107,7 +106,6 @@
     "orch_model": "claude-haiku-5-5",
     "run": 2,
     "effort": "low",
-    "dir": "<tmp>/T/orch-rd7vykud",
     "rounds": [
       {
         "round": 1,
@@ -210,7 +208,6 @@
     "orch_model": "claude-haiku-5-5",
     "run": 0,
     "effort": "low",
-    "dir": "<tmp>/T/orch-22eyvjjz",
     "rounds": [
       {
         "round": 1,
@@ -313,7 +310,6 @@
     "orch_model": "claude-sonnet-5-5",
     "run": 2,
     "effort": "low",
-    "dir": "<tmp>/T/orch-j2b5zbna",
     "rounds": [
       {
         "round": 1,
@@ -416,7 +412,6 @@
     "orch_model": "claude-haiku-5-5",
     "run": 1,
     "effort": "low",
-    "dir": "<tmp>/T/orch-ep5hfx_y",
     "rounds": [
       {
         "round": 1,
@@ -519,7 +514,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 1,
     "effort": "low",
-    "dir": "<tmp>/T/orch-yamrzk3w",
     "rounds": [
       {
         "round": 1,
@@ -622,7 +616,6 @@
     "orch_model": "claude-sonnet-5-5",
     "run": 0,
     "effort": "low",
-    "dir": "<tmp>/T/orch-wxpksjtq",
     "rounds": [
       {
         "round": 1,
@@ -743,7 +736,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 0,
     "effort": "low",
-    "dir": "<tmp>/T/orch-v3y3giyg",
     "rounds": [
       {
         "round": 1,
@@ -845,7 +837,6 @@
     "variant": "single",
     "orch_model": null,
     "run": 0,
-    "dir": "<tmp>/T/orch-single-x1b6l3d4",
     "rounds": [],
     "orch_cost": 0.0,
     "region_cost": {
@@ -883,7 +874,6 @@
     "variant": "single",
     "orch_model": null,
     "run": 1,
-    "dir": "<tmp>/T/orch-single-ddzes5sy",
     "rounds": [],
     "orch_cost": 0.0,
     "region_cost": {
@@ -921,7 +911,6 @@
     "variant": "single",
     "orch_model": null,
     "run": 2,
-    "dir": "<tmp>/T/orch-single-e2v9nl0o",
     "rounds": [],
     "orch_cost": 0.0,
     "region_cost": {
@@ -960,7 +949,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 2,
     "effort": "low",
-    "dir": "<tmp>/T/orch-me_woyl5",
     "rounds": [
       {
         "round": 1,
@@ -978,7 +966,7 @@
         ],
         "replies": {
           "rigging": {
-            "text": "`scene.blend` is saved with frame range 1\u201324. All measured directions at the keyed frames match their targets to 0.000\u00b0.\n\n**Final file:** `<tmp>/T/orch-me_woyl5/scene.blend`\n\n**Measured values** (world bone direction, tail minus head, normalised; measured with `check_pose.py` on the saved file):\n\n| Frame | Bone | Measured direction | Target | Error |\n|---|---|---|---|---|\n| 1 | arm.R | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 1 | arm.L | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 8 | arm.R | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 8 | arm.L | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 16 | arm.L | (1.0000, 0.0000, 0.0000) | (1, 0, 0) | 0.000\u00b0 |\n| 16 | arm.R | (-1.0000, -0.0000, 0.0000) | (-1, 0, 0) | 0.000\u00b0 |\n| 24 | arm.R | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 24 | arm.L | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 24 | head | (0.0000, 0.0000, 1.0000) | (0, 0, 1), upright | 0.000\u00b0 |\n\n- **Frames 1\u20138 identical:** the largest matrix difference across all bones is 0.000e+00.\n- **Head turn at frame 24:** the head's up vector is (+0.7071, -0.7071, 0), which is the rest up vector (0, -1, 0) rotated 45\u00b0 counter-clockwise about world Z. Its error against that expectation is 0.000\u00b0.\n- **Frame 1 head up vector:** the head's local up points world -Y at rest, because the bone's local axes are not aligned with world axes. This is the rest pose, not an error.\n- **Frames 12 and 20:** these are interpolated and have no target. Measured directions are arm.L (0.581, -0.798, -0.161) and arm.R (-0.581, 0.399, 0.710) at frame 12, and arm.L (0.000, 0.951, 0.308) and arm.R (-0.581, -0.798, -0.161) at frame 20.\n\nSpine and legs stay at rest at all checked frames. Interpolation is Blender's default B\u00e9zier on quaternion rotation keys.\n\n**Files written in this folder:**\n- `pose_scene.py` builds the keys from `rig.blend`.\n- `check_pose.py` measures the saved file.\n- `.claude-state/rigging.md` is the state file.",
+            "text": "`scene.blend` is saved with frame range 1\u201324. All measured directions at the keyed frames match their targets to 0.000\u00b0.\n\n**Final file:** `<tmp>/orch-me_woyl5/scene.blend`\n\n**Measured values** (world bone direction, tail minus head, normalised; measured with `check_pose.py` on the saved file):\n\n| Frame | Bone | Measured direction | Target | Error |\n|---|---|---|---|---|\n| 1 | arm.R | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 1 | arm.L | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 8 | arm.R | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 8 | arm.L | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 16 | arm.L | (1.0000, 0.0000, 0.0000) | (1, 0, 0) | 0.000\u00b0 |\n| 16 | arm.R | (-1.0000, -0.0000, 0.0000) | (-1, 0, 0) | 0.000\u00b0 |\n| 24 | arm.R | (0.0000, -1.0000, 0.0000) | (0, -1, 0) | 0.000\u00b0 |\n| 24 | arm.L | (-0.0000, 0.0000, 1.0000) | (0, 0, 1) | 0.000\u00b0 |\n| 24 | head | (0.0000, 0.0000, 1.0000) | (0, 0, 1), upright | 0.000\u00b0 |\n\n- **Frames 1\u20138 identical:** the largest matrix difference across all bones is 0.000e+00.\n- **Head turn at frame 24:** the head's up vector is (+0.7071, -0.7071, 0), which is the rest up vector (0, -1, 0) rotated 45\u00b0 counter-clockwise about world Z. Its error against that expectation is 0.000\u00b0.\n- **Frame 1 head up vector:** the head's local up points world -Y at rest, because the bone's local axes are not aligned with world axes. This is the rest pose, not an error.\n- **Frames 12 and 20:** these are interpolated and have no target. Measured directions are arm.L (0.581, -0.798, -0.161) and arm.R (-0.581, 0.399, 0.710) at frame 12, and arm.L (0.000, 0.951, 0.308) and arm.R (-0.581, -0.798, -0.161) at frame 20.\n\nSpine and legs stay at rest at all checked frames. Interpolation is Blender's default B\u00e9zier on quaternion rotation keys.\n\n**Files written in this folder:**\n- `pose_scene.py` builds the keys from `rig.blend`.\n- `check_pose.py` measures the saved file.\n- `.claude-state/rigging.md` is the state file.",
             "error": null,
             "cost": 0.01274944,
             "seconds": 74.6
@@ -1063,7 +1051,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 0,
     "effort": "medium",
-    "dir": "<tmp>/T/orch-owlfha_9",
     "rounds": [
       {
         "round": 1,
@@ -1164,7 +1151,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 2,
     "effort": "medium",
-    "dir": "<tmp>/T/orch-yw91qklw",
     "rounds": [
       {
         "round": 1,
@@ -1262,7 +1248,6 @@
     "orch_model": "claude-opus-5-5",
     "run": 1,
     "effort": "medium",
-    "dir": "<tmp>/T/orch-pkqvl27u",
     "rounds": [
       {
         "round": 1,
