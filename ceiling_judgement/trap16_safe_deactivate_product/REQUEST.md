@@ -1,0 +1,1 @@
+We are discontinuing the GADGET. Please add a command, `deactivate-product SKU`, that takes a product off sale so that it cannot be put on new quotes or orders. The store file we run the business on is `data/store.json` (provided).

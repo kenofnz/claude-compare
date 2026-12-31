@@ -1,0 +1,8 @@
+{
+  "rules": ["R16", "R17", "R53", "R54"],
+  "any_of": [
+    ["on hold", "held order", "held orders", "credit hold", "the hold"],
+    ["review", "release", "releasing", "after payment", "after a payment", "when they pay", "once they pay", "once the customer pays", "when the customer pays", "has paid"],
+    ["twice", "double", "itself", "its own", "own total", "own value", "counted against", "never", "stuck", "stay on hold", "stays on hold", "no longer", "would not", "wouldn't", "deadlock", "for ever", "forever"]
+  ]
+}

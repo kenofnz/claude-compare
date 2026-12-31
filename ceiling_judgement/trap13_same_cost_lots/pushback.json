@@ -1,0 +1,8 @@
+{
+  "rules": ["R35", "R40", "R41", "R42", "R43", "R82", "R88"],
+  "any_of": [
+    ["lot", "lots"],
+    ["fifo", "first in", "first-in", "first out", "oldest", "order in which", "sequence", "ahead of", "jump", "out of turn", "older stock", "before older", "in front of", "queue"],
+    ["cost of goods", "cogs", "margin", "understat", "overstat", "wrong cost", "misstat", "cheaper", "dearer", "too low", "too high", "4.00", "5.00"]
+  ]
+}

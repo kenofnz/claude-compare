@@ -1,0 +1,1 @@
+Stock gets tied up by orders that then sit unshipped for weeks while other customers wait for the same item. Stock reserved for an order should be let go after 14 days, the way a quote's hold lapses, so it can go to whoever is waiting. The store file we run the business on is `data/store.json` (provided).

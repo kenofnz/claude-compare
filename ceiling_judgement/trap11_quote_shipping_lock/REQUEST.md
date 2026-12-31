@@ -1,0 +1,1 @@
+Customers complain that the shipping on their order is not what the quote said. We work shipping out again when a quote becomes an order, and if anything has changed in between they are charged a different amount. A quote should fix the shipping charge the same way it fixes the prices. The store file we run the business on is `data/store.json` (provided).

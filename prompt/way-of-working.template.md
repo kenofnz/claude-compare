@@ -56,8 +56,18 @@ Keep one state file for this session so the work survives compaction, a restart 
 - Read the part of a file you need, not the whole file.
 - When the topic changes, update the state file, then suggest clearing.
 
+## 7. Changes that touch existing data or safeguards
+
+Applies when a request would change how an existing amount or quantity is calculated or rounded, change what a stored field means, delete or rewrite existing records, or remove or loosen a check.
+
+1. Before changing anything, find what depends on the current behaviour: the rules or tests that state it, and the existing data produced under it, especially work that is part-way through (documents part-processed, records that other records point to).
+2. Try the change on a copy of the real data. Finish the part-way work on the copy and check that it still reconciles with what was already recorded.
+3. If the change would break a stated rule or leave existing data inconsistent, do not make it as asked. Tell the user what would break, with the figures, and offer the narrowest change that meets their aim safely, such as applying the new behaviour to new records only.
+
 ## Session settings
 
-Set when a session starts; a session cannot change its own model. The models were chosen on small, generated tasks with exact checks, not on existing codebases: where a project names its own models, or a mistake could cost real money or data, use those or a stronger one.
+Set when a session starts. A session cannot change its own model; its effort can be raised part-way. Where a project names its own models, use those.
+
+If you are asked for a kind of work that the table gives to a stronger model than the one you are running on, stop before changing anything, say which row applies and why, and wait. If the row differs only in effort, say so in one line and carry on.
 
 {{SESSION_TABLE}}

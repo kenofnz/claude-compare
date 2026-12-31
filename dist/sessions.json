@@ -7,10 +7,24 @@
     "basis": "measured"
   },
   {
-    "session": "Region session: engineering, 3D, media, or any mix",
+    "session": "Region session: well-defined engineering, 3D, media, or any mix",
     "model": "claude-haiku-5-5",
     "effort": "low",
     "window": 100000,
+    "basis": "measured"
+  },
+  {
+    "session": "Region session: working from a vague request",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "window": 100000,
+    "basis": "measured"
+  },
+  {
+    "session": "Region session: a request to change how a live system behaves that does not say what should happen to its existing data",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "window": "default",
     "basis": "measured"
   },
   {

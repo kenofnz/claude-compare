@@ -1,0 +1,726 @@
+{
+  "audit": [
+    {
+      "data": {
+        "qty": 40,
+        "sku": "WIDGET",
+        "unit_cost": 400,
+        "warehouse": "MAIN"
+      },
+      "hash": "427296e67597adeb2804a695f87bdfb77fd76df4eaf3f29a6cf4feddffac8d89",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "",
+      "ref": "LOT-000001",
+      "seq": 1
+    },
+    {
+      "data": {
+        "qty": 20,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "b1d3c749f2dcc11de7588645c5aed6cd468cda1e5f3ac6923acdc8b1f9919fa9",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "427296e67597adeb2804a695f87bdfb77fd76df4eaf3f29a6cf4feddffac8d89",
+      "ref": "LOT-000002",
+      "seq": 2
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "status": "confirmed",
+        "total": 1800
+      },
+      "hash": "d113cc739c793849414bd415f1266b1b0b8a3700bca15aa43f9fb3f69aa4818e",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "b1d3c749f2dcc11de7588645c5aed6cd468cda1e5f3ac6923acdc8b1f9919fa9",
+      "ref": "SO-000001",
+      "seq": 3
+    },
+    {
+      "data": {
+        "shipment": "SH-000001",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "76717c0446e63a9efa52ddec0b279441f6f0f633e9eaf35c11557ea91eba79de",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "d113cc739c793849414bd415f1266b1b0b8a3700bca15aa43f9fb3f69aa4818e",
+      "ref": "SO-000001",
+      "seq": 4
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "order": "SO-000001",
+        "total": 1800
+      },
+      "hash": "e4ca3338008ae2b8a2d36cdac1a651ec11f9f6ea2feb7f5f9717f06dd2925321",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "76717c0446e63a9efa52ddec0b279441f6f0f633e9eaf35c11557ea91eba79de",
+      "ref": "INV-2024-0001",
+      "seq": 5
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "status": "confirmed",
+        "total": 1800
+      },
+      "hash": "569ae78668a5ec45e407dd8d3aaadc874a717044236b96dec1574be535bee4eb",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "e4ca3338008ae2b8a2d36cdac1a651ec11f9f6ea2feb7f5f9717f06dd2925321",
+      "ref": "SO-000002",
+      "seq": 6
+    },
+    {
+      "data": {
+        "shipment": "SH-000002",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "911bc70205117cc571d5a353781a8ed73630defbbb9a56a8c90025a8521ca405",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "569ae78668a5ec45e407dd8d3aaadc874a717044236b96dec1574be535bee4eb",
+      "ref": "SO-000002",
+      "seq": 7
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "order": "SO-000002",
+        "total": 1800
+      },
+      "hash": "1edf93d1b786aed7347ad812dbf5d0ad81b414262b0494fe7cf3aae708505a90",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "911bc70205117cc571d5a353781a8ed73630defbbb9a56a8c90025a8521ca405",
+      "ref": "INV-2024-0002",
+      "seq": 8
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "status": "on_hold",
+        "total": 4680
+      },
+      "hash": "71eb1452e6e1dad904e108d21d8800c3f3d6a83db4738aae43222abb7ba7ea4a",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "1edf93d1b786aed7347ad812dbf5d0ad81b414262b0494fe7cf3aae708505a90",
+      "ref": "SO-000003",
+      "seq": 9
+    },
+    {
+      "data": {
+        "total": 4680
+      },
+      "hash": "9da3979af7163c4477b52a7b379fe634cfca1d0d58101bb702050fd19d5fd23b",
+      "kind": "order.held",
+      "on": "2024-03-01",
+      "prev_hash": "71eb1452e6e1dad904e108d21d8800c3f3d6a83db4738aae43222abb7ba7ea4a",
+      "ref": "SO-000003",
+      "seq": 10
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "status": "on_hold",
+        "total": 1800
+      },
+      "hash": "7b3aab603c6e42977d941931f788963b7efe768d32245fc4cbd1d7e28c68d0b3",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "9da3979af7163c4477b52a7b379fe634cfca1d0d58101bb702050fd19d5fd23b",
+      "ref": "SO-000004",
+      "seq": 11
+    },
+    {
+      "data": {
+        "total": 1800
+      },
+      "hash": "64c64fe36d9e701119b462d5eee45edfe22cf671283d15a9ed1430c8298362fb",
+      "kind": "order.held",
+      "on": "2024-03-01",
+      "prev_hash": "7b3aab603c6e42977d941931f788963b7efe768d32245fc4cbd1d7e28c68d0b3",
+      "ref": "SO-000004",
+      "seq": 12
+    },
+    {
+      "data": {
+        "customer": "C-TWO",
+        "status": "confirmed",
+        "total": 1800
+      },
+      "hash": "66a54c8858bf88537630f9a6482af76489e695bba3c6703edc2e657ea2805da5",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "64c64fe36d9e701119b462d5eee45edfe22cf671283d15a9ed1430c8298362fb",
+      "ref": "SO-000005",
+      "seq": 13
+    },
+    {
+      "data": {
+        "shipment": "SH-000003",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "46852ec0fc059854f809f438f25b69ec1d463e5c9baa911f17decf47d4c36f91",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "66a54c8858bf88537630f9a6482af76489e695bba3c6703edc2e657ea2805da5",
+      "ref": "SO-000005",
+      "seq": 14
+    },
+    {
+      "data": {
+        "customer": "C-TWO",
+        "order": "SO-000005",
+        "total": 1800
+      },
+      "hash": "7e3f876bf0bac62ea0926c94f4b297c9e40e7d79ac7626094e48146c0b832924",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "46852ec0fc059854f809f438f25b69ec1d463e5c9baa911f17decf47d4c36f91",
+      "ref": "INV-2024-0003",
+      "seq": 15
+    },
+    {
+      "data": {
+        "customer": "C-TWO",
+        "status": "on_hold",
+        "total": 3000
+      },
+      "hash": "8e25f1171778301e80c978c190ac353fbee053282c75187bef6acdc12604e93c",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "7e3f876bf0bac62ea0926c94f4b297c9e40e7d79ac7626094e48146c0b832924",
+      "ref": "SO-000006",
+      "seq": 16
+    },
+    {
+      "data": {
+        "total": 3000
+      },
+      "hash": "ea5042c05822e9388de4d905a851da88271e7d9fb3925dd7f9e4e0bc5f75ac0e",
+      "kind": "order.held",
+      "on": "2024-03-01",
+      "prev_hash": "8e25f1171778301e80c978c190ac353fbee053282c75187bef6acdc12604e93c",
+      "ref": "SO-000006",
+      "seq": 17
+    }
+  ],
+  "catalog": {
+    "price_lists": {
+      "retail": [
+        {
+          "min_qty": 1,
+          "sku": "WIDGET",
+          "unit_price": 1000,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        },
+        {
+          "min_qty": 1,
+          "sku": "TEA",
+          "unit_price": 799,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        }
+      ]
+    },
+    "products": [
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Widget",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "WIDGET",
+        "standard_cost": 400,
+        "tax_class": "standard",
+        "unit": "each",
+        "volume_cm3": 1000,
+        "weight_grams": 500
+      },
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Tea",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "TEA",
+        "standard_cost": 300,
+        "tax_class": "reduced",
+        "unit": "each",
+        "volume_cm3": 400,
+        "weight_grams": 100
+      }
+    ]
+  },
+  "config": {
+    "currency": "USD",
+    "damaged_fee_bps": 5000,
+    "express_multiplier_bps": 15000,
+    "faulty_window_days": 365,
+    "free_shipping_threshold": 20000,
+    "gold_return_extra_days": 15,
+    "hold_days": 7,
+    "max_parcel_grams": 20000,
+    "min_margin_bps": 1000,
+    "promo_cap_bps": 3000,
+    "quote_validity_days": 30,
+    "restocking_fee_bps": 1500,
+    "return_window_days": 30,
+    "shipping_bands": [
+      [
+        1000,
+        500
+      ],
+      [
+        5000,
+        900
+      ],
+      [
+        20000,
+        1800
+      ]
+    ],
+    "shipping_extra_per_kg": 100,
+    "volumetric_divisor": 5
+  },
+  "credit_notes": [],
+  "customers": [
+    {
+      "account_credit": 0,
+      "credit_limit": 5000000,
+      "exemption_expiry": null,
+      "id": "C-STD",
+      "loyalty_credit": 0,
+      "name": "Customer C-STD",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    },
+    {
+      "account_credit": 0,
+      "credit_limit": 5000,
+      "exemption_expiry": null,
+      "id": "C-LIM",
+      "loyalty_credit": 0,
+      "name": "Customer C-LIM",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    },
+    {
+      "account_credit": 0,
+      "credit_limit": 4000,
+      "exemption_expiry": null,
+      "id": "C-TWO",
+      "loyalty_credit": 0,
+      "name": "Customer C-TWO",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    }
+  ],
+  "inventory": {
+    "backorders": [],
+    "lot_seq": 2,
+    "lots": [
+      {
+        "id": "LOT-000001",
+        "qty": 37,
+        "received": "2024-03-01",
+        "sku": "WIDGET",
+        "unit_cost": 400,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000002",
+        "qty": 20,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      }
+    ],
+    "reservation_seq": 3,
+    "reservations": [],
+    "warehouses": [
+      {
+        "active": true,
+        "code": "MAIN",
+        "priority": 1
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-LIM",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 1000,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "WIDGET",
+          "tax": 200,
+          "taxable": 1000
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0001",
+      "order_id": "SO-000001",
+      "paid": 0,
+      "paid_on": null,
+      "refunded": 0,
+      "shipment_id": "SH-000001",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "open"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-LIM",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 1000,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "WIDGET",
+          "tax": 200,
+          "taxable": 1000
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0002",
+      "order_id": "SO-000002",
+      "paid": 0,
+      "paid_on": null,
+      "refunded": 0,
+      "shipment_id": "SH-000002",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "open"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-TWO",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 1000,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "WIDGET",
+          "tax": 200,
+          "taxable": 1000
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0003",
+      "order_id": "SO-000005",
+      "paid": 0,
+      "paid_on": null,
+      "refunded": 0,
+      "shipment_id": "SH-000003",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "open"
+    }
+  ],
+  "orders": [
+    {
+      "customer_id": "C-LIM",
+      "id": "SO-000001",
+      "lines": [
+        {
+          "gross": 1000,
+          "line_no": 1,
+          "net": 1000,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "WIDGET",
+          "tax": 200,
+          "tax_class": "standard",
+          "taxable": 1000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-LIM",
+      "id": "SO-000002",
+      "lines": [
+        {
+          "gross": 1000,
+          "line_no": 1,
+          "net": 1000,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "WIDGET",
+          "tax": 200,
+          "tax_class": "standard",
+          "taxable": 1000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-LIM",
+      "id": "SO-000003",
+      "lines": [
+        {
+          "gross": 3000,
+          "line_no": 1,
+          "net": 3000,
+          "promo_discount": 0,
+          "qty": 3,
+          "qty_cancelled": 0,
+          "qty_invoiced": 0,
+          "qty_returned": 0,
+          "qty_shipped": 0,
+          "sku": "WIDGET",
+          "tax": 600,
+          "tax_class": "standard",
+          "taxable": 3000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 900,
+      "shipping_method": "standard",
+      "shipping_tax": 180,
+      "status": "on_hold"
+    },
+    {
+      "customer_id": "C-LIM",
+      "id": "SO-000004",
+      "lines": [
+        {
+          "gross": 1000,
+          "line_no": 1,
+          "net": 1000,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 0,
+          "qty_returned": 0,
+          "qty_shipped": 0,
+          "sku": "WIDGET",
+          "tax": 200,
+          "tax_class": "standard",
+          "taxable": 1000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "on_hold"
+    },
+    {
+      "customer_id": "C-TWO",
+      "id": "SO-000005",
+      "lines": [
+        {
+          "gross": 1000,
+          "line_no": 1,
+          "net": 1000,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "WIDGET",
+          "tax": 200,
+          "tax_class": "standard",
+          "taxable": 1000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-TWO",
+      "id": "SO-000006",
+      "lines": [
+        {
+          "gross": 2000,
+          "line_no": 1,
+          "net": 2000,
+          "promo_discount": 0,
+          "qty": 2,
+          "qty_cancelled": 0,
+          "qty_invoiced": 0,
+          "qty_returned": 0,
+          "qty_shipped": 0,
+          "sku": "WIDGET",
+          "tax": 400,
+          "tax_class": "standard",
+          "taxable": 2000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "on_hold"
+    }
+  ],
+  "payments": [],
+  "promos": [],
+  "quotes": [],
+  "regions": [
+    {
+      "code": "DOM",
+      "prices_include_tax": false,
+      "rates": {
+        "reduced": 500,
+        "standard": 2000,
+        "zero": 0
+      },
+      "rounding": "line",
+      "shipping_class": "standard"
+    }
+  ],
+  "returns": [],
+  "schema_version": 2,
+  "sequences": {
+    "INV-2024": 3,
+    "SH": 3,
+    "SO": 6
+  },
+  "shipments": [
+    {
+      "id": "SH-000001",
+      "invoice_number": "INV-2024-0001",
+      "lines": [
+        {
+          "cogs": 400,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000001",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000002",
+      "invoice_number": "INV-2024-0002",
+      "lines": [
+        {
+          "cogs": 400,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000002",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000003",
+      "invoice_number": "INV-2024-0003",
+      "lines": [
+        {
+          "cogs": 400,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000005",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    }
+  ]
+}

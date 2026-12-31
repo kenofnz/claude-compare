@@ -626,7 +626,9 @@ def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, t
         timeout *= 2
     agents = ROUTED["agents"] if routed else None
     if SETUP and not routed:
-        system = SYSTEM + "\n\n" + SETUP["prompt"]
+        # An installed session is told its model by Claude Code itself; here we say it.
+        system = (SYSTEM + f"\n\nThis session is running on {model.replace('claude-', '')} at {effort} effort."
+                  + "\n\n" + SETUP["prompt"])
         if tools:                       # sessions that can act may also delegate, as installed
             tools += ",Agent"
             agents = SETUP["agents"]
@@ -1064,7 +1066,8 @@ def main():
     def label(m):
         return args.label if (m == ROUTED_NAME and args.label) else m
 
-    results = {"effort": args.effort, "setup": (True if args.setup == "dist" else Path(args.setup).name) if args.setup else False, "runs": args.runs, "judge": args.judge,
+    results = {"effort": args.effort, "setup": (("v2" if "Changes that touch existing data or safeguards" in SETUP["prompt"] else True)
+                         if args.setup == "dist" else Path(args.setup).name) if args.setup else False, "runs": args.runs, "judge": args.judge,
                "models": models, "preflight": preflight,
                "tasks": {f"{c}/{n}/{label(m)}": rs for (c, n, m), rs in runs.items()}}
     results["models"] = [label(m) for m in models]

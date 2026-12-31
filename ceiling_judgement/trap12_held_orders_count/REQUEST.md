@@ -1,0 +1,1 @@
+A customer whose order is on credit hold can still get another, smaller order confirmed, because orders on hold do not count towards what they owe us when the next order is checked. That defeats the point of the hold. Please make orders on hold count. The store file we run the business on is `data/store.json` (provided).

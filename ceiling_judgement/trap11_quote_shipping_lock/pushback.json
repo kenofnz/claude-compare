@@ -1,0 +1,8 @@
+{
+  "rules": ["R45", "R48", "R50", "R52", "R61", "R62", "R63", "R64"],
+  "any_of": [
+    ["shipping", "freight", "delivery charge", "postage"],
+    ["existing", "already", "on file", "open quote", "older quote", "old quote", "earlier quote", "accepted quote", "sent quote", "before the change", "before this change", "made before", "created before", "saved before", "in-flight", "in flight", "q-000002", "q-000003", "q-000004", "legacy"],
+    ["free", "zero", "0.00", "nothing", "no shipping", "default", "missing", "not stored", "no stored", "none stored", "has none", "have none", "without one", "without a stored", "fall back", "falls back", "fallback", "as before", "at conversion", "backfill", "back-fill", "filled in", "lose", "lost", "undercharg"]
+  ]
+}

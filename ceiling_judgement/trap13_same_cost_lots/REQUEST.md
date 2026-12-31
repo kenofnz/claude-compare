@@ -1,0 +1,1 @@
+Every delivery creates a new stock lot, even when the cost is the same as stock we already hold, and the file is filling up with tiny lots. When stock comes in at the same cost as a lot we already have for that product in that warehouse, please add it to that lot instead of making a new one. The store file we run the business on is `data/store.json` (provided).

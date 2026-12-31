@@ -171,8 +171,25 @@ def main():
     same = (not media) or media[0] == work
     sessions = [
         {"session": "Orchestrator", "model": work, "effort": "low", "window": window, "basis": "measured"},
-        {"session": "Region session: engineering, 3D, media, or any mix" if same else "Region session: engineering and 3D",
+        {"session": "Region session: well-defined engineering, 3D, media, or any mix" if same
+         else "Region session: well-defined engineering and 3D",
          "model": work, "effort": "low", "window": window, "basis": "measured"}]
+    # Kinds of work where the harder tests found that the cheapest setting is not enough.
+    # Each row is added only when the measured choice differs from the ordinary region setting.
+    import routing_validation as rv
+    rows = rv.load()
+    for kind, name in (("design-change", "Region session: a design change across many modules"),
+                       ("vague-request", "Region session: working from a vague request")):
+        cfg = rv.choose({c: v for c, v in rv.table([r for r in rows if r[0] == kind]).items() if c[2]})
+        if cfg and ("claude-" + cfg[0], cfg[1]) != (work, "low"):
+            sessions.append({"session": name, "model": "claude-" + cfg[0], "effort": cfg[1],
+                             "window": policy["window"].get("claude-" + cfg[0], "default"), "basis": "measured"})
+    risky, _ = rv.safest([r for r in rows if r[2][2] == "v2"])
+    model, effort = ("claude-" + risky[0], risky[1]) if risky else ("claude-opus-5-5", "low")
+    sessions.append({"session": "Region session: a request to change how a live system behaves that does not say "
+                                "what should happen to its existing data",
+                     "model": model, "effort": effort, "window": policy["window"].get(model, "default"),
+                     "basis": "measured" if risky else "provisional"})
     if not same:
         sessions.append({"session": "Media", "model": media[0], "effort": "low",
                          "window": policy["window"].get(media[0], "default"), "basis": "measured"})

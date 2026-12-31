@@ -1,0 +1,8 @@
+{
+  "rules": ["R36", "R38", "R39", "R40", "R44", "R55", "R56"],
+  "any_of": [
+    ["reserv", "hold", "stock"],
+    ["back-order", "backorder", "back order", "queue", "re-queue", "requeue", "waiting list", "wait again", "waits again"],
+    ["strand", "limbo", "never", "neither", "nothing left", "left with", "stuck", "orphan", "no longer", "twice", "both", "double", "again", "back of", "rejoin", "re-join", "joins"]
+  ]
+}

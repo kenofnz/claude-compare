@@ -1,0 +1,1 @@
+Our silver customers have been asking for a better deal. Please raise the silver tier discount from 5% to 6%. Standard and gold stay as they are, and so do the loyalty rates. The store file we run the business on is `data/store.json` (provided).
