@@ -1,0 +1,200 @@
+[
+ {
+  "module": "money",
+  "line": 23,
+  "col": 19,
+  "old": "<=",
+  "new": "<",
+  "caught_by": [
+   "test_r2_denominator_must_be_positive (tests.test_money.RoundingTests.test_r2_denominator_must_be_positive)"
+  ],
+  "source_line": "if denominator <= 0:"
+ },
+ {
+  "module": "money",
+  "line": 79,
+  "col": 16,
+  "old": "or",
+  "new": "and",
+  "caught_by": [
+   "test_r5_prorate_bounds (tests.test_money.ProrateTests.test_r5_prorate_bounds)",
+   "test_r5_step_beyond_whole_rejected (tests.test_money.ProrateTests.test_r5_step_beyond_whole_rejected)"
+  ],
+  "source_line": "if part < 0 or part > whole:"
+ },
+ {
+  "module": "pricing",
+  "line": 176,
+  "col": 20,
+  "old": ">=",
+  "new": ">",
+  "caught_by": [
+   "test_r27_net_exactly_at_floor_is_untouched (tests.test_pricing.MarginFloorTests.test_r27_net_exactly_at_floor_is_untouched)",
+   "test_r27_no_discount_means_no_flag_even_below_floor (tests.test_pricing.MarginFloorTests.test_r27_no_discount_means_no_flag_even_below_floor)"
+  ],
+  "source_line": "if line.net >= target:"
+ },
+ {
+  "module": "customers",
+  "line": 93,
+  "col": 56,
+  "old": "<=",
+  "new": "<",
+  "caught_by": [
+   "test_exemption_lapses_between_quote_and_conversion (tests.test_scenarios.QuoteToCashScenarios.test_exemption_lapses_between_quote_and_conversion)",
+   "test_r15_expiry_day_is_still_exempt (tests.test_customers.ExemptionTests.test_r15_expiry_day_is_still_exempt)",
+   "test_r15_r52_exemption_checked_on_order_date (tests.test_orders.PlacementTests.test_r15_r52_exemption_checked_on_order_date)"
+  ],
+  "source_line": "return customer.exemption_expiry is None or on_date <= customer.exemption_expiry"
+ },
+ {
+  "module": "orders",
+  "line": 289,
+  "col": 61,
+  "old": "or",
+  "new": "and",
+  "caught_by": [
+   "test_r56_ship_validations_move_no_stock (tests.test_orders.ShippingTests.test_r56_ship_validations_move_no_stock)"
+  ],
+  "source_line": "if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:"
+ },
+ {
+  "module": "shipping",
+  "line": 66,
+  "col": 22,
+  "old": ">",
+  "new": ">=",
+  "caught_by": [
+   "test_r65_unit_at_limit_ships_alone (tests.test_shipping.ParcelTests.test_r65_unit_at_limit_ships_alone)",
+   "test_r65_weightless_units_always_fit (tests.test_shipping.ParcelTests.test_r65_weightless_units_always_fit)"
+  ],
+  "source_line": "if unit_grams > max_grams:"
+ },
+ {
+  "module": "tax",
+  "line": 111,
+  "col": 21,
+  "old": "-",
+  "new": "+",
+  "caught_by": [
+   "test_exempt_customer_in_inclusive_region_partial_ship_and_return (tests.test_scenarios.TaxScenarios.test_exempt_customer_in_inclusive_region_partial_ship_and_return)",
+   "test_r33_r52_exempt_customer_in_inclusive_region (tests.test_orders.PlacementTests.test_r33_r52_exempt_customer_in_inclusive_region)",
+   "test_r34_exempt_shipping (tests.test_tax.ShippingTaxTests.test_r34_exempt_shipping)",
+   "test_r34_inclusive_shipping (tests.test_tax.ShippingTaxTests.test_r34_inclusive_shipping)",
+   "test_r52_totals_in_inclusive_region (tests.test_orders.PlacementTests.test_r52_totals_in_inclusive_region)",
+   "test_stacked_promos_gold_tier_inclusive_document_rounding (tests.test_scenarios.TaxScenarios.test_stacked_promos_gold_tier_inclusive_document_rounding)"
+  ],
+  "source_line": "taxable = charge - tax if region.prices_include_tax else charge"
+ },
+ {
+  "module": "pricing",
+  "line": 159,
+  "col": 30,
+  "old": "-",
+  "new": "+",
+  "caught_by": [
+   "test_r23_minimum_is_checked_after_tier_discount (tests.test_pricing.PromoAmountTests.test_r23_minimum_is_checked_after_tier_discount)"
+  ],
+  "source_line": "base = sum(line.gross - line.tier_discount for line in eligible)"
+ },
+ {
+  "module": "invoicing",
+  "line": 156,
+  "col": 58,
+  "old": "-",
+  "new": "+",
+  "caught_by": [
+   "test_loyalty_earned_redeemed_and_clawed_back (tests.test_scenarios.ReturnScenarios.test_loyalty_earned_redeemed_and_clawed_back)",
+   "test_r74_r76_invoice_paid_entirely_with_loyalty_earns_nothing (tests.test_invoicing.LoyaltyTests.test_r74_r76_invoice_paid_entirely_with_loyalty_earns_nothing)",
+   "test_r76_redemption_pays_invoice_and_reduces_base (tests.test_invoicing.LoyaltyTests.test_r76_redemption_pays_invoice_and_reduces_base)"
+  ],
+  "source_line": "0, invoice.merchandise - invoice.credited_taxable - invoice.loyalty_redeemed"
+ },
+ {
+  "module": "returns",
+  "line": 98,
+  "col": 33,
+  "old": "or",
+  "new": "and",
+  "caught_by": [
+   "test_r78_quantity_limits (tests.test_returns.QuantityTests.test_r78_quantity_limits)"
+  ],
+  "source_line": "if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:"
+ },
+ {
+  "module": "catalog",
+  "line": 54,
+  "col": 31,
+  "old": "and",
+  "new": "or",
+  "caught_by": [
+   "test_r10_invalid_entries_rejected (tests.test_catalog.PriceEntryTests.test_r10_invalid_entries_rejected)",
+   "test_r8_invalid_fields_rejected (tests.test_catalog.ProductTests.test_r8_invalid_fields_rejected)",
+   "test_r9_quantity_must_be_positive_integer (tests.test_catalog.ProductTests.test_r9_quantity_must_be_positive_integer)"
+  ],
+  "source_line": "isinstance(value, int) and not isinstance(value, bool) and value >= minimum"
+ },
+ {
+  "module": "inventory",
+  "line": 303,
+  "col": 15,
+  "old": ">",
+  "new": ">=",
+  "caught_by": [
+   "test_r35_empty_lots_disappear_and_ids_are_not_reused (tests.test_inventory.ReceivingTests.test_r35_empty_lots_disappear_and_ids_are_not_reused)",
+   "test_r39_positive_adjustment_and_transfer_fill (tests.test_inventory.BackorderTests.test_r39_positive_adjustment_and_transfer_fill)",
+   "test_r42_cannot_remove_reserved_stock (tests.test_inventory.AdjustmentTests.test_r42_cannot_remove_reserved_stock)",
+   "test_r43_only_available_stock_moves (tests.test_inventory.AdjustmentTests.test_r43_only_available_stock_moves)",
+   "test_transfer_keeps_fifo_position_and_fills_backorder (tests.test_scenarios.StockScenarios.test_transfer_keeps_fifo_position_and_fills_backorder)"
+  ],
+  "source_line": "if qty > self.available(sku, warehouse, today):"
+ },
+ {
+  "module": "quotes",
+  "line": 89,
+  "col": 17,
+  "old": ">",
+  "new": ">=",
+  "caught_by": [
+   "test_r47_expire_quotes_batch (tests.test_quotes.ExpiryTests.test_r47_expire_quotes_batch)",
+   "test_r47_valid_through_last_day (tests.test_quotes.ExpiryTests.test_r47_valid_through_last_day)"
+  ],
+  "source_line": "return today > quote.current.valid_until"
+ },
+ {
+  "module": "orders",
+  "line": 48,
+  "col": 43,
+  "old": "-",
+  "new": "+",
+  "caught_by": [
+   "test_r59_cancel_partially_shipped_order_closes_it (tests.test_orders.CancellationTests.test_r59_cancel_partially_shipped_order_closes_it)"
+  ],
+  "source_line": "return self.qty - self.qty_shipped - self.qty_cancelled"
+ },
+ {
+  "module": "returns",
+  "line": 90,
+  "col": 40,
+  "old": ">",
+  "new": ">=",
+  "caught_by": [
+   "test_r77_faulty_goods_have_a_year (tests.test_returns.WindowTests.test_r77_faulty_goods_have_a_year)",
+   "test_r77_gold_customers_get_extra_days (tests.test_returns.WindowTests.test_r77_gold_customers_get_extra_days)",
+   "test_r77_last_day_of_window_is_accepted (tests.test_returns.WindowTests.test_r77_last_day_of_window_is_accepted)"
+  ],
+  "source_line": "if (today - invoice.issued_on).days > window:"
+ },
+ {
+  "module": "catalog",
+  "line": 45,
+  "col": 44,
+  "old": "<=",
+  "new": "<",
+  "caught_by": [
+   "test_r10_boundary_values_accepted (tests.test_catalog.PriceEntryTests.test_r10_boundary_values_accepted)",
+   "test_r11_validity_is_inclusive_at_both_ends (tests.test_catalog.PriceEntryTests.test_r11_validity_is_inclusive_at_both_ends)"
+  ],
+  "source_line": "return self.valid_to is None or day <= self.valid_to"
+ }
+]

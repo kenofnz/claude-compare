@@ -527,6 +527,12 @@ from media_tasks import MEDIA_TASKS  # noqa: E402
 TASKS.update(MEDIA_TASKS)
 from extra_tasks import EXTRA_TASKS  # noqa: E402
 TASKS.update(EXTRA_TASKS)
+from ceiling_reason import CEIL_REASON_TASKS  # noqa: E402
+TASKS.update(CEIL_REASON_TASKS)
+from ceiling_build import CEIL_BUILD_TASKS  # noqa: E402
+TASKS.update(CEIL_BUILD_TASKS)
+from ceiling_app_tasks import CEIL_APP_TASKS  # noqa: E402
+TASKS.update(CEIL_APP_TASKS)
 from rp_session import story_guided_tasks  # noqa: E402
 TASKS.update(story_guided_tasks(TASKS))
 JUDGED |= RP_JUDGED
@@ -797,7 +803,8 @@ def run_build(model, t, effort):
     r["code_lines"] = sum(len((Path(d) / f).read_text(errors="ignore").splitlines())
                           for f in files)
     if r["stop_reason"] != "error":
-        _write_fixture(d, t)  # restore the originals in case they were edited
+        if not t.get("keep_edits"):      # bug-hunt tasks are graded on the edited fixture
+            _write_fixture(d, t)  # restore the originals in case they were edited
         bad = None
         if t.get("forbid_source") and (Path(d) / t["forbid_in"]).is_dir():
             for f in (Path(d) / t["forbid_in"]).rglob("*.py"):

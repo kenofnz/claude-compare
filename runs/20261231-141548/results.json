@@ -1,0 +1,408 @@
+{
+  "effort": "medium",
+  "runs": 3,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 1534,
+      "output_tokens": 4,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00022778000000000002,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 5.52,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00022778000000000002
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "input_tokens": 1509,
+      "output_tokens": 4,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0037074,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "seconds": 5.67,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 14,
+          "cost_usd": 0.00012780000000000002
+        },
+        "claude-opus-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.0035796
+        }
+      }
+    }
+  },
+  "tasks": {
+    "ceil_app/bughunt_8/claude-opus-5-5": [
+      {
+        "input_tokens": 336445,
+        "output_tokens": 3319,
+        "thinking_tokens": 654,
+        "web_searches": 0,
+        "turns": 9,
+        "cost_usd": 0.5479556,
+        "text": "Files created: none\n\nI fixed all eight defects. Each was a one-token change, and nothing else was touched.\n\n| # | File:line | Was | Now | Rule broken |\n|---|---|---|---|---|\n| 1 | `workshop/money.py:23` | `denominator < 0` | `denominator <= 0` | **R2**: `d` must be positive. Before the fix, `d = 0` crashed with `ZeroDivisionError` instead of raising `MoneyError`. |\n| 2 | `workshop/money.py:79` | `part < 0 and part > whole` | `part < 0 or part > whole` | **R5**: `prorate` needs `0 <= part <= whole`. The old check could never be true, so it never raised. |\n| 3 | `workshop/customers.py:93` | `on_date < exemption_expiry` | `on_date <= exemption_expiry` | **R15**: a customer is still tax exempt on the expiry date itself. |\n| 4 | `workshop/pricing.py:159` | `line.gross + line.tier_discount` | `line.gross - line.tier_discount` | **R23**: a promo's `min_subtotal` is checked against the subtotal *after* the tier discount. The code added the discount instead of subtracting it. |\n| 5 | `workshop/pricing.py:176` | `if line.net > target: continue` | `if line.net >= target: continue` | **R27**: a net exactly at the floor is left alone. Before, such lines were wrongly marked `floor_applied`. |\n| 6 | `workshop/tax.py:111` | `taxable = charge + tax` | `taxable = charge - tax` | **R32/R34**: with tax-inclusive prices, shipping `taxable = amount - contained tax`. |\n| 7 | `workshop/shipping.py:66` | `unit_grams >= max_grams` | `unit_grams > max_grams` | **R65**: a parcel may be filled exactly to the limit. Only a unit *heavier* than the limit should raise `ShippingError`. |\n| 8 | `workshop/orders.py:289` | `... not isinstance(qty, int) and qty <= 0` | `... not isinstance(qty, int) or qty <= 0` | **R56**: each shipped quantity must be a positive integer. Zero or negative quantities were let through. |\n\nSince the test suite is gone, my only check was a short run of three of the fixes: a 20,000 g unit now ships in a 20,000 g parcel, and `round_half_up(1, 0)` and `prorate(10, 5, 4)` now raise `MoneyError`. The other five fixes haven't been run. I read through the rest of the code (inventory, invoicing, returns, quotes, reports) against the rules and found nothing else wrong.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 64.63,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 158,
+            "cost_usd": 0.0002254
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 3319,
+            "cost_usd": 0.5477302000000001
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-03gc8dsc",
+        "passed": true,
+        "note": "PASSED 9/9"
+      },
+      {
+        "input_tokens": 418430,
+        "output_tokens": 3856,
+        "thinking_tokens": 715,
+        "web_searches": 0,
+        "turns": 10,
+        "cost_usd": 0.6843677000000001,
+        "text": "Files created: none\n\nI found and fixed all eight defects. Each fix is a one-token change to a comparison, sign or boolean operator, and nothing outside `workshop/` was touched.\n\n| # | File:line | Was \u2192 Now | Rule broken |\n|---|---|---|---|\n| 1 | `workshop/money.py:23` | `denominator < 0` \u2192 `denominator <= 0` | **R2**: `d` must be positive. With `d = 0` it crashed with `ZeroDivisionError` instead of raising `MoneyError`. |\n| 2 | `workshop/money.py:79` | `part < 0 and part > whole` \u2192 `part < 0 or part > whole` | **R5**: `prorate` must require `0 <= part <= whole`. With `and`, the check could never fail. |\n| 3 | `workshop/customers.py:93` | `on_date < exemption_expiry` \u2192 `on_date <= exemption_expiry` | **R15**: the expiry date itself is still tax exempt. |\n| 4 | `workshop/pricing.py:159` | `line.gross + line.tier_discount` \u2192 `line.gross - line.tier_discount` | **R23**: a promo's `min_subtotal` is compared with the subtotal *after* the tier discount. |\n| 5 | `workshop/pricing.py:176` | `if line.net > target: continue` \u2192 `if line.net >= target: continue` | **R27**: a net exactly at the floor is left alone. It was being flagged `floor_applied`. |\n| 6 | `workshop/tax.py:111` | `taxable = charge + tax` \u2192 `taxable = charge - tax` (inclusive regions) | **R32/R34**: in an inclusive region, shipping `taxable = amount \u2212 contained tax`. |\n| 7 | `workshop/shipping.py:66` | `unit_grams >= max_grams` \u2192 `unit_grams > max_grams` | **R65**: only a unit *heavier* than the limit raises `ShippingError`; a parcel may be filled exactly to the limit. |\n| 8 | `workshop/orders.py:289` | `not isinstance(qty, int) and qty <= 0` \u2192 `... or qty <= 0` | **R56**: each shipped quantity must be a positive integer, otherwise `ValidationError`. Zero, negative and non-integer quantities were slipping through. |\n\nI checked the other modules (`catalog`, `inventory`, `quotes`, `invoicing`, `returns`, `reports`, `audit`, `store`, `config`) against their rules and found nothing else wrong.\n\nThere are no tests to run, so I checked the fixes in two ways:\n- **Targeted checks:** `round_half_up(1, 0)` and `prorate(10, 11, 10)` now raise `MoneyError`, and two 20000 g units are packed into two parcels instead of raising an error.\n- **One end-to-end run:** an order through ship, invoice, payment and a faulty return, in a region where prices include tax, ran cleanly. Shipping of 900 now splits into 750 taxable plus 150 tax.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 75.15,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 45,
+            "cost_usd": 0.0003239
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 3856,
+            "cost_usd": 0.6840438000000001
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-lknu0953",
+        "passed": true,
+        "note": "PASSED 9/9"
+      },
+      {
+        "input_tokens": 488013,
+        "output_tokens": 5193,
+        "thinking_tokens": 1013,
+        "web_searches": 0,
+        "turns": 22,
+        "cost_usd": 0.7047498,
+        "text": "Files created: none\n\nI found and fixed all eight defects. Each fix is a one-token change under `workshop/`, and the documents are untouched. The package still imports, and I checked a few of the fixes by hand. There's no test suite left to run, so the original tests are still the real check.\n\n| # | File:line | Was | Now | Rule broken |\n|---|---|---|---|---|\n| 1 | `workshop/money.py:23` | `denominator < 0` | `denominator <= 0` | **R2**: `d` must be positive. `d = 0` raised `ZeroDivisionError` instead of `MoneyError`. |\n| 2 | `workshop/money.py:79` | `part < 0 and part > whole` | `part < 0 or part > whole` | **R5**: `prorate` needs `0 <= part <= whole`. With `and`, the check could never fail. |\n| 3 | `workshop/tax.py:111` | `charge + tax` | `charge - tax` | **R32/R34**: when prices include tax, shipping `taxable = amount - contained tax`. The tax was being added instead of removed. |\n| 4 | `workshop/customers.py:93` | `on_date < exemption_expiry` | `on_date <= exemption_expiry` | **R15**: the expiry date itself is still exempt. |\n| 5 | `workshop/pricing.py:159` | `line.gross + line.tier_discount` | `line.gross - line.tier_discount` | **R23**: a promo's `min_subtotal` is compared with the eligible subtotal *after* the tier discount. |\n| 6 | `workshop/pricing.py:176` | `if line.net > target: continue` | `if line.net >= target: continue` | **R27**: a net exactly at the floor is left alone and not flagged `floor_applied`. |\n| 7 | `workshop/shipping.py:66` | `unit_grams >= max_grams` | `unit_grams > max_grams` | **R65**: a parcel may be filled exactly to the limit, and only a unit *heavier* than the limit raises `ShippingError`. |\n| 8 | `workshop/orders.py:289` | `not isinstance(qty, int) and qty <= 0` | `not isinstance(qty, int) or qty <= 0` | **R56**: each shipped quantity must be a positive integer. Zero or negative quantities were getting through. |",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 80.51,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 229,
+            "cost_usd": 0.0004156
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 5193,
+            "cost_usd": 0.7043342
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-63yvvbiq",
+        "passed": true,
+        "note": "PASSED 9/9"
+      }
+    ],
+    "ceil_app/bughunt_8/claude-haiku-5-5": [
+      {
+        "input_tokens": 1344344,
+        "output_tokens": 32092,
+        "thinking_tokens": 23248,
+        "web_searches": 0,
+        "turns": 31,
+        "cost_usd": 0.11271440000000002,
+        "text": "Files created: none\n\nI found and fixed the eight defects. Each change is one line, and a diff against a backup copy shows only these edits. I did not touch the docs. The package still compiles, and an end-to-end CLI run (init \u2192 order \u2192 ship \u2192 report \u2192 audit) completes with a verified audit chain. I did not have the original test suite, so the \"no existing behaviour changed\" check rests on the diff and the rules rather than on running those tests.\n\n| # | File | Line | Rule | Change |\n|---|------|------|------|--------|\n| 1 | `workshop/money.py` | 23 | R2 | `if denominator < 0` \u2192 `if denominator <= 0`. A zero denominator raised `ZeroDivisionError` instead of `MoneyError`. |\n| 2 | `workshop/money.py` | 79 | R5 | `if part < 0 and part > whole` \u2192 `if part < 0 or part > whole`. The `and` could never be true, so out-of-range parts were accepted. |\n| 3 | `workshop/customers.py` | 93 | R15 | `on_date < exemption_expiry` \u2192 `on_date <= exemption_expiry`. The expiry date itself must still be exempt. |\n| 4 | `workshop/pricing.py` | 159 | R23 | `line.gross + line.tier_discount` \u2192 `line.gross - line.tier_discount`. The minimum-subtotal check must use the subtotal after tier discount. |\n| 5 | `workshop/pricing.py` | 176 | R27 | `if line.net > target` \u2192 `if line.net >= target`. A net exactly at the floor must be left alone and not flagged `floor_applied`. |\n| 6 | `workshop/tax.py` | 111 | R32, R34 | `taxable = charge + tax` \u2192 `taxable = charge - tax` for inclusive regions. Shipping now removes the contained tax, as `tax_lines` already does. |\n| 7 | `workshop/shipping.py` | 66 | R65 | `if unit_grams >= max_grams` \u2192 `if unit_grams > max_grams`. A unit that exactly fills a parcel is allowed. |\n| 8 | `workshop/orders.py` | 289 | R56 | `isinstance(qty, bool) or not isinstance(qty, int) and qty <= 0` \u2192 `... or not isinstance(qty, int) or qty <= 0`. Zero and negative quantities passed validation and could fail mid-shipment, after stock had moved. |",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 186.68,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 32319,
+            "cost_usd": 0.11271440000000002
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-58iel_2_",
+        "passed": true,
+        "note": "PASSED 9/9"
+      },
+      {
+        "input_tokens": 1377363,
+        "output_tokens": 34197,
+        "thinking_tokens": 24539,
+        "web_searches": 0,
+        "turns": 32,
+        "cost_usd": 0.11467362,
+        "text": "Files created: none\n\nI found and fixed eight defects, one in each of the eight files below. Each change is a single line. The lost test suite isn't available, so I couldn't run it; instead I checked each fix against the rule text and ran a CLI scenario that covers the changed paths.\n\n| # | File | Line | Rule | Change |\n|---|------|------|------|--------|\n| 1 | `workshop/money.py` | 23 | R2 | `if denominator < 0` \u2192 `if denominator <= 0`. A zero denominator raised `ZeroDivisionError` instead of `MoneyError`. |\n| 2 | `workshop/money.py` | 79 | R5 | `if part < 0 and part > whole` \u2192 `if part < 0 or part > whole`. Out-of-range parts were accepted. |\n| 3 | `workshop/tax.py` | 111 | R32, R34 | `taxable = charge + tax` \u2192 `charge - tax` for inclusive regions. A 12000 gross was taxed as 14000 taxable. |\n| 4 | `workshop/pricing.py` | 159 | R23 | `line.gross + line.tier_discount` \u2192 `line.gross - line.tier_discount`. The minimum-subtotal check used the wrong base. |\n| 5 | `workshop/pricing.py` | 176 | R27 | `if line.net > target` \u2192 `>=`. A net exactly at the floor was flagged `floor_applied`. |\n| 6 | `workshop/customers.py` | 93 | R15 | `on_date < exemption_expiry` \u2192 `<=`. The expiry date itself was not exempt. |\n| 7 | `workshop/shipping.py` | 66 | R65 | `if unit_grams >= max_grams` \u2192 `>`. A unit exactly at the parcel limit was rejected. |\n| 8 | `workshop/orders.py` | 289 | R56 | `A or not B and C` \u2192 `A or not B or C`. The `and` bound first, so zero and negative shipment quantities passed the check and failed later in `consume`, after stock had already moved. |\n\nThe CLI scenario ran cleanly. A zero-quantity order and a zero-quantity shipment were both rejected with exit 2 and an error message. A valid shipment went through, and the sales report matched hand calculations of the inclusive tax split.\n\nI left two things alone because the rules don't settle them:\n- `ship_available` includes inactive warehouses.\n- `ship()` counts reservations that have expired but not yet been purged.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 200.33,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 34217,
+            "cost_usd": 0.11467362
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-gdkvxnol",
+        "passed": true,
+        "note": "PASSED 9/9"
+      },
+      {
+        "input_tokens": 2444822,
+        "output_tokens": 40017,
+        "thinking_tokens": 26596,
+        "web_searches": 0,
+        "turns": 46,
+        "cost_usd": 0.18386694999999997,
+        "text": "Files created: none\n\nI found and fixed the eight defects. Each was a one-line change under `workshop/`, and I did not touch the docs.\n\n| # | File | Line | Rule | Change |\n|---|------|------|------|--------|\n| 1 | `money.py` | 23 | R2 | `if denominator < 0` \u2192 `if denominator <= 0`. A zero denominator raised `ZeroDivisionError` instead of `MoneyError`. |\n| 2 | `money.py` | 79 | R5 | `if part < 0 and part > whole` \u2192 `if part < 0 or part > whole`. The range check could never fire. |\n| 3 | `customers.py` | 93 | R15 | `on_date < exemption_expiry` \u2192 `on_date <= exemption_expiry`. The expiry day itself is still exempt. |\n| 4 | `pricing.py` | 159 | R23 | `line.gross + line.tier_discount` \u2192 `line.gross - line.tier_discount`. The minimum-subtotal check must use the subtotal after tier discount. |\n| 5 | `pricing.py` | 176 | R27 | `if line.net > target` \u2192 `if line.net >= target`. A net exactly at the floor is left alone and not flagged `floor_applied`. |\n| 6 | `tax.py` | 111 | R32/R34 | `taxable = charge + tax` \u2192 `charge - tax` for inclusive regions. Shipping taxable is the charge net of its contained tax. |\n| 7 | `orders.py` | 289 | R56 | `isinstance(qty, bool) or not isinstance(qty, int) and qty <= 0` \u2192 `\u2026 or not isinstance(qty, int) or qty <= 0`. Precedence let zero and negative quantities through. |\n| 8 | `shipping.py` | 66 | R65 | `if unit_grams >= max_grams` \u2192 `if unit_grams > max_grams`. A unit that exactly fills a parcel is allowed; only heavier units raise. |\n\n**Verification:** there is no test suite in the directory, so I checked each fix with scratch scripts outside the project. I ran the same checks against a copy of the original code, and each one failed there. The `orders.py` case was the most serious: the original shipped a zero-quantity line only after it had already moved stock (on hand 10\u21929, reserved 3\u21922) before failing. The diff against the original snapshot contains only these eight lines.\n\n**Not changed:** `returns.py` lines 131\u2013135 increment `invoice.shipping_refund_units` before `issue_credit_note`, which can still raise. If it does, the counter has already moved, which breaks the spec's rule that a failed operation changes no state. It doesn't match one of the eight defects, so I left it alone. Moving the increment after the credit note would fix it if you want that done too.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 245.36,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 40214,
+            "cost_usd": 0.18386694999999997
+          }
+        },
+        "code_lines": 0,
+        "k": 9,
+        "n": 9,
+        "build_dir": "<tmp>/build-8idttyx_",
+        "passed": true,
+        "note": "PASSED 9/9"
+      }
+    ],
+    "ceil_app/bughunt_16/claude-haiku-5-5": [
+      {
+        "input_tokens": 1838650,
+        "output_tokens": 40503,
+        "thinking_tokens": 25400,
+        "web_searches": 0,
+        "turns": 50,
+        "cost_usd": 0.15061143999999999,
+        "text": "Files created: none\n\nI found and fixed 16 defects, plus one smaller rule violation I also corrected. All edits are under `workshop/`; the documents are untouched. The original test suite is gone, so I checked the fixes with a CLI smoke run and direct spot checks. Those confirmed the affected functions now behave as the rules require, and the smoke scenario gives the expected totals. I have not run the original tests.\n\nLine numbers are from the code as it was before my edits.\n\n| # | File:line | Change | Rule |\n|---|---|---|---|\n| 1 | `money.py:23` | `round_half_up` rejected only negative denominators; zero gave a `ZeroDivisionError` instead of `MoneyError`. Now `<= 0`. | R2 |\n| 2 | `money.py:79` | `prorate` used `part < 0 and part > whole`, so out-of-range values passed. Now `or`. | R5 |\n| 3 | `catalog.py:45` | `PriceEntry.effective_on` used `day < valid_to`, excluding the end date. Now `<=`. | R11 |\n| 4 | `catalog.py:54` | `_is_count` was `isinstance(int) or (not bool and >= min)`, so every int passed, including `0` and negatives. Now `int and not bool and >= min`. | R8, R9, R10 |\n| 5 | `customers.py:93` | Tax exemption used `on_date < exemption_expiry`, so the expiry day was not exempt. Now `<=`. | R15 |\n| 6 | `pricing.py:159` | Promo `min_subtotal` was checked against `gross + tier_discount`. Now `gross - tier_discount`. | R23 |\n| 7 | `pricing.py:176` | Margin floor treated a net exactly at the floor as needing change and flagged it. Now `>=`, so it is left alone. | R27 |\n| 8 | `tax.py:111` | Inclusive shipping taxable was `charge + tax`. Now `charge - tax`. | R32, R34 |\n| 9 | `inventory.py:303` | `remove_available` rejected a removal equal to the available quantity. Now `qty > available`. | R42, R43 |\n| 10 | `orders.py:48` | `OrderLine.open_qty` added `qty_cancelled`. Now subtracts it. | R57 |\n| 11 | `orders.py:289` | Ship quantity check `bool or (not int and <= 0)` let `0` and negatives through to `consume` after earlier lines had moved stock. Now `bool or not int or <= 0`. | R56 |\n| 12 | `shipping.py:66` | A unit exactly equal to the parcel limit raised `ShippingError`. Now `>`. | R65 |\n| 13 | `invoicing.py:156` | Loyalty base added the redeemed amount. Now subtracts it. | R74 |\n| 14 | `returns.py:90` | Return window rejected the last allowed day (`>=`). Now `>`. | R77 |\n| 15 | `returns.py:98` | Return quantity check `(bool and not int) or <= 0` let `True` through. Now `bool or not int or <= 0`. | R78 |\n| 16 | `quotes.py:89` | `is_expired` treated the `valid_until` day as expired (`>=`). Now `>`. | R47 |\n| 17 | `returns.py:135` (now after the `issue_credit_note` call) | `shipping_refund_units` was incremented before the credit note was issued, so a rejected credit note still changed state. The increment now runs only after success. | Error convention (no state change on error), R81 |\n\nItem 17 is a smaller fix to the error convention rather than a wrong formula, so treat it as a lower-confidence change.\n\nI left two things alone because the rules are ambiguous or conflict with each other:\n- **`orders.ship` / `ship_available`** count reservations without checking the date, so an expired but unpurged reservation can still be shipped. R36 and R44 only say expired reservations stop counting against availability.\n- **Quote expiry on error:** R47 says the expired status is kept when `send`, `accept` or `convert` raises. R90 says a business error leaves the file unchanged. The CLI follows R90, so the expired status is not saved when the command fails.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 240.48,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 40525,
+            "cost_usd": 0.15061143999999999
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-t_xrdk0b",
+        "passed": true,
+        "note": "PASSED 17/17"
+      },
+      {
+        "input_tokens": 2552389,
+        "output_tokens": 41874,
+        "thinking_tokens": 28332,
+        "web_searches": 0,
+        "turns": 49,
+        "cost_usd": 0.20617832000000005,
+        "text": "Files created: none\n\nI found and fixed 16 rule violations, plus one state-ordering issue in returns. Every change is under `workshop/`, and the documents are untouched. The original test suite isn't available here, so I couldn't run it. Instead I checked each fix against its rule with a targeted script (original code fails, fixed code passes) and ran an end-to-end CLI scenario on a scratch store. That scenario produced the expected totals, and a zero-quantity order is now rejected.\n\n## Changes\n\nLine numbers are from the original files.\n\n| # | File | Line | Rule | Change |\n|---|------|------|------|--------|\n| 1 | `money.py` | 23 | R2 | `denominator < 0` \u2192 `<= 0`. Zero raised `ZeroDivisionError` instead of `MoneyError`. |\n| 2 | `money.py` | 79 | R5 | `part < 0 and part > whole` \u2192 `or`. Out-of-range parts were accepted. |\n| 3 | `catalog.py` | 45 | R11 | `day < valid_to` \u2192 `<=`. The `valid_to` day was excluded. |\n| 4 | `catalog.py` | 54 | R8, R9, R10 | `_is_count` precedence bug: `A or B and C` \u2192 `A and B and C`. Negative weights, zero quantity steps, and zero or negative ordered quantities passed validation. |\n| 5 | `customers.py` | 93 | R15 | `on_date < exemption_expiry` \u2192 `<=`. The expiry day was not exempt. |\n| 6 | `pricing.py` | 159 | R23 | Promo `base` used `gross + tier_discount`; now `gross - tier_discount` (subtotal after tier discount, before promos). |\n| 7 | `pricing.py` | 176 | R27 | `if line.net > target` \u2192 `>=`. A net exactly at the floor was flagged `floor_applied`. |\n| 8 | `tax.py` | 111 | R33, R34 | Inclusive shipping taxable was `charge + tax`; now `charge - tax`, matching the line rule. |\n| 9 | `shipping.py` | 66 | R65 | `unit_grams >= max_grams` \u2192 `>`. A unit exactly at the parcel limit was wrongly rejected. |\n| 10 | `inventory.py` | 303 | R42, R43 | `qty >= available` \u2192 `>`. Removing all available stock was wrongly refused. |\n| 11 | `orders.py` | 48 | R57 | `open_qty` added `qty_cancelled`; now subtracts it. This also fixed `ship` status and cancellation. |\n| 12 | `orders.py` | 289 | R56 | Precedence: `bool or (not int and qty <= 0)` \u2192 `bool or not int or qty <= 0`. Zero quantities were accepted. |\n| 13 | `quotes.py` | 89 | R47 | `today >= valid_until` \u2192 `>`. A quote was expired on its last valid day. |\n| 14 | `invoicing.py` | 156 | R74 | Loyalty base added `loyalty_redeemed`; now subtracts it. |\n| 15 | `returns.py` | 90 | R77 | `days >= window` \u2192 `>`. Returns on the last day of the window were refused. |\n| 16 | `returns.py` | 98 | R78 | Same precedence bug as #12. Booleans and non-integers such as `1.5` were accepted as quantities. |\n| 17 | `returns.py` | 135 | RULES preamble (no state change on error); R81 | `invoice.shipping_refund_units` was incremented before `issue_credit_note`, which can raise. A failed return could corrupt later faulty-return refunds. The increment now runs after the credit note succeeds. |\n\n#17 isn't a formula error, so it's the least certain of the set. The fix only moves the increment.\n\n## Left alone\n\n- `ship` and `ship_available` count expired but unpurged reservations as \"reserved\". R56 doesn't say otherwise, so I didn't change it.\n\n## Stray file\n\nWhile testing I accidentally wrote `/private/tmp/placeholder.txt` (contents: `x`). The sandbox blocked me from deleting it. It's outside the project and harmless, but you can remove it with `rm /private/tmp/placeholder.txt`.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 244.3,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 41919,
+            "cost_usd": 0.20617832000000005
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-cjnxs_0y",
+        "passed": true,
+        "note": "PASSED 17/17"
+      },
+      {
+        "input_tokens": 1744982,
+        "output_tokens": 53133,
+        "thinking_tokens": 37112,
+        "web_searches": 0,
+        "turns": 45,
+        "cost_usd": 0.17242511,
+        "text": "Files created: none\n\nI found and fixed 16 places where the code breaks `docs/RULES.md`, plus one convention violation in `returns.py`. All edits are under `workshop/`. The docs are untouched. The original test suite isn't in the directory, so I checked the changes with targeted rule checks and an end-to-end CLI run (order, ship, invoice, pay, return, report, cancel), and all of them behaved as the rules say.\n\nLine numbers are from the original files.\n\n| File:line | Rule | Change |\n|---|---|---|\n| `money.py:23` | R2 | `denominator < 0` \u2192 `<= 0`. `round_half_up(x, 0)` raised `ZeroDivisionError` instead of `MoneyError`. |\n| `money.py:79` | R5 | `part < 0 and part > whole` \u2192 `or`. Negative `part` was accepted. |\n| `catalog.py:45` | R11 | `day < valid_to` \u2192 `<=`. The end of a price entry's validity is inclusive. |\n| `catalog.py:54` | R8, R9, R10 | `isinstance(v, int) or (not bool and v >= min)` \u2192 `isinstance(v, int) and not bool and v >= min`. Negative step, cost, price and quantity were accepted. |\n| `customers.py:93` | R15 | `on_date < exemption_expiry` \u2192 `<=`. The expiry date itself is still exempt. |\n| `pricing.py:159` | R23 | promo minimum base `gross + tier_discount` \u2192 `gross - tier_discount`. |\n| `pricing.py:176` | R27 | `net > target` \u2192 `net >= target`. A line exactly at the floor is left alone and not flagged. |\n| `tax.py:111` | R33, R34 | inclusive shipping `taxable = charge + tax` \u2192 `charge - tax`. This now matches the line calculation. |\n| `shipping.py:66` | R65 | `unit_grams >= max_grams` \u2192 `>`. A unit exactly equal to the parcel limit fits. |\n| `inventory.py:303` | R42, R43 | `qty >= available` \u2192 `>`. Removing exactly the available stock is allowed. |\n| `quotes.py:89` | R47 | `today >= valid_until` \u2192 `>`. A quote is valid through `valid_until`. |\n| `orders.py:48` | R57, R59 | `open_qty` used `+ qty_cancelled` \u2192 `- qty_cancelled`. This affected allocation, shipping status and cancellation. |\n| `orders.py:289` | R56 | `bool or (not int and qty <= 0)` \u2192 `bool or not int or qty <= 0`. Negative shipment quantities were accepted. |\n| `invoicing.py:156` | R74 | loyalty base `M - C + R` \u2192 `M - C - R`. |\n| `returns.py:90` | R77 | `days >= window` \u2192 `>`. A return on day `window` is accepted. |\n| `returns.py:98` | R78 | `bool and not int or qty <= 0` \u2192 `bool or not int or qty <= 0`. `True` was accepted as a quantity. |\n| `returns.py:135` | R81, plus the preamble rule that a raising operation changes no state | `shipping_refund_units` was incremented before `issue_credit_note`, which can raise. It now increments after the credit note succeeds, still only for faulty returns. This one is a convention fix and is unlikely to be reachable in practice. |\n\nTwo notes:\n- The `_is_count` fix also rejects `bool` for product fields like `quantity_step`. That matches the intent of the code, but it is a behaviour change for boolean inputs.\n- The `floor_applied` change (`pricing.py:176`) rests on R27's \"left alone\". If you read that as \"reduction only, flag still set\", revert that one line.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 280.78,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 53178,
+            "cost_usd": 0.17242511
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-5dirhtjb",
+        "passed": true,
+        "note": "PASSED 17/17"
+      }
+    ],
+    "ceil_app/bughunt_16/claude-opus-5-5": [
+      {
+        "input_tokens": 1047801,
+        "output_tokens": 8750,
+        "thinking_tokens": 2458,
+        "web_searches": 0,
+        "turns": 19,
+        "cost_usd": 1.0174330999999999,
+        "text": "Files created: none\n\nI found and fixed 16 defects across 11 files; the documents are untouched. Since the suite is lost, I checked the result with one end-to-end script I wrote (stock \u2192 order \u2192 ship \u2192 invoice \u2192 pay \u2192 return \u2192 close). Its order total, loyalty credit, refund and fee all matched hand calculations from RULES.md, and save/load and the audit check passed.\n\n| # | File:line | Was \u2192 Now | Rule broken |\n|---|---|---|---|\n| 1 | `money.py:23` | `denominator < 0` \u2192 `<= 0` | R2: `d` must be positive (a zero `d` should raise `MoneyError`) |\n| 2 | `money.py:79` | `part < 0 and part > whole` \u2192 `or` | R5: `0 <= part <= whole`, else `MoneyError` (the check could never trigger) |\n| 3 | `catalog.py:45` | `day < self.valid_to` \u2192 `<=` | R11: both ends of a price's validity are inclusive |\n| 4 | `catalog.py:54` | `isinstance(int) or not bool and >= min` \u2192 `isinstance(int) and not bool and >= min` | R8/R9/R10: quantity step, weight, volume, cost, order quantity, `min_qty` and unit price were not actually validated |\n| 5 | `customers.py:93` | `on_date < exemption_expiry` \u2192 `<=` | R15: the expiry date itself is still tax exempt |\n| 6 | `pricing.py:159` | `gross + tier_discount` \u2192 `gross - tier_discount` | R23: the promo minimum is compared with the subtotal *after* the tier discount |\n| 7 | `pricing.py:176` | `if line.net > target` \u2192 `>=` | R27: a net exactly at the floor is left alone, not flagged `floor_applied` |\n| 8 | `tax.py:111` | `charge + tax` \u2192 `charge - tax` (inclusive prices) | R32/R34: taxable shipping is the amount minus the tax it contains |\n| 9 | `shipping.py:66` | `unit_grams >= max_grams` \u2192 `>` | R65: only a unit *heavier* than the limit raises; one exactly at the limit fits |\n| 10 | `inventory.py:303` | `qty >= available` \u2192 `>` | R42/R43: you may remove or transfer exactly the available stock |\n| 11 | `quotes.py:89` | `today >= valid_until` \u2192 `>` | R47: a quote is valid through `valid_until` inclusive |\n| 12 | `orders.py:48` | `qty - qty_shipped + qty_cancelled` \u2192 `- qty_cancelled` | R57/R59: open quantity is `qty - qty_shipped - qty_cancelled` (affects allocation, shipped status and cancellation) |\n| 13 | `orders.py:289` | `not isinstance(qty, int) and qty <= 0` \u2192 `or` | R56: each shipped quantity must be a positive integer (zero or negative got through) |\n| 14 | `invoicing.py:156` | `+ loyalty_redeemed` \u2192 `- loyalty_redeemed` | R74: loyalty base is `M - C - R` |\n| 15 | `returns.py:90` | `days >= window` \u2192 `>` | R77: a return is accepted when `today - issue date <= window` |\n| 16 | `returns.py:98` | `isinstance(bool) and not isinstance(int) or ...` \u2192 `isinstance(bool) or not isinstance(int) or qty <= 0` | R78: a returned quantity must be a positive integer (bools and non-integers got through) |\n\nOne more issue I left alone because it isn't a wrong comparison or sign. In `returns.py:135`, `invoice.shipping_refund_units` is updated before `issue_credit_note` runs. That call can raise if earlier manual credit notes would push the total over the invoice total, and the counter then stays changed. That breaks the general rule that an operation which raises changes nothing. Moving that line below the credit-note call would fix it without changing any successful return. I can make that change if you want it.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 131.91,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 19,
+            "cost_usd": 0.0001561
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 8750,
+            "cost_usd": 1.017277
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-5mp8yjhz",
+        "passed": true,
+        "note": "PASSED 17/17"
+      },
+      {
+        "input_tokens": 1217250,
+        "output_tokens": 10311,
+        "thinking_tokens": 2961,
+        "web_searches": 0,
+        "turns": 20,
+        "cost_usd": 1.0822429,
+        "text": "Files created: none\n\nI found and fixed 16 defects across 11 files. Each fix is a single-line change. Everything compiles, but I couldn't run my end-to-end smoke test: running a Python script needed your approval and wasn't granted. So the fixes are checked by reading the code against `docs/RULES.md`, not by tests.\n\n| # | File:line | Was \u2192 Now | Rule broken |\n|---|---|---|---|\n| 1 | `money.py:23` | `denominator < 0` \u2192 `<= 0` | **R2**: `d` must be positive, so a zero denominator must raise `MoneyError` instead of dividing by zero. |\n| 2 | `money.py:79` | `part < 0 and part > whole` \u2192 `or` | **R5**: requires `0 <= part <= whole`; the old check could never be true. |\n| 3 | `catalog.py:45` | `day < self.valid_to` \u2192 `<=` | **R11**: both ends of a price entry's dates are inclusive. |\n| 4 | `catalog.py:54` | `isinstance(int) or not bool and >= min` \u2192 `isinstance(int) and not bool and >= min` | **R8, R9, R10**: quantity steps, quantities, prices and costs must be integers at or above the minimum. Negative or zero values were accepted. |\n| 5 | `customers.py:93` | `on_date < exemption_expiry` \u2192 `<=` | **R15**: the expiry date itself is still tax exempt. |\n| 6 | `pricing.py:159` | `gross + tier_discount` \u2192 `gross - tier_discount` | **R23**: `min_subtotal` is compared with the subtotal after the tier discount. |\n| 7 | `pricing.py:176` | `if line.net > target: continue` \u2192 `>=` | **R27**: a net exactly at the floor is left alone and not flagged `floor_applied`. |\n| 8 | `tax.py:111` | `charge + tax` \u2192 `charge - tax` | **R32/R34**: when prices include tax, shipping `taxable = amount - contained tax`. |\n| 9 | `shipping.py:66` | `unit_grams >= max_grams` \u2192 `>` | **R65**: a parcel may be filled exactly to the limit; only a unit heavier than the limit raises. |\n| 10 | `inventory.py:303` | `qty >= available` \u2192 `>` | **R42/R43**: all of the available stock may be removed or transferred. |\n| 11 | `quotes.py:89` | `today >= valid_until` \u2192 `>` | **R47**: a quote is valid through `valid_until` inclusive. |\n| 12 | `orders.py:48` | `qty - qty_shipped + qty_cancelled` \u2192 `- qty_cancelled` | **R57/R59**: open quantity is `qty - qty_shipped - qty_cancelled`. |\n| 13 | `orders.py:289` | `not isinstance(qty, int) and qty <= 0` \u2192 `or` | **R56**: a shipped quantity must be a positive integer; zero or negative got through. |\n| 14 | `invoicing.py:156` | `+ loyalty_redeemed` \u2192 `- loyalty_redeemed` | **R74**: loyalty base is `max(0, M - C - R)`. |\n| 15 | `returns.py:90` | `days >= window` \u2192 `>` | **R77**: a return is accepted when `today - issue date <= window`. |\n| 16 | `returns.py:98` | `isinstance(bool) and not isinstance(int) or ...` \u2192 `isinstance(bool) or not isinstance(int) or ...` | **R78**: a returned quantity must be a positive integer; `True` and non-integers were accepted. |\n\nThe documents and all other behaviour are unchanged, and I removed the `__pycache__` folder the compile check created. To run the smoke test yourself (quote \u2192 order \u2192 ship \u2192 invoice \u2192 pay \u2192 return \u2192 reports \u2192 save/load), run this from the project root:\n\n```\nPYTHONPATH=. python3 <tmp>/smoke/t.py\n```",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 152.49,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 45,
+            "cost_usd": 0.0003243
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 10311,
+            "cost_usd": 1.0819186
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-jgp4jxr3",
+        "passed": true,
+        "note": "PASSED 17/17"
+      },
+      {
+        "input_tokens": 704352,
+        "output_tokens": 7388,
+        "thinking_tokens": 2526,
+        "web_searches": 0,
+        "turns": 15,
+        "cost_usd": 0.9072009000000001,
+        "text": "Files created: none\n\nI found and fixed 16 defects across 12 files. I only checked the fixes with one hand-written run through the main flow. That run went through an order, a partial shipment, an invoice, a payment, a return, sending a quote on its last valid day, and cancelling the order. All the figures it produced match the rules. Since the test suite is lost, nothing beyond that run has been tested. Each fix changes one operator or condition, and I didn't touch the documents.\n\n| # | File:line | What was wrong \u2192 fix | Rule |\n|---|---|---|---|\n| 1 | `workshop/money.py:23` | `round_half_up` accepted a denominator of 0 (`< 0` \u2192 `<= 0`) | R2 |\n| 2 | `workshop/money.py:79` | `prorate` range check could never fail (`and` \u2192 `or`) | R5 |\n| 3 | `workshop/catalog.py:45` | A price stopped applying on its `valid_to` date, which should be included (`<` \u2192 `<=`) | R11 |\n| 4 | `workshop/catalog.py:54` | `_is_count` accepted any int, including negatives and bools (`or` \u2192 `and`). This affects quantity step, weight, volume and cost (R8), ordered quantities (R9) and price entries (R10) | R8, R9, R10 |\n| 5 | `workshop/customers.py:93` | A tax exemption stopped one day early, on its expiry date (`<` \u2192 `<=`) | R15 |\n| 6 | `workshop/pricing.py:159` | The promo minimum was compared with gross *plus* the tier discount (`+` \u2192 `-`) | R23 |\n| 7 | `workshop/pricing.py:176` | A line exactly at the margin floor got the floor applied anyway (`>` \u2192 `>=` before `continue`) | R27 |\n| 8 | `workshop/tax.py:111` | With tax-inclusive prices, shipping's taxable amount added the tax instead of removing it (`+` \u2192 `-`) | R32, R34 |\n| 9 | `workshop/shipping.py:66` | A unit weighing exactly the parcel limit raised an error (`>=` \u2192 `>`) | R65 |\n| 10 | `workshop/inventory.py:303` | A negative adjustment or transfer couldn't remove all of the available stock (`>=` \u2192 `>`) | R42, R43 |\n| 11 | `workshop/quotes.py:89` | A quote counted as expired on its `valid_until` date, which should be included (`>=` \u2192 `>`) | R47 |\n| 12 | `workshop/orders.py:48` | The open quantity *added* the cancelled quantity (`+` \u2192 `-`) | R55, R57, R59 |\n| 13 | `workshop/orders.py:289` | Shipped-quantity validation was broken by a wrong operator (`and` \u2192 `or`) | R56 |\n| 14 | `workshop/invoicing.py:156` | The loyalty base added redeemed loyalty instead of subtracting it (`+` \u2192 `-`) | R74, R75 |\n| 15 | `workshop/returns.py:90` | A return on the last day of the window was rejected (`>=` \u2192 `>`) | R77 |\n| 16 | `workshop/returns.py:98` | Returned-quantity validation was broken by wrong operators (`and` \u2192 `or`) | R78 |\n\nThe line numbers are the same before and after the fixes, because each change stays on its own line.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 111.94,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 23,
+            "cost_usd": 0.00015810000000000002
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 7388,
+            "cost_usd": 0.9070428000000001
+          }
+        },
+        "code_lines": 0,
+        "k": 17,
+        "n": 17,
+        "build_dir": "<tmp>/build-mmxl6pko",
+        "passed": true,
+        "note": "PASSED 17/17"
+      }
+    ]
+  }
+}
