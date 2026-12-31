@@ -2,7 +2,8 @@
 ceiling_bugs.json and reused, so every model gets the same bugs.
 
   python3 make_bughunt.py        the first set (ceiling_bugs.json)
-  python3 make_bughunt.py b      a second, different set (ceiling_bugs_b.json), for validation
+  python3 make_bughunt.py b      a second, different set (ceiling_bugs_b.json)
+  python3 make_bughunt.py c      a third (ceiling_bugs_c.json), kept for the final validation
 
 Every single-token change of a comparison, a plus or minus, or an and/or in the business
 modules of ceiling_app is tried on a copy. A change qualifies as a planted bug when the full
@@ -53,21 +54,25 @@ def apply(src, mut):
 
 
 def failing(app):
-    p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=app,
-                       capture_output=True, text=True, timeout=300)
+    try:
+        p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=app,
+                           capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:           # the change made something loop: not a subtle bug
+        return ["timeout"] * 99
     return sorted(set(re.findall(r"^(?:FAIL|ERROR): (\S+ \(\S+\))", p.stderr, re.M)))
 
 
 def main():
-    second = len(sys.argv) > 1 and sys.argv[1] == "b"
-    rng = random.Random("bughunt-b" if second else "bughunt-v1")
+    which = sys.argv[1] if len(sys.argv) > 1 else ""
+    rng = random.Random(f"bughunt-{which}" if which else "bughunt-v1")
     cands = candidates()
     rng.shuffle(cands)
     taken, out = set(), "ceiling_bugs.json"
-    if second:
-        first = json.loads((HERE / "ceiling_bugs.json").read_text())
-        taken = {(b["module"], b["line"]) for b in first}
-        out = "ceiling_bugs_b.json"
+    if which:                      # a later set never reuses a line from an earlier one
+        for earlier in sorted(HERE.glob("ceiling_bugs*.json")):
+            if earlier.name != f"ceiling_bugs_{which}.json":
+                taken |= {(b["module"], b["line"]) for b in json.loads(earlier.read_text())}
+        out = f"ceiling_bugs_{which}.json"
     work = Path(tempfile.mkdtemp(prefix="bughunt-")) / "app"
     shutil.copytree(APP, work, ignore=shutil.ignore_patterns("__pycache__"))
     assert failing(work) == [], "the clean suite must pass"

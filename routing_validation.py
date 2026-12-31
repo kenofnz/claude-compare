@@ -31,6 +31,8 @@ KINDS = [   # name, how to recognise its cases, one-line description
      "Reasoning with no tools, sizes 1-4"),
     ("reason-long", lambda c, n: c in ("ceil_reason_L5", "ceil_reason_L6"), "Reasoning with no tools, sizes 5-6"),
     ("reason-shell", lambda c, n: c.startswith("ceil_reason_tool"), "The same long problems with a shell"),
+    ("reason-fresh", lambda c, n: c.startswith("ceil_reason_fresh"),
+     "Long problems with a shell available, fresh instances (validation)"),
     ("reason-quiet", lambda c, n: c.startswith("ceil_reason_quiet"),
      "The same long problems, shell available but not mentioned"),
     ("build-spec", lambda c, n: c == "ceil_build", "Build from a precise specification"),

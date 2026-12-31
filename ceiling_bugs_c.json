@@ -1,0 +1,179 @@
+[
+ {
+  "module": "money",
+  "line": 97,
+  "col": 24,
+  "old": "<",
+  "new": "<=",
+  "caught_by": [
+   "test_r6_format_small_and_negative (tests.test_money.FormatTests.test_r6_format_small_and_negative)",
+   "test_r90_order_to_cash_flow (tests.test_cli.FlowCommandTests.test_r90_order_to_cash_flow)"
+  ],
+  "source_line": "sign = \"-\" if cents < 0 else \"\""
+ },
+ {
+  "module": "pricing",
+  "line": 89,
+  "col": 57,
+  "old": "<",
+  "new": "<=",
+  "caught_by": [
+   "test_r20_promo_definition_validation (tests.test_pricing.PromoValidityTests.test_r20_promo_definition_validation)"
+  ],
+  "source_line": "if promo.valid_to is not None and promo.valid_to < promo.valid_from:"
+ },
+ {
+  "module": "inventory",
+  "line": 323,
+  "col": 20,
+  "old": "+",
+  "new": "-",
+  "caught_by": [
+   "test_r27_margin_setting_is_used (tests.test_pricing.MarginFloorTests.test_r27_margin_setting_is_used)",
+   "test_r27_r41_units_beyond_stock_use_standard_cost (tests.test_pricing.MarginFloorTests.test_r27_r41_units_beyond_stock_use_standard_cost)",
+   "test_r41_units_beyond_stock_use_fallback (tests.test_inventory.FifoTests.test_r41_units_beyond_stock_use_fallback)"
+  ],
+  "source_line": "return cost + remaining * fallback_unit_cost"
+ },
+ {
+  "module": "invoicing",
+  "line": 329,
+  "col": 11,
+  "old": "min",
+  "new": "max",
+  "caught_by": [
+   "test_r73_invalid_amounts (tests.test_invoicing.CreditNoteTests.test_r73_invalid_amounts)"
+  ],
+  "source_line": "if min(line.qty, line.taxable, line.tax) < 0:"
+ },
+ {
+  "module": "money",
+  "line": 50,
+  "col": 18,
+  "old": "<",
+  "new": "<=",
+  "caught_by": [
+   "test_r4_zero_weight_among_others_gets_nothing (tests.test_money.AllocateTests.test_r4_zero_weight_among_others_gets_nothing)",
+   "test_r4_zero_weights_treated_as_equal (tests.test_money.AllocateTests.test_r4_zero_weights_treated_as_equal)"
+  ],
+  "source_line": "if weight < 0:"
+ },
+ {
+  "module": "pricing",
+  "line": 125,
+  "col": 56,
+  "old": ">=",
+  "new": ">",
+  "caught_by": [
+   "test_promo_usage_across_orders_quotes_and_cancellation (tests.test_scenarios.QuoteToCashScenarios.test_promo_usage_across_orders_quotes_and_cancellation)",
+   "test_r20_usage_limit_reached (tests.test_pricing.PromoValidityTests.test_r20_usage_limit_reached)",
+   "test_r51_promo_usage_is_counted (tests.test_orders.PlacementTests.test_r51_promo_usage_is_counted)"
+  ],
+  "source_line": "if promo.usage_limit is not None and promo.used >= promo.usage_limit:"
+ },
+ {
+  "module": "inventory",
+  "line": 74,
+  "col": 70,
+  "old": "<=",
+  "new": "<",
+  "caught_by": [
+   "test_r35_quantity_and_cost_validation (tests.test_inventory.ReceivingTests.test_r35_quantity_and_cost_validation)",
+   "test_r36_reservation_quantity_must_be_positive (tests.test_inventory.AvailabilityTests.test_r36_reservation_quantity_must_be_positive)",
+   "test_r43_transfer_validation (tests.test_inventory.AdjustmentTests.test_r43_transfer_validation)"
+  ],
+  "source_line": "if isinstance(value, bool) or not isinstance(value, int) or value <= 0:"
+ },
+ {
+  "module": "quotes",
+  "line": 209,
+  "col": 25,
+  "old": "+",
+  "new": "-",
+  "caught_by": [
+   "test_quote_locks_price_while_new_orders_pay_new_price (tests.test_scenarios.QuoteToCashScenarios.test_quote_locks_price_while_new_orders_pay_new_price)",
+   "test_r50_tax_and_shipping_are_evaluated_at_conversion (tests.test_quotes.ConversionTests.test_r50_tax_and_shipping_are_evaluated_at_conversion)",
+   "test_r52_quote_totals_estimate (tests.test_quotes.CreationTests.test_r52_quote_totals_estimate)",
+   "test_r90_quote_flow_and_tick (tests.test_cli.FlowCommandTests.test_r90_quote_flow_and_tick)"
+  ],
+  "source_line": "\"total\": taxable + tax + ship_taxable + ship_tax,"
+ },
+ {
+  "module": "invoicing",
+  "line": 290,
+  "col": 14,
+  "old": "<=",
+  "new": "<",
+  "caught_by": [
+   "test_r71_amount_must_be_positive_integer (tests.test_invoicing.PaymentTests.test_r71_amount_must_be_positive_integer)",
+   "test_r84_failed_operations_log_nothing (tests.test_audit.EventKindTests.test_r84_failed_operations_log_nothing)"
+  ],
+  "source_line": "if amount <= 0:"
+ },
+ {
+  "module": "returns",
+  "line": 63,
+  "col": 41,
+  "old": "+",
+  "new": "-",
+  "caught_by": [
+   "test_partial_shipment_cancel_remainder_then_return (tests.test_scenarios.ReturnScenarios.test_partial_shipment_cancel_remainder_then_return)",
+   "test_r77_gold_customers_get_extra_days (tests.test_returns.WindowTests.test_r77_gold_customers_get_extra_days)",
+   "test_r77_window_lengths (tests.test_returns.WindowTests.test_r77_window_lengths)"
+  ],
+  "source_line": "return config.return_window_days + config.gold_return_extra_days"
+ },
+ {
+  "module": "shipping",
+  "line": 34,
+  "col": 23,
+  "old": "+",
+  "new": "-",
+  "caught_by": [
+   "test_heavy_express_order_in_two_parcels (tests.test_scenarios.ShippingScenarios.test_heavy_express_order_in_two_parcels)",
+   "test_r62_custom_bands (tests.test_shipping.WeightTests.test_r62_custom_bands)",
+   "test_r62_surcharge_per_started_kilogram (tests.test_shipping.WeightTests.test_r62_surcharge_per_started_kilogram)"
+  ],
+  "source_line": "return last_charge + extra_kg * config.shipping_extra_per_kg"
+ },
+ {
+  "module": "shipping",
+  "line": 81,
+  "col": 55,
+  "old": "+",
+  "new": "-",
+  "caught_by": [
+   "test_r65_lines_share_a_parcel (tests.test_shipping.ParcelTests.test_r65_lines_share_a_parcel)",
+   "test_r65_parcel_can_be_filled_exactly (tests.test_shipping.ParcelTests.test_r65_parcel_can_be_filled_exactly)",
+   "test_r65_unit_at_limit_ships_alone (tests.test_shipping.ParcelTests.test_r65_unit_at_limit_ships_alone)",
+   "test_r65_units_fill_parcels_in_order (tests.test_shipping.ParcelTests.test_r65_units_fill_parcels_in_order)",
+   "test_r65_weightless_units_always_fit (tests.test_shipping.ParcelTests.test_r65_weightless_units_always_fit)"
+  ],
+  "source_line": "current[line_no] = current.get(line_no, 0) + fit"
+ },
+ {
+  "module": "returns",
+  "line": 108,
+  "col": 35,
+  "old": "and",
+  "new": "or",
+  "caught_by": [
+   "test_exempt_customer_in_inclusive_region_partial_ship_and_return (tests.test_scenarios.TaxScenarios.test_exempt_customer_in_inclusive_region_partial_ship_and_return)",
+   "test_r82_damaged_and_faulty_goods_are_not_restocked (tests.test_returns.CreditAndRestockTests.test_r82_damaged_and_faulty_goods_are_not_restocked)",
+   "test_r89_faulty_return_credits_shipping_and_keeps_cogs (tests.test_reports.SalesTests.test_r89_faulty_return_credits_shipping_and_keeps_cogs)",
+   "test_returns_across_two_invoices_of_one_order_line (tests.test_scenarios.ReturnScenarios.test_returns_across_two_invoices_of_one_order_line)"
+  ],
+  "source_line": "restock = reason == \"unwanted\" and condition == \"resalable\""
+ },
+ {
+  "module": "catalog",
+  "line": 113,
+  "col": 57,
+  "old": "<",
+  "new": "<=",
+  "caught_by": [
+   "test_r10_boundary_values_accepted (tests.test_catalog.PriceEntryTests.test_r10_boundary_values_accepted)"
+  ],
+  "source_line": "if entry.valid_to is not None and entry.valid_to < entry.valid_from:"
+ }
+]

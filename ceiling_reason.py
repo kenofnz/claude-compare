@@ -293,10 +293,10 @@ INSTANCES = 3
 _CACHE = {}
 
 
-def problem(kind, level, k):
-    key = (kind, level, k)
+def problem(kind, level, k, version="v1"):
+    key = (kind, level, k, version)
     if key not in _CACHE:
-        rng = random.Random(f"{kind}-{level}-{k}-v1")
+        rng = random.Random(f"{kind}-{level}-{k}-{version}")
         _CACHE[key] = TYPES[kind](rng, level)
     return _CACHE[key]
 
@@ -366,6 +366,21 @@ class _LazyQuiet(_Lazy):
 CEIL_REASON_TASKS = tasks()
 CEIL_REASON_TASKS.update({f"ceil_reason_tool_L{level + 1}": _LazyTool(level) for level in (4, 5)})
 CEIL_REASON_TASKS.update({f"ceil_reason_quiet_L{level + 1}": _LazyQuiet(level) for level in (4, 5)})
+
+
+class _LazyQuietNew(_LazyQuiet):
+    """Fresh problems of the same kinds and sizes (different seeds), kept for the final validation."""
+
+    def __getitem__(self, name):
+        if dict.__getitem__(self, name) is None:
+            kind, k = name.rsplit("_", 1)
+            q, a = problem(kind, self.level, int(k) - 1, "v2")
+            dict.__setitem__(self, name, {"prompt": q + END, "answer": a.lower(), "exact": True,
+                                          "with_shell": True})
+        return dict.__getitem__(self, name)
+
+
+CEIL_REASON_TASKS.update({f"ceil_reason_fresh_L{level + 1}": _LazyQuietNew(level) for level in (4, 5)})
 
 if __name__ == "__main__":
     import time

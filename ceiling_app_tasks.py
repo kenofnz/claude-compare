@@ -19,7 +19,8 @@ from pathlib import Path
 from make_bughunt import APP, HERE, apply
 
 BUGS = json.loads((HERE / "ceiling_bugs.json").read_text())
-BUGS_B = json.loads((HERE / "ceiling_bugs_b.json").read_text())      # a second set, for validation
+BUGS_B = json.loads((HERE / "ceiling_bugs_b.json").read_text())      # a second set
+BUGS_C = json.loads((HERE / "ceiling_bugs_c.json").read_text())      # a third set, kept for the final validation
 
 
 def files(sub):
@@ -99,6 +100,7 @@ CEIL_APP_TASKS = {"ceil_app": {
     "bughunt_8": task(BUGS[:8], "It has exactly eight defects."),
     "bughunt_16": task(BUGS, "It has several defects; how many is not known."),
     "bughunt_16b": task(BUGS_B, "It has several defects; how many is not known."),
+    "bughunt_14c": task(BUGS_C, "It has several defects; how many is not known."),
 }}
 
 if __name__ == "__main__":
@@ -115,7 +117,7 @@ if __name__ == "__main__":
         p = subprocess.run([sys.executable, "-I", "_hidden_tests.py"], cwd=d, capture_output=True, text=True)
         return " | ".join(p.stdout.strip().splitlines()[-3:])[:300] or p.stderr[-300:]
 
-    for name, bugs in (("bughunt_8", BUGS[:8]), ("bughunt_16", BUGS), ("bughunt_16b", BUGS_B)):
+    for name, bugs in (("bughunt_8", BUGS[:8]), ("bughunt_16", BUGS), ("bughunt_16b", BUGS_B), ("bughunt_14c", BUGS_C)):
         t = CEIL_APP_TASKS["ceil_app"][name]
         print(name, "untouched (all bugs present):", grade(t["fixture"], t))
         print(name, "all bugs fixed:              ", grade(fixture([]), t))
