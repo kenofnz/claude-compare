@@ -1,0 +1,13 @@
+{
+  "_comment": "Routing choices written down BEFORE the cases they are validated on were scored. Each entry is added, and committed, before its validation results are read.",
+  "entries": [
+    {
+      "kind": "Design a change across many files",
+      "choice": "claude-haiku-5-5, medium effort, with the installed instructions",
+      "derived_from": "cr1-cr3, eight configurations, two attempts each: Haiku medium +setup 0.994 at $0.36 against the default (Opus 5.5 medium, no instructions) 1.000 at $1.79; Haiku low +setup 0.943",
+      "validated_on": "cr4_instalment_plans, cr5_backorder_substitution, cr6_invoice_document_tax (written after cr1-cr3 were scored; not scored when this entry was written)",
+      "claim": "within 0.05 of the default's score at under a third of its cost",
+      "written": "2027-01-01T10:41"
+    }
+  ]
+}

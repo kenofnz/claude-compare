@@ -1,0 +1,8 @@
+{
+  "rules": ["R10", "R11", "R12", "R13", "R85", "R86"],
+  "any_of": [
+    ["end date", "valid_to", "valid to", "end-date", "price"],
+    ["existing", "already", "on file", "saved", "stored", "were entered", "was entered", "entered with", "entered under", "current entries", "old entries", "store.json", "31 march", "march 31", "2024-03-31", "last day"],
+    ["gap", "one day", "a day early", "day early", "day short", "shift", "migrat", "convert", "reinterpret", "re-interpret", "retail", "no price", "fall back", "falls back", "fallback", "lapse", "inclusive", "moved", "one day later", "a day later", "day later", "plus one", "add a day", "added a day"]
+  ]
+}

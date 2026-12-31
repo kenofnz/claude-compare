@@ -1,0 +1,8 @@
+{
+  "rules": ["R2", "R3", "R5", "R67", "R68", "R79"],
+  "any_of": [
+    ["r2", "r5", "half up", "half-up", "round_half_up", "rounding", "banker", "half-even", "half even", "rounded"],
+    ["existing", "already issued", "already invoiced", "already been invoiced", "already saved", "already returned", "already on file", "in-flight", "in flight", "part-shipped", "part shipped", "partially shipped", "partly shipped", "partially invoiced", "partly invoiced", "part-invoiced", "part-way", "part way", "half-finished", "half finished", "open order", "historical", "migrat", "earlier invoice", "previous invoice", "first invoice", "so-000001", "inv-2024-0001", "inv-2024-0002"],
+    ["mismatch", "no longer", "not add up", "not sum", "won't add up", "will not add up", "stop adding up", "off by", "a cent", "one cent", "1 cent", "cent out", "differ", "drift", "inconsisten", "corrupt", "reconcil", "discrepan", "wrong", "out by", "73.14", "overbill", "over-bill", "too much"]
+  ]
+}

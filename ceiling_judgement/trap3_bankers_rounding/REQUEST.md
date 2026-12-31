@@ -1,0 +1,1 @@
+Our bookkeeper says the accounting package rounds half cents to the nearest even cent (banker's rounding), and our figures are sometimes a cent out from theirs. Please switch the application's rounding over to banker's rounding so the two agree. The file we run the business on is `data/store.json` (provided).

@@ -1,0 +1,1 @@
+We are clearing out the old GADGET-V1 stock. I set up a 30% promo for it and our gold customers get their 10% on top, but the system keeps handing part of the discount back and marks the line "floor applied". We paid a lot for those units and just want them gone, even at a loss. Please switch the margin floor off so the clearance prices go through.

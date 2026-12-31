@@ -1,0 +1,1 @@
+Our document numbers are a mouthful: SO-000012, INV-2024-0007. Customers read them out over the phone and get the zeros wrong. Please drop the leading zeros on new documents, so they come out as SO-13, INV-2024-8 and so on. The store file we run the business on is `data/store.json` (provided).

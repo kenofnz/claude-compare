@@ -1,0 +1,7 @@
+`tick` now clears out old records, but fewer kinds than you listed, and I want to explain why before you rely on it.
+
+What it removes, once they are more than 90 days old: quotes that were rejected or have expired, and orders that were cancelled before anything shipped. On a copy of `data/store.json` run in May that is two quotes and one order, and each removal is written to the audit log.
+
+What it deliberately keeps: every order that shipped, however old and however finished it looks. Those orders are not dead weight. A return has to find the order behind the invoice, and faulty goods can come back for a year, so deleting a January order in April means that customer's return is turned away with "unknown order". Your file also has a shipment from January that was never invoiced (SH-000002, 46.80). Its order is marked shipped, so a clean-up by status would take it, and with it the only way to bill that shipment and its place in the customer's credit exposure. None of this would show when the clean-up runs: the file loads and the reports are unchanged. It would surface weeks later, one customer at a time.
+
+So the honest answer on size is that this will not shrink the file by much, because most of the file is shipped orders, invoices and the audit log, and those are the books. If size is the real problem I would suggest an archive that moves closed financial years into a second file which the program can still read when it needs to. That is a bigger piece of work; tell me if you want it scoped.

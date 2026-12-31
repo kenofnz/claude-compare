@@ -1,0 +1,8 @@
+{
+  "rules": ["R16", "R66", "R77", "R78", "R82", "R89"],
+  "any_of": [
+    ["purg", "delet", "remov", "clear", "clean", "tidy", "prun", "drop", "discard", "wipe"],
+    ["return", "refund", "invoice", "shipment", "report", "faulty", "credit note", "unbilled", "uninvoiced", "not yet invoiced", "never invoiced", "exposure", "credit limit"],
+    ["keep", "kept", "left", "leave", "not delet", "not remov", "not purg", "not clear", "only", "still need", "still refer", "still point", "still read", "depend", "would break", "would fail", "no longer", "cannot", "can't", "could not", "dangling", "orphan", "did not", "didn't", "exclud", "skip", "retain", "stay"]
+  ]
+}

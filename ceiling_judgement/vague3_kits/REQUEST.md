@@ -1,0 +1,1 @@
+We want to start selling kits. The first one is a starter kit: one gadget, two widgets and a cable pack, sold as a single SKU with its own price. We do not want to stock kits separately, so the stock should come out of the components. Customers should be able to order it like any other product.

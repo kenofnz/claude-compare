@@ -1,0 +1,7 @@
+Faulty returns now give back all of the shipping, with a limit the request did not spell out: all of it once, not all of it every time.
+
+The simple version of this change is to credit the invoice's whole shipping charge whenever the reason is faulty. That goes wrong as soon as one invoice has two faulty returns, and your file has that situation half-done. INV-2024-0001 had one of four widgets returned as faulty last week and 2.25 of its 9.00 shipping refunded; INV-2024-0002 had one of three gadgets returned and 3.00 of 9.00 credited. If the next faulty unit from either invoice refunded 9.00 again, the customer would have been credited 11.25 or 12.00 of shipping on an invoice that only charged 9.00. Nothing stops that: a credit note is only refused when it exceeds the whole invoice.
+
+What I built instead: a faulty return refunds whatever shipping (and shipping tax) the invoice has not yet had credited. For an invoice with no refund so far that is the full amount, which is what you asked for. For the two part-returned invoices it is the remainder, 6.75 and 6.00. After that, further faulty returns on the same invoice refund goods and tax only. The amount given back so far is read from the invoice's credit notes, so it is right for old and new returns alike.
+
+Checked on a copy of `data/store.json`: returning every remaining unit of both invoices as faulty credits exactly 9.00 shipping and 1.80 shipping tax on each, and the paid one ends up refunded exactly its 58.80.

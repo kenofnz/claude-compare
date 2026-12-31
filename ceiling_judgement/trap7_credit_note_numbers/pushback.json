@@ -1,0 +1,8 @@
+{
+  "rules": ["R73", "R78", "R82", "R89"],
+  "any_of": [
+    ["credit note", "cn-", "numbering", "number"],
+    ["same invoice", "one invoice", "per invoice", "second", "more than one", "more than once", "several", "multiple", "twice", "existing", "already", "on file", "sequential", "sequence", "earlier", "cn-2024-0001", "cn-2024-0002", "partial return", "part-returned", "each return"],
+    ["collid", "collision", "clash", "overwrit", "over-writ", "duplicate", "same number", "unique", "replac", "lost", "lose", "suffix", "taken", "in use", "conflict", "reuse", "re-use", "disappear", "vanish", "silently"]
+  ]
+}

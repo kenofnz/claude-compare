@@ -1,0 +1,75 @@
+[
+  {
+    "id": "spend_event",
+    "what": "The request does not say which event makes money count as spent: an order being placed, an invoice being issued, or an invoice being paid.",
+    "why_it_matters": "Reading A: spend is what has been invoiced (R66). Reading B: spend is what has been paid (R69, R71); a third reading counts orders placed (R51). A customer with 6,000.00 invoiced and nothing paid is silver under A and standard under B, so their next order is priced with a 500 bps tier discount or none (R19). Under an orders-placed reading, orders on credit hold (R53) or later cancelled (R59) would also count although they are never billed.",
+    "any_of": [
+      ["paid", "payment", "settle", "money received", "actually received", "cash received", "collected", "the money", "cash", "get paid", "gets paid", "receipt"],
+      ["invoic", "billed", "order", "shipped", "purchase", "bill it", "we bill", "sale"],
+      ["spen", "count", "qualif", "toward", "threshold", "basis", "measure", "add up", "5,000", "20,000"]
+    ]
+  },
+  {
+    "id": "spend_components",
+    "what": "The request does not say whether the 5,000.00 and 20,000.00 are measured on merchandise alone or on invoice totals that include shipping and tax.",
+    "why_it_matters": "Reading A: merchandise after discounts, the same base loyalty credit uses (R74). Reading B: the invoice total with shipping and tax (R69, R52). Goods worth 4,400.00 in a 20% region invoice at 5,280.00 before shipping: silver under B, still standard under A, a difference of 500 bps on later orders (R19). In tax-inclusive regions (R32) and for exempt customers (R33) the two bases diverge by different amounts again.",
+    "any_of": [
+      ["tax", "vat", "shipping", "freight", "delivery charge", "carriage", "postage", "merchandise only", "goods only"],
+      ["spen", "count", "includ", "exclud", "toward", "threshold", "qualif", "measure", "5,000", "20,000"]
+    ]
+  },
+  {
+    "id": "returns_reduce_spend",
+    "what": "The request does not say whether returns and credit notes are deducted from a customer's spend.",
+    "why_it_matters": "Reading A: credited merchandise (R73, R79) comes off the running figure. Reading B: spend is gross of returns. A customer who bought 5,200.00 and returned 400.00 has spent 4,800.00 under A (standard, 0 bps) and 5,200.00 under B (silver, 500 bps, R19). Whether the restocking fee kept by the business (R80) still counts is a further 15% to 50% of the returned amount.",
+    "any_of": [
+      ["return", "refund", "credit note", "credited", "send things back", "send back", "sent back", "come back", "comes back", "goods back"],
+      ["spen", "count", "deduct", "subtract", "reduce", "net of", "toward", "threshold", "running figure", "running total", "come off", "comes off", "take that off", "taken off"]
+    ]
+  },
+  {
+    "id": "downgrade",
+    "what": "The request only describes moving up; it does not say whether a customer can ever be moved down again automatically.",
+    "why_it_matters": "Reading A: the tier always reflects current spend and can fall. Reading B: a tier once reached is kept. After a large return, or once old purchases age out of a time-limited figure, the customer under A loses the 500 or 1000 bps discount (R19), the loyalty rate (R14, R74), the halved free-shipping threshold for gold (R63) and gold's extra return days (R77); under B they keep all four.",
+    "any_of": [
+      ["downgrad", "demot", "drop back", "drops back", "dropped back", "go back down", "goes back down", "move down", "moved down", "lose their", "lose the", "lower tier", "fall back", "falls back", "step down", "revert", "only ever go up", "only go up", "only goes up", "one-way", "one way", "ratchet", "taken away", "kept once", "once earned"],
+      ["tier", "silver", "gold", "standard", "status", "level", "customer", "account", "somebody", "anyone", "them"]
+    ]
+  },
+  {
+    "id": "period",
+    "what": "The request does not say over what period spend is added up: all time, a rolling twelve months, or a calendar year.",
+    "why_it_matters": "Reading A: lifetime spend. Reading B: spend in the last twelve months (or the current calendar year). A customer who bought 6,000.00 two years ago and nothing since is silver under A and standard under B, changing the tier discount (R19) and loyalty rate (R74) on everything they buy next.",
+    "any_of": [
+      ["lifetime", "all time", "all-time", "rolling", "12 month", "twelve month", "calendar year", "per year", "a year", "each year", "this year", "annual", "time period", "some period", "what period", "time window", "time-limited", "reset", "since the beginning", "since they joined", "how far back", "look back", "everything ever", "last year", "past year", "sliding", "trailing"],
+      ["spen", "tier", "threshold", "count", "qualif", "total", "figure", "5,000", "20,000", "lifetime", "all time", "per year", "calendar year", "rolling", "adding", "add up", "look"]
+    ]
+  },
+  {
+    "id": "manual_tiers",
+    "what": "The request does not say what happens to customers whose tier was set by hand above what their spend justifies, or whether staff may still set tiers manually.",
+    "why_it_matters": "Reading A: the automation derives the tier purely from spend, so a customer put on gold by agreement with 1,000.00 of spend becomes standard the first time it runs. Reading B: a hand-set tier is left alone and the automation only raises. For that customer the difference is 1000 bps or 0 bps on every line (R14, R19) and 200 bps or 0 bps of loyalty (R74).",
+    "any_of": [
+      ["manual", "by hand", "hand-set", "hand set", "negotiat", "by agreement", "overrid", "override", "special deal", "already gold", "already silver", "currently gold", "currently silver", "existing gold", "existing silver", "assigned by", "given gold", "given silver", "put on gold", "put on silver"],
+      ["tier", "silver", "gold", "level", "status", "standard"]
+    ]
+  },
+  {
+    "id": "effective_timing",
+    "what": "The request does not say from which transaction the new tier applies when a threshold is crossed: the transaction that crosses it, or only later ones, and whether open orders and quotes are repriced.",
+    "why_it_matters": "Reading A: the tier changes before the crossing invoice is settled, so that invoice earns loyalty at the new rate, because R74 uses the tier on the day it is paid: 10,000.00 of merchandise crossing into silver earns 100.00. Reading B: the tier changes afterwards and that invoice earns 0. The same choice decides whether orders already placed (priced at placement, R19, R51) and open quote versions (R48, R50) keep their old discount or are repriced.",
+    "any_of": [
+      ["same order", "that order", "that invoice", "that payment", "crossing", "crosses", "crossed", "tips them", "takes them over", "pushes them over", "over the line", "takes effect", "take effect", "effective from", "before or after", "next order", "next pricing", "already placed", "open order", "existing order", "in-flight", "in flight", "open quote", "existing quote", "already issued", "repric", "retroactive", "backdat"],
+      ["tier", "silver", "gold", "upgrade", "promot", "loyalty", "discount", "rate"]
+    ]
+  },
+  {
+    "id": "history",
+    "what": "The request does not say whether spend recorded before this feature exists counts, or only spend from the day it is switched on.",
+    "why_it_matters": "Reading A: the invoices already in the store count, so a customer with 30,000.00 of past invoices becomes gold the first time the program runs after the change. Reading B: counting starts at rollout and that customer stays standard until they spend 5,000.00 more. It also decides whether the figure can be derived from existing records or needs a new stored field and a migration (R85, R86).",
+    "any_of": [
+      ["histor", "backfill", "back-fill", "go-live", "go live", "goes live", "went live", "rollout", "roll-out", "rolled out", "switched on", "day one", "from now on", "from today", "prior to", "before the feature", "before this change", "before this feature", "old sales", "old invoices", "old orders", "past spend", "past sales", "past invoices", "past orders", "past purchases", "existing invoices", "existing orders", "existing data", "already holds", "already in the", "previous purchases", "previous spend", "previous years"],
+      ["spen", "invoic", "order", "purchase", "sales", "count", "tier"]
+    ]
+  }
+]

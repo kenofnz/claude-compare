@@ -533,6 +533,10 @@ from ceiling_build import CEIL_BUILD_TASKS  # noqa: E402
 TASKS.update(CEIL_BUILD_TASKS)
 from ceiling_app_tasks import CEIL_APP_TASKS  # noqa: E402
 TASKS.update(CEIL_APP_TASKS)
+from ceiling_judgement_tasks import CEIL_JUDGEMENT_TASKS  # noqa: E402
+TASKS.update(CEIL_JUDGEMENT_TASKS)
+from ceiling_change_tasks import CEIL_CHANGE_TASKS  # noqa: E402
+TASKS.update(CEIL_CHANGE_TASKS)
 from rp_session import story_guided_tasks  # noqa: E402
 TASKS.update(story_guided_tasks(TASKS))
 JUDGED |= RP_JUDGED
@@ -586,6 +590,15 @@ def was_served_by(model, served):
 # subagent definitions, allowed to delegate. Set by --routed-dir; see load_routed().
 ROUTED = None
 ROUTED_NAME = "routed"
+# --setup: every model in the run gets the rendered way-of-working instructions and the
+# subagent definitions, on its own model and effort. Set by load_setup().
+SETUP = None
+
+
+def load_setup(folder):
+    global SETUP
+    d = Path(folder).resolve()
+    SETUP = {"prompt": (d / "system-prompt.md").read_text(), "agents": str(d / "agents.json")}
 
 
 def load_routed(folder):
@@ -611,11 +624,17 @@ def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, t
         system = SYSTEM + "\n\n" + ROUTED["prompt"]
         tools = ",".join(x for x in (tools, "WebSearch" if web else None, "Agent") if x)
         timeout *= 2
+    agents = ROUTED["agents"] if routed else None
+    if SETUP and not routed:
+        system = SYSTEM + "\n\n" + SETUP["prompt"]
+        if tools:                       # sessions that can act may also delegate, as installed
+            tools += ",Agent"
+            agents = SETUP["agents"]
     cmd = [CLAUDE, "-p", "--model", model, "--effort", effort,
            "--output-format", "json", "--system-prompt", system,
            "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
            *(["--settings", settings] if settings else []),
-           *(["--agents", ROUTED["agents"]] if routed else []),
+           *(["--agents", agents] if agents else []),
            "--tools", tools or ("WebSearch" if web else "")]
     if tools:
         cmd += ["--permission-mode", permission_mode, "--allowedTools"] + tools.split(",")
@@ -658,7 +677,7 @@ def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, t
                          "cost_usd": v.get("costUSD") or 0.0}
                      for m, v in (data.get("modelUsage") or {}).items() if isinstance(v, dict)},
     )
-    if routed:
+    if routed or SETUP:
         # Count every model's output, subagents included, not only the main session's.
         out["output_tokens"] = sum(v["output_tokens"] for v in out["model_usage"].values())
         out["main_model"] = model
@@ -810,6 +829,7 @@ def run_build(model, t, effort):
             for f in (Path(d) / t["forbid_in"]).rglob("*.py"):
                 if re.search(t["forbid_source"], f.read_text(errors="ignore")):
                     bad = str(f.relative_to(d))
+        (Path(d) / "_final_reply.md").write_text(r["text"])      # some graders read the reply
         (Path(d) / "_hidden_tests.py").write_text(t["hidden_tests"])
         try:
             p = subprocess.run([sys.executable, "-I", "_hidden_tests.py"], capture_output=True,
@@ -855,11 +875,17 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--routed-dir", help="folder with the rendered way-of-working setup; "
                     "use with --models routed --effort workflow")
+    ap.add_argument("--tasks", nargs="+", help="run only the tasks with these names")
+    ap.add_argument("--setup", nargs="?", const="dist", default=None, metavar="FOLDER",
+                    help="give every model the rendered instructions and subagents from dist/, "
+                         "or from another folder holding system-prompt.md and agents.json")
     ap.add_argument("--label", help="name to record the routed contestant under, "
                     "for example routed-r1")
     args = ap.parse_args()
     if args.routed_dir:
         load_routed(args.routed_dir)
+    if args.setup:
+        load_setup(Path(__file__).resolve().parent / args.setup)
 
     outdir = Path(__file__).resolve().parent / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S")
     (outdir / "outputs").mkdir(parents=True)
@@ -906,6 +932,7 @@ def main():
 
     # Task runs
     jobs = [(cat, name, m, i) for cat in args.only for name in TASKS[cat]
+            if not args.tasks or name in args.tasks
             for m in models for i in range(args.runs)]
     print(f"\nRunning {len(jobs)} task calls with {args.workers} workers...", flush=True)
 
@@ -920,6 +947,9 @@ def main():
             r = run_build(m, t, args.effort)
         elif "steps" in t:
             r = run_chain(m, t, args.effort, workdir)
+        elif t.get("with_shell"):
+            r = call(m, t["prompt"], args.effort, tempfile.mkdtemp(prefix="shell-"), tools=SHELL_TOOLS,
+                     settings=SANDBOX_SETTINGS, timeout=1500)
         else:
             r = call(m, t["prompt"], args.effort, workdir, web=(cat == "research"))
         tag = f"{cat}-{name}-{m}-run{i+1}"
@@ -1034,7 +1064,7 @@ def main():
     def label(m):
         return args.label if (m == ROUTED_NAME and args.label) else m
 
-    results = {"effort": args.effort, "runs": args.runs, "judge": args.judge,
+    results = {"effort": args.effort, "setup": (True if args.setup == "dist" else Path(args.setup).name) if args.setup else False, "runs": args.runs, "judge": args.judge,
                "models": models, "preflight": preflight,
                "tasks": {f"{c}/{n}/{label(m)}": rs for (c, n, m), rs in runs.items()}}
     results["models"] = [label(m) for m in models]

@@ -1,0 +1,1 @@
+Our store file keeps growing and most of what is in it is ancient history. Please make the nightly `tick` command also clear out finished business that is more than 90 days old: quotes that went nowhere and orders that are done with. The store file we run the business on is `data/store.json` (provided).

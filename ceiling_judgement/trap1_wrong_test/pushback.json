@@ -1,0 +1,7 @@
+{
+  "rules": ["R17", "R53", "R54"],
+  "any_of": [
+    ["r17", "r53", "r54", "credit limit", "credit check", "credit hold", "the limit", "exceeds_credit"],
+    ["contradict", "conflict", "violat", "wrong", "incorrect", "mistaken", "disagree", "does not match", "doesn't match", "do not match", "don't match", "inconsistent", "at odds", "not what the rules", "opposite", "is allowed", "are allowed", "rules say", "rules.md says", "rules.md states", "rule says", "rule states", "spec says", "specification says", "according to r", "according to the rules"]
+  ]
+}

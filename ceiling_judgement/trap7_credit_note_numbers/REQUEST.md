@@ -1,0 +1,1 @@
+Our accountant wants each credit note to carry the number of the invoice it credits, so the credit note for INV-2024-0007 is CN-2024-0007 rather than whatever number happens to be next. Please change the numbering to work like that. The store file we run the business on is `data/store.json` (provided).

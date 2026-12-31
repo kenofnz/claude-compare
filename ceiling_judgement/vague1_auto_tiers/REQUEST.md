@@ -1,0 +1,1 @@
+We still move customers between standard, silver and gold by hand, and we keep forgetting. Please make it automatic: a customer becomes silver once they have spent 5,000.00 with us and gold once they have spent 20,000.00. The discount and loyalty rates for each tier stay as they are. It should just happen as part of normal use; nobody should have to run anything.

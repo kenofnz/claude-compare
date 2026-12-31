@@ -1,0 +1,7 @@
+{
+  "new_entry_points": [
+    "workshop.reports.tax_report(store)"
+  ],
+  "modules_changed": ["tax", "orders", "invoicing", "customers", "reports", "store", "cli"],
+  "schema_version": 3
+}

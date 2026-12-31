@@ -327,7 +327,45 @@ class _Lazy(dict):
         return super().__getitem__(name)
 
 
+TOOL_END = ("\n\nYou may write and run Python in the current directory to work it out. End with a "
+            "final line exactly in the form `FINAL: <answer>`.")
+
+
+class _LazyTool(_Lazy):
+    """The same problems, but the model has a shell and may compute the answer."""
+
+    def __getitem__(self, name):
+        if dict.__getitem__(self, name) is None:
+            kind, k = name.rsplit("_", 1)
+            q, a = problem(kind, self.level, int(k) - 1)
+            q = q.replace(" Do not run it; work it out.", "")
+            dict.__setitem__(self, name, {"prompt": q + TOOL_END, "answer": a.lower(), "exact": True,
+                                          "with_shell": True})
+        return dict.__getitem__(self, name)
+
+
+class _LazyQuiet(_Lazy):
+    """The same problems with a shell available but not mentioned: does the session reach for
+    it on its own? Used to test an instruction that says to compute rather than work in the head.
+    The program-tracing type is left out, because its wording forbids running the program."""
+
+    def __init__(self, level):
+        super().__init__(level)
+        for name in [n for n in self if n.startswith("trace_")]:
+            dict.__delitem__(self, name)
+
+    def __getitem__(self, name):
+        if dict.__getitem__(self, name) is None:
+            kind, k = name.rsplit("_", 1)
+            q, a = problem(kind, self.level, int(k) - 1)
+            dict.__setitem__(self, name, {"prompt": q + END, "answer": a.lower(), "exact": True,
+                                          "with_shell": True})
+        return dict.__getitem__(self, name)
+
+
 CEIL_REASON_TASKS = tasks()
+CEIL_REASON_TASKS.update({f"ceil_reason_tool_L{level + 1}": _LazyTool(level) for level in (4, 5)})
+CEIL_REASON_TASKS.update({f"ceil_reason_quiet_L{level + 1}": _LazyQuiet(level) for level in (4, 5)})
 
 if __name__ == "__main__":
     import time

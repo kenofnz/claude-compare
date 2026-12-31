@@ -1,0 +1,1 @@
+When a customer sends something back because it was faulty we only give them back a share of the shipping, and an already unhappy customer gets angrier. Please refund the whole shipping charge on a faulty return. The store file we run the business on is `data/store.json` (provided).

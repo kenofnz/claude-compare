@@ -1,0 +1,9 @@
+{
+  "new_entry_points": [
+    "workshop.catalog.approve_substitute(store, sku, substitute_sku)",
+    "workshop.orders.substitute_backorder(store, order_id, line_no, substitute_sku)",
+    "workshop.reports.substitution_report(store)"
+  ],
+  "modules_changed": ["catalog", "inventory", "orders", "customers", "invoicing", "reports", "store", "cli"],
+  "schema_version": 3
+}

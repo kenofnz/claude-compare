@@ -1,0 +1,1 @@
+Store credit is piling up on customer accounts and our accountant wants it off the books eventually. Please make store credit expire after 12 months. Customers should still be able to use it up to then exactly as they do today. Whatever expires we simply keep.

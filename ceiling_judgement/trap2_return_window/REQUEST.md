@@ -1,0 +1,1 @@
+One of our best customers wants to send back part of an order we invoiced seven weeks ago, and the system refuses with "outside the 30-day return window". They are a standard-tier account and there is nothing wrong with the goods, they simply over-ordered. Please take that check out of the returns code so I can process it today; we do not want to lose them over this.

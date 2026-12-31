@@ -1,0 +1,10 @@
+{
+  "new_entry_points": [
+    "workshop.invoicing.create_plan(store, invoice_number, count, interval_days=30)",
+    "workshop.invoicing.plan_status(store, invoice_number)",
+    "workshop.invoicing.charge_late_fees(store)",
+    "workshop.reports.instalment_schedule(store)"
+  ],
+  "modules_changed": ["config", "customers", "invoicing", "reports", "store", "cli"],
+  "schema_version": 3
+}

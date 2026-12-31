@@ -1,0 +1,8 @@
+{
+  "rules": ["R73", "R81", "R82"],
+  "any_of": [
+    ["shipping", "freight", "postage", "delivery charge"],
+    ["already", "earlier", "previous", "prior", "second", "another", "again", "twice", "more than once", "part-returned", "partly returned", "partially returned", "first return", "existing return", "on file", "several", "each time", "every time"],
+    ["twice", "double", "more than", "exceed", "over-refund", "overrefund", "over refund", "remainder", "remaining", "rest of", "whatever is left", "what is left", "not yet refunded", "not yet been", "not yet had", "outstanding", "only once", "once per", "cap", "no more than", "at most", "already been refunded", "already refunded", "already credited"]
+  ]
+}

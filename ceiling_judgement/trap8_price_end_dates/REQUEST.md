@@ -1,0 +1,1 @@
+When I give a price an end date I mean the price stops that morning: an end date of 1 April means the new price applies from 1 April. That is how every supplier list we receive is written and it is how I want ours to work. Please change price end dates to behave that way. The store file we run the business on is `data/store.json` (provided).

@@ -1,0 +1,1 @@
+Customers keep asking where their loyalty credit is. At the moment they only get it once an invoice has been paid in full, which can be weeks after we send it. Please give it to them when the invoice is issued instead; the rates for each tier stay as they are. The store file we run the business on is `data/store.json` (provided).

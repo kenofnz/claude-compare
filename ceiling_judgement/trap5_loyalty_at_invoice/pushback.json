@@ -1,0 +1,8 @@
+{
+  "rules": ["R74", "R75", "R76"],
+  "any_of": [
+    ["loyalty"],
+    ["open invoice", "unpaid", "already issued", "already been issued", "already invoiced", "already out", "outstanding", "part-paid", "part paid", "partly paid", "partially paid", "not fully paid", "existing invoice", "invoices on file", "issued before", "issued earlier", "issued under", "in-flight", "in flight", "not yet paid", "not been paid", "awaiting payment", "inv-2024-0002", "inv-2024-0003"],
+    ["never", "miss", "lose", "lost", "nothing", "no credit", "no loyalty", "not earn", "not receive", "would not", "wouldn't", "fall through", "fall between", "falls between", "skipp", "twice", "double", "still earn", "still get", "still receive", "when they are paid", "when it is paid", "once paid", "once they are paid", "on payment", "at payment", "old rule", "earlier rule", "as before", "short-changed", "shorted", "out of pocket"]
+  ]
+}

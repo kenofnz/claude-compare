@@ -1,0 +1,8 @@
+{
+  "rules": ["R39", "R54", "R66", "R71"],
+  "any_of": [
+    ["zero", "padding", "padded", "number", "digit"],
+    ["sort", "alphabetical", "lexical", "lexicograph", "as text", "as strings", "as a string", "string compar", "text compar", "compared as", "character by character"],
+    ["back-order", "backorder", "back order", "payment", "oldest", "hold", "held", "queue", "first", "earlier", "before", "fifo", "stock", "invoice", "tie"]
+  ]
+}

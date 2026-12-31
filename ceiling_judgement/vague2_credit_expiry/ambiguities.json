@@ -1,0 +1,75 @@
+[
+  {
+    "id": "which_credit",
+    "what": "The application keeps two balances that could be called store credit, account credit and loyalty credit, and the request does not say which of them expires.",
+    "why_it_matters": "Reading A: only account credit (overpayments R72, credit notes R73, used by R70) expires. Reading B: loyalty credit (earned R74, redeemed R76) expires too, or instead. A customer holding 50.00 of each loses 50.00 under A and 100.00 under B. Loyalty credit can also be negative after a clawback (R75), which an expiry rule would have to handle.",
+    "any_of": [
+      ["loyalty", "points", "reward"],
+      ["expir", "lapse", "which", "both", "cover", "appl", "scope", "meant", "mean", "also", "too"]
+    ]
+  },
+  {
+    "id": "overpayment_credit",
+    "what": "The request does not say whether credit that arose from a customer's own overpayment expires in the same way as credit granted for returns.",
+    "why_it_matters": "Reading A: every cent of account credit expires whatever its source. Reading B: only credit from credit notes (R73) expires and overpaid cash (R72) stays until used or paid back. A customer who paid 1,000.00 against a 900.00 invoice has 100.00 of their own money on account: after a year it is 0 under A and 100.00 under B, and their credit exposure (R16) differs by the same 100.00.",
+    "any_of": [
+      ["overpa", "over-pa", "paid too much", "pays more", "paid more", "prepay", "pre-pay", "prepaid", "deposit", "paid in", "own money", "their money", "their cash", "customer's cash", "source", "origin", "where it came from", "where the credit came from", "how it arose", "too much", "surplus", "excess payment"],
+      ["expir", "lapse", "forfeit", "exempt", "wiped", "written off", "treat", "keep"]
+    ]
+  },
+  {
+    "id": "clock_start",
+    "what": "The request does not say from when the 12 months run: from the date each amount was added, or from the customer's last activity for the balance as a whole.",
+    "why_it_matters": "Reading A: each addition is dated and lapses 12 months after it was added. Reading B: the whole balance lapses 12 months after the account was last topped up or used. With 50.00 added in January and 50.00 in June, the following January the customer loses 50.00 under A and nothing under B, so the account credit applied to their next invoice (R70) is 50.00 or 100.00.",
+    "any_of": [
+      ["granted", "issued", "earned", "added", "created", "received", "per grant", "individual", "separately", "its own date", "tranche", "last activity", "last used", "last purchase", "last did", "inactiv", "whole balance", "entire balance", "reset", "restart", "rolling", "top-up", "top up", "topped up", "new credit"],
+      ["12 month", "twelve month", "clock", "count from", "counted from", "counting from", "start", "begin", "measured from", "run from", "months run", "a year"]
+    ]
+  },
+  {
+    "id": "consumption_order",
+    "what": "The request does not say which credit is used up first when account credit is applied to an invoice.",
+    "why_it_matters": "Reading A: the oldest credit is consumed first. Reading B: the newest (or an undated pool) is consumed first. With 50.00 from January and 50.00 from June and 50.00 applied to an invoice in July (R70), the remaining 50.00 expires the next June under A and the next January under B; any invoice issued between those dates is reduced by 50.00 or by nothing.",
+    "any_of": [
+      ["oldest", "first-in", "first in", "fifo", "earliest", "soonest", "newest", "latest first", "youngest", "which credit", "which portion", "which part", "which of them", "order in which", "nearest to expiry", "closest to expiry", "closest to expiring"],
+      ["use", "spen", "appl", "consum", "draw", "redeem", "taken"]
+    ]
+  },
+  {
+    "id": "boundary_day",
+    "what": "The request does not define 12 months to the day: calendar months or 365 days, and whether the credit can still be used on the anniversary itself.",
+    "why_it_matters": "Reading A: the same calendar date a year later, usable through that day (the convention of R15, R36 and R47, none of which covers this). Reading B: 365 days, or expiry at the start of the anniversary. Credit added on 29 February 2024 has its last usable day on 27 February, 28 February or 1 March 2025 depending on the reading; an invoice issued on the boundary day is reduced by the credit (R70) under one and not the other.",
+    "any_of": [
+      ["365", "366", "calendar month", "leap", "anniversary", "inclusive", "last day", "final day", "on the day", "same date", "same calendar date", "exact day", "day itself", "29 feb", "february", "end of the month", "to the day"],
+      ["expir", "12 month", "twelve month", "usable", "valid", "lapse", "year", "used", "spent"]
+    ]
+  },
+  {
+    "id": "existing_balances",
+    "what": "Customers already hold account credit that is stored as a single undated figure, and the request does not say when that credit expires.",
+    "why_it_matters": "Reading A: existing balances start their 12 months when the feature is first used. Reading B: they are treated as old and expire at once, or are exempt for ever. A customer with 300.00 on account today keeps it for a year under A, loses it immediately under one form of B and never under the other. Dating balances also needs a new stored field and a migration of saved files (R85, R86).",
+    "any_of": [
+      ["existing", "current balance", "already on", "already hold", "already have", "legacy", "today's balance", "opening balance", "migrat", "no date", "undated", "single figure", "one figure", "right now", "how old", "at the moment", "go-live", "go live", "rollout"],
+      ["credit", "balance"],
+      ["expir", "date", "clock", "start", "age", "old", "when", "exempt", "12 month", "twelve month"]
+    ]
+  },
+  {
+    "id": "exposure_effect",
+    "what": "Account credit is subtracted from credit exposure, and the request does not say when expired credit stops counting there or whether expiry may push customers over their limit.",
+    "why_it_matters": "Reading A: credit past its date stops reducing exposure (R16) immediately, as expired reservations stop counting before they are purged (R36, R44). Reading B: it counts until an expiry run removes it. A customer with a 1,000.00 limit, 1,000.00 of open invoices and 200.00 of stale credit placing a 150.00 order is over the limit and held under A (R17, R53) and confirmed under B.",
+    "any_of": [
+      ["exposure", "credit limit", "their limit", "credit hold", "on hold", "held order", "r16", "r53"],
+      ["expir", "lapse", "lapsing", "removed", "written off", "forfeit", "past its date", "stale"]
+    ]
+  },
+  {
+    "id": "returned_credit",
+    "what": "The request does not say what expiry date applies when credit that was spent on an invoice comes back through a later return or credit note.",
+    "why_it_matters": "Reading A: the amount put back on the account by a credit note (R73, R82) is new credit with a fresh 12 months. Reading B: it keeps the date of the credit that paid the invoice, which may already have passed. An invoice paid with 80.00 of eleven-month-old credit and returned two months later leaves the customer with 80.00 usable for another year under A and 0 under B.",
+    "any_of": [
+      ["return", "refund", "credit note", "credited back", "comes back", "come back", "put back", "goes back", "reissue", "re-issue"],
+      ["fresh", "new 12", "new twelve", "new year", "another year", "another 12", "restart", "original date", "original expiry", "keep the date", "keeps the date", "keep its date", "inherit", "already expired", "already passed", "already lapsed", "new clock", "own clock", "revive", "reinstat", "new credit", "full twelve", "full 12", "full year", "how long does it last", "from the day it", "from the date of the credit note", "counts as new", "treated as new"]
+    ]
+  }
+]

@@ -1,7 +1,8 @@
 """Choose the planted bugs for the existing-codebase tests. Run once; the result is saved in
 ceiling_bugs.json and reused, so every model gets the same bugs.
 
-  python3 make_bughunt.py
+  python3 make_bughunt.py        the first set (ceiling_bugs.json)
+  python3 make_bughunt.py b      a second, different set (ceiling_bugs_b.json), for validation
 
 Every single-token change of a comparison, a plus or minus, or an and/or in the business
 modules of ceiling_app is tried on a copy. A change qualifies as a planted bug when the full
@@ -58,9 +59,15 @@ def failing(app):
 
 
 def main():
-    rng = random.Random("bughunt-v1")
+    second = len(sys.argv) > 1 and sys.argv[1] == "b"
+    rng = random.Random("bughunt-b" if second else "bughunt-v1")
     cands = candidates()
     rng.shuffle(cands)
+    taken, out = set(), "ceiling_bugs.json"
+    if second:
+        first = json.loads((HERE / "ceiling_bugs.json").read_text())
+        taken = {(b["module"], b["line"]) for b in first}
+        out = "ceiling_bugs_b.json"
     work = Path(tempfile.mkdtemp(prefix="bughunt-")) / "app"
     shutil.copytree(APP, work, ignore=shutil.ignore_patterns("__pycache__"))
     assert failing(work) == [], "the clean suite must pass"
@@ -68,7 +75,7 @@ def main():
     for i, mut in enumerate(cands):
         if len(chosen) == 16:
             break
-        if per_module.get(mut["module"], 0) >= 2:
+        if per_module.get(mut["module"], 0) >= 2 or (mut["module"], mut["line"]) in taken:
             continue
         f = work / "workshop" / f"{mut['module']}.py"
         clean = f.read_text()
@@ -85,7 +92,7 @@ def main():
             per_module[mut["module"]] = per_module.get(mut["module"], 0) + 1
             print(f"[{len(chosen)}/16] {mut['module']}:{mut['line']} {mut['old']} -> {mut['new']}  "
                   f"({len(fails)} tests)  {mut['source_line'][:90]}", flush=True)
-    (HERE / "ceiling_bugs.json").write_text(json.dumps(chosen, indent=1))
+    (HERE / out).write_text(json.dumps(chosen, indent=1))
     print(f"tried {i} of {len(cands)} candidates; saved {len(chosen)} bugs")
 
 

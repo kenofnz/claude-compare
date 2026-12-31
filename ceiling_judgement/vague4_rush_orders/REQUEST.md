@@ -1,0 +1,1 @@
+Some customers need their order in a hurry and are happy to pay for it. Add a rush option when placing an order: we charge 15% extra and the order jumps the queue for stock. Everything else about the order should work as it does now.

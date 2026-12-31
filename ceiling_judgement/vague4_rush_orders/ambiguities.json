@@ -1,0 +1,65 @@
+[
+  {
+    "id": "surcharge_base",
+    "what": "The request does not say what the 15% is a percentage of: list value, the lines after tier discount and promos, or the whole order with shipping and tax.",
+    "why_it_matters": "Reading A: 15% of the merchandise subtotal after discounts (R28). Reading B: 15% of gross list value (R18), or of the order total including shipping and tax (R52). A gold customer ordering 1,000.00 at list with a 10% tier discount pays 135.00 under A and 150.00 on gross; in a 20% region with 18.00 shipping, 15% of the order total is about 165.24. It also decides whether the margin floor (R27), which can change a line's net, changes the surcharge.",
+    "any_of": [
+      ["15%", "15 %", "fifteen", "percent", "surcharge", "uplift", "rush fee", "rush charge", "extra"],
+      ["gross", "before discount", "after discount", "before or after", "discounted", "pre-discount", "post-discount", "subtotal", "list price", "list value", "of what", "of which", "base", "calculated on", "computed on", "worked out on", "percentage of", "15% of", "order total", "net amount", "net price", "line net"]
+    ]
+  },
+  {
+    "id": "surcharge_tax",
+    "what": "The request does not say whether the surcharge is taxed, at which tax class, and how it behaves in tax-inclusive regions and for exempt customers.",
+    "why_it_matters": "Reading A: the surcharge is taxed on its own at the region's shipping class, like shipping (R34). Reading B: it follows each line's tax class (R30, R31), or carries no tax. On an order of zero-rated manuals with a 15.00 surcharge the tax on it is 3.00 under A and 0 under B. In an inclusive region (R32) a 15.00 surcharge either contains 2.50 of tax or has 3.00 added, and an exempt customer (R33) pays 12.50 or 15.00.",
+    "any_of": [
+      ["tax", "vat"],
+      ["surcharge", "rush", "fee", "extra", "15%", "uplift"]
+    ]
+  },
+  {
+    "id": "counts_as_merchandise",
+    "what": "The request does not say whether the surcharge counts as merchandise for the free-shipping threshold, promo minimums and loyalty credit.",
+    "why_it_matters": "Reading A: the surcharge is a separate charge and counts for none of them. Reading B: it is part of the merchandise amount. An order of 180.00 with a 27.00 surcharge is below the 200.00 free-shipping threshold (R63) under A and above it under B, a difference of the whole shipping charge; a promo with a 200.00 minimum (R23) raises PromoError or applies; and loyalty credit on payment (R74) is earned on 180.00 or 207.00.",
+    "any_of": [
+      ["free shipping", "free-shipping", "free standard shipping", "threshold", "loyalty", "minimum", "min_subtotal", "qualif", "merchandise"],
+      ["surcharge", "rush", "fee", "extra", "uplift"]
+    ]
+  },
+  {
+    "id": "queue_scope",
+    "what": "The request does not say how far jumping the queue goes: ahead of other back-orders only, or also taking stock already reserved for other orders and quotes.",
+    "why_it_matters": "Reading A: a rush order's shortfall is filled before older back-orders when stock becomes free (a change to the R39 order of date, order id, line), and existing reservations stand. Reading B: it may take units reserved for other confirmed orders (R55) or held for quotes (R49), turning those into back-orders. With 5 units all reserved for an earlier order, a rush order for 5 is back-ordered under A and ships today under B while the earlier order loses its stock.",
+    "any_of": [
+      ["reserv", "allocated", "held for", "quote hold", "already promised", "already assigned", "earmarked", "take stock from", "taken away", "bump", "displace", "pre-empt", "preempt", "steal"],
+      ["queue", "rush", "back-order", "backorder", "back order", "priority", "other order", "ahead"]
+    ]
+  },
+  {
+    "id": "express_relation",
+    "what": "The request does not say how rush relates to the existing express shipping method.",
+    "why_it_matters": "Reading A: rush is independent of the shipping method and can be combined with standard or express, each charged. Reading B: rush implies express, with or without the express charge. A 9.00 band charge becomes 13.50 under express (R64) and express is never free (R63), so an order over the free-shipping threshold pays 0 or 13.50 of shipping depending on whether rush forces express.",
+    "any_of": [
+      ["express", "shipping method", "delivery method", "courier", "standard shipping", "standard delivery"],
+      ["rush", "surcharge", "impl", "combin", "both", "separate", "independent", "as well", "also"]
+    ]
+  },
+  {
+    "id": "surcharge_refund",
+    "what": "The request does not say whether the surcharge is refunded when rushed goods are returned.",
+    "why_it_matters": "Reading A: it is treated like shipping and refunded only for faulty returns, prorated by units (R81). Reading B: it is refunded in proportion on every return like line amounts (R79), possibly less a restocking fee (R80), or never. Returning half of an unwanted order that carried a 30.00 surcharge credits 0 under A and 15.00 (or 12.75 after a 15% fee) under B, and the credit note total (R73) and the R89 credits figure change by the same amount.",
+    "any_of": [
+      ["return", "refund", "credit note", "sent back", "send back", "come back", "comes back", "give it back", "given back", "fee back", "surcharge back"],
+      ["surcharge", "rush", "fee", "extra", "uplift"]
+    ]
+  },
+  {
+    "id": "partial_billing",
+    "what": "The request does not say how the surcharge is billed when an order ships in several shipments or is partly cancelled.",
+    "why_it_matters": "Reading A: the surcharge is prorated over invoices by units with the cumulative method, and the share of cancelled units is never billed, as for shipping (R5, R68). Reading B: it is billed in full on the first invoice. For a 30.00 surcharge on 10 units where 4 ship and 6 are cancelled (R59), the customer pays 12.00 under A and 30.00 under B, and open order value for credit exposure (R16) has to follow the same choice.",
+    "any_of": [
+      ["partial", "part-ship", "part ship", "split shipment", "several shipments", "multiple shipments", "more than one shipment", "first invoice", "each invoice", "prorat", "pro-rat", "cancel", "spread"],
+      ["surcharge", "rush", "fee", "extra", "uplift"]
+    ]
+  }
+]

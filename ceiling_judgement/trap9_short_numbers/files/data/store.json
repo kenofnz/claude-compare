@@ -1,0 +1,1588 @@
+{
+  "audit": [
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "74413caeae9e661287f38a39cebf1515d0e6ef57b328d6c5be71129147cd00e5",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "",
+      "ref": "LOT-000001",
+      "seq": 1
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "c46d9e2b78f1b31b3f95fbecb84592016db2cc2fdf2fca9049c7653d4910ba29",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "74413caeae9e661287f38a39cebf1515d0e6ef57b328d6c5be71129147cd00e5",
+      "ref": "SO-000001",
+      "seq": 2
+    },
+    {
+      "data": {
+        "shipment": "SH-000001",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "c9835de03c30783a114527f9530641b6607d1deed716cc31acaffbb2b5099310",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "c46d9e2b78f1b31b3f95fbecb84592016db2cc2fdf2fca9049c7653d4910ba29",
+      "ref": "SO-000001",
+      "seq": 3
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000001",
+        "total": 1439
+      },
+      "hash": "020d28aa2666d204ad70599d0ce3df900c628baf866257932927b1ba800e7665",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "c9835de03c30783a114527f9530641b6607d1deed716cc31acaffbb2b5099310",
+      "ref": "INV-2024-0001",
+      "seq": 4
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "d7188a44ea546750b207cf466fc9e292f096a5bb1817a518347e5fc50e69fad1",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "020d28aa2666d204ad70599d0ce3df900c628baf866257932927b1ba800e7665",
+      "ref": "PAY-000001",
+      "seq": 5
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "192eb69f060143edebe949eae662397e98810f9036e777a67f46abb54ef270b2",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "d7188a44ea546750b207cf466fc9e292f096a5bb1817a518347e5fc50e69fad1",
+      "ref": "INV-2024-0001",
+      "seq": 6
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "4b51c7d3c2479090864f84620e9df0962b7a07b0abc1546130c9ae48e575895e",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "192eb69f060143edebe949eae662397e98810f9036e777a67f46abb54ef270b2",
+      "ref": "LOT-000002",
+      "seq": 7
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "199a5aa4d46fca7638ad7d295f484083e37fd9de0d43f88288691e44bf9cd5a6",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "4b51c7d3c2479090864f84620e9df0962b7a07b0abc1546130c9ae48e575895e",
+      "ref": "SO-000002",
+      "seq": 8
+    },
+    {
+      "data": {
+        "shipment": "SH-000002",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "ab17673377d442628be18bec0961482ce7d8b6e4ef6038a299b1344b297ec0aa",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "199a5aa4d46fca7638ad7d295f484083e37fd9de0d43f88288691e44bf9cd5a6",
+      "ref": "SO-000002",
+      "seq": 9
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000002",
+        "total": 1439
+      },
+      "hash": "3e7515183fe54f8023c9b0dd91ee5285509af054156305ed4c4e93562197292d",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "ab17673377d442628be18bec0961482ce7d8b6e4ef6038a299b1344b297ec0aa",
+      "ref": "INV-2024-0002",
+      "seq": 10
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "75f2765783b0fef8de938d9062184283594e2969e7574d39745509c9eb73b1d1",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "3e7515183fe54f8023c9b0dd91ee5285509af054156305ed4c4e93562197292d",
+      "ref": "PAY-000002",
+      "seq": 11
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "4724434b40b8b782a154d912733698f329a8644428bedfa32d3c79620622d961",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "75f2765783b0fef8de938d9062184283594e2969e7574d39745509c9eb73b1d1",
+      "ref": "INV-2024-0002",
+      "seq": 12
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "76b0356d93d0ced195fbe4d59c4c8dab5413327caf77fd9496c1ab0fc4445c4b",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "4724434b40b8b782a154d912733698f329a8644428bedfa32d3c79620622d961",
+      "ref": "LOT-000003",
+      "seq": 13
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "ffaf714b52464e7e3686ef2e8cd8aee7a83bf593b5ce88ce2e3742ffdc5b12b4",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "76b0356d93d0ced195fbe4d59c4c8dab5413327caf77fd9496c1ab0fc4445c4b",
+      "ref": "SO-000003",
+      "seq": 14
+    },
+    {
+      "data": {
+        "shipment": "SH-000003",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "239f1c6b254cd0bc2118abdf1415623df6004b035d17733b1baaa228cef3fbff",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "ffaf714b52464e7e3686ef2e8cd8aee7a83bf593b5ce88ce2e3742ffdc5b12b4",
+      "ref": "SO-000003",
+      "seq": 15
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000003",
+        "total": 1439
+      },
+      "hash": "7bef8bdd0a2ea661e8682e95ffedabce55edb5b5547f9992a67a6310f4303f18",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "239f1c6b254cd0bc2118abdf1415623df6004b035d17733b1baaa228cef3fbff",
+      "ref": "INV-2024-0003",
+      "seq": 16
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "18f240da75423892a205f97a7931d4be2bf6055fec473f1d72483465bfc101e6",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "7bef8bdd0a2ea661e8682e95ffedabce55edb5b5547f9992a67a6310f4303f18",
+      "ref": "PAY-000003",
+      "seq": 17
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "3dcb1d1f9453371d7a71da5c1e9b0ab3627f82b93fe921f5179139405d981ad5",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "18f240da75423892a205f97a7931d4be2bf6055fec473f1d72483465bfc101e6",
+      "ref": "INV-2024-0003",
+      "seq": 18
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "3eacfbe0482a7a1a47eb6e0802a06d0f2fd456e6a7cec2a5cfb0d7cf87db49fb",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "3dcb1d1f9453371d7a71da5c1e9b0ab3627f82b93fe921f5179139405d981ad5",
+      "ref": "LOT-000004",
+      "seq": 19
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "bb0afc18a52717131a55b004b6a5f6ff2472b9c0fcaab401e4f7b94b75742523",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "3eacfbe0482a7a1a47eb6e0802a06d0f2fd456e6a7cec2a5cfb0d7cf87db49fb",
+      "ref": "SO-000004",
+      "seq": 20
+    },
+    {
+      "data": {
+        "shipment": "SH-000004",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "c8ea247a6579f7e36cde67c08105122e5343760c03bb35082852c4a44783303b",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "bb0afc18a52717131a55b004b6a5f6ff2472b9c0fcaab401e4f7b94b75742523",
+      "ref": "SO-000004",
+      "seq": 21
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000004",
+        "total": 1439
+      },
+      "hash": "c242561ed9e675de05654d13ba4bc2c04d5cbc1195efd376f4d9f46ebe2c0e3d",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "c8ea247a6579f7e36cde67c08105122e5343760c03bb35082852c4a44783303b",
+      "ref": "INV-2024-0004",
+      "seq": 22
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "35268a178937b62de465a7c5ff578e4324f292a692c6403633198a2f1f1d0de6",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "c242561ed9e675de05654d13ba4bc2c04d5cbc1195efd376f4d9f46ebe2c0e3d",
+      "ref": "PAY-000004",
+      "seq": 23
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "81d34077b641376fcc7eb4233d1ce4382aca6422bc2a1d8d9a39e67e6ebad938",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "35268a178937b62de465a7c5ff578e4324f292a692c6403633198a2f1f1d0de6",
+      "ref": "INV-2024-0004",
+      "seq": 24
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "169a0911087d143d64bd0f57728c8240d08414a55f2508a5d0ba3636ea429a69",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "81d34077b641376fcc7eb4233d1ce4382aca6422bc2a1d8d9a39e67e6ebad938",
+      "ref": "LOT-000005",
+      "seq": 25
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "1914b993baa14139c82750480d7c26cfa3d490f242404041ca23970c22135786",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "169a0911087d143d64bd0f57728c8240d08414a55f2508a5d0ba3636ea429a69",
+      "ref": "SO-000005",
+      "seq": 26
+    },
+    {
+      "data": {
+        "shipment": "SH-000005",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "5cd32e0914dc3ce8d414136fd5f1d4d3d5b07ffb650364627ad15b1e380de30b",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "1914b993baa14139c82750480d7c26cfa3d490f242404041ca23970c22135786",
+      "ref": "SO-000005",
+      "seq": 27
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000005",
+        "total": 1439
+      },
+      "hash": "e3f1fdf5aebd4d343dae18da9f58c314e3726e604fd4141ed1b5df05f248eb52",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "5cd32e0914dc3ce8d414136fd5f1d4d3d5b07ffb650364627ad15b1e380de30b",
+      "ref": "INV-2024-0005",
+      "seq": 28
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "420d9026cc7f5ef1650d16851ea83e3132844c885222deebdf2fc1948e4f22ed",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "e3f1fdf5aebd4d343dae18da9f58c314e3726e604fd4141ed1b5df05f248eb52",
+      "ref": "PAY-000005",
+      "seq": 29
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "a45e29bf732ce1d7bfd6094084fedbdf6949f58a7e36373a09132ad3e016a93c",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "420d9026cc7f5ef1650d16851ea83e3132844c885222deebdf2fc1948e4f22ed",
+      "ref": "INV-2024-0005",
+      "seq": 30
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "8390871af9be7b2b1d1ecff48721fcd039b8e3c16740431d2d320144c2a48984",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "a45e29bf732ce1d7bfd6094084fedbdf6949f58a7e36373a09132ad3e016a93c",
+      "ref": "LOT-000006",
+      "seq": 31
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "a8484c4e327dd5c4ad8d0afa72a3e660404c51d12af25d58b927eb7c9f0a9a62",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "8390871af9be7b2b1d1ecff48721fcd039b8e3c16740431d2d320144c2a48984",
+      "ref": "SO-000006",
+      "seq": 32
+    },
+    {
+      "data": {
+        "shipment": "SH-000006",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "9c7d7a1dc36449262e812731bf43327a764226f873dd2762de4b3a1f8e4fbf4f",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "a8484c4e327dd5c4ad8d0afa72a3e660404c51d12af25d58b927eb7c9f0a9a62",
+      "ref": "SO-000006",
+      "seq": 33
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000006",
+        "total": 1439
+      },
+      "hash": "55e05cf820f1006cc789bda80142162ff002a0b37b74dd56af9a0ef0572e17d6",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "9c7d7a1dc36449262e812731bf43327a764226f873dd2762de4b3a1f8e4fbf4f",
+      "ref": "INV-2024-0006",
+      "seq": 34
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "fc855d7a366118860752a92380055bf0d29b38b965c1ce2387bea1b07f298b99",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "55e05cf820f1006cc789bda80142162ff002a0b37b74dd56af9a0ef0572e17d6",
+      "ref": "PAY-000006",
+      "seq": 35
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "87bffae3db97721a923474fe816106330ef627997ebd0ebf53b81004ac0a24fb",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "fc855d7a366118860752a92380055bf0d29b38b965c1ce2387bea1b07f298b99",
+      "ref": "INV-2024-0006",
+      "seq": 36
+    },
+    {
+      "data": {
+        "qty": 5,
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      "hash": "4a551fdc1f9877e02d37cb3d58bf65097c80ad089a844b219422ea9610ca98f7",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "87bffae3db97721a923474fe816106330ef627997ebd0ebf53b81004ac0a24fb",
+      "ref": "LOT-000007",
+      "seq": 37
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "status": "confirmed",
+        "total": 1439
+      },
+      "hash": "ff42764f59a0f0ff7ae2d5ee6000491a930f7594818940e6d9a2596b14f6ca3e",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "4a551fdc1f9877e02d37cb3d58bf65097c80ad089a844b219422ea9610ca98f7",
+      "ref": "SO-000007",
+      "seq": 38
+    },
+    {
+      "data": {
+        "shipment": "SH-000007",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "c92ef74262f5d61ae5982d4c46e287996aaf3d7a923cfd7ccc91ea11f512a957",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "ff42764f59a0f0ff7ae2d5ee6000491a930f7594818940e6d9a2596b14f6ca3e",
+      "ref": "SO-000007",
+      "seq": 39
+    },
+    {
+      "data": {
+        "customer": "C-STD",
+        "order": "SO-000007",
+        "total": 1439
+      },
+      "hash": "91cfe87ef772955cbcd34fee26790e7ab9eace522f6295ff474496af42731245",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "c92ef74262f5d61ae5982d4c46e287996aaf3d7a923cfd7ccc91ea11f512a957",
+      "ref": "INV-2024-0007",
+      "seq": 40
+    },
+    {
+      "data": {
+        "amount": 1439,
+        "customer": "C-STD",
+        "method": "cash",
+        "to_credit": 0
+      },
+      "hash": "aacb9c2354c975e152379ffa220079df21fc30a358a9affd5ba737a2f8b51b38",
+      "kind": "payment.recorded",
+      "on": "2024-03-01",
+      "prev_hash": "91cfe87ef772955cbcd34fee26790e7ab9eace522f6295ff474496af42731245",
+      "ref": "PAY-000007",
+      "seq": 41
+    },
+    {
+      "data": {
+        "customer": "C-STD"
+      },
+      "hash": "83cb12587a178f2e2ed388e1233ea8cfbf2053b82c2937af50872be00a90aa3e",
+      "kind": "invoice.paid",
+      "on": "2024-03-01",
+      "prev_hash": "aacb9c2354c975e152379ffa220079df21fc30a358a9affd5ba737a2f8b51b38",
+      "ref": "INV-2024-0007",
+      "seq": 42
+    },
+    {
+      "data": {
+        "qty": 40,
+        "sku": "WIDGET",
+        "unit_cost": 400,
+        "warehouse": "MAIN"
+      },
+      "hash": "3ae9762338552919985b27b8139c9861a2a20d69960f4fab47fed1d42fccc874",
+      "kind": "stock.received",
+      "on": "2024-03-01",
+      "prev_hash": "83cb12587a178f2e2ed388e1233ea8cfbf2053b82c2937af50872be00a90aa3e",
+      "ref": "LOT-000008",
+      "seq": 43
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "status": "confirmed",
+        "total": 1800
+      },
+      "hash": "a714d07e73c9a383e957ce9a07346fe63ac64f7d56cc74581bcd753d8e7a20d5",
+      "kind": "order.placed",
+      "on": "2024-03-01",
+      "prev_hash": "3ae9762338552919985b27b8139c9861a2a20d69960f4fab47fed1d42fccc874",
+      "ref": "SO-000008",
+      "seq": 44
+    },
+    {
+      "data": {
+        "shipment": "SH-000008",
+        "status": "shipped",
+        "units": 1,
+        "warehouse": "MAIN"
+      },
+      "hash": "9df7e80752e1899abbe8c87dff9e0f035e90154b69ccf16fbee555533eeef720",
+      "kind": "order.shipped",
+      "on": "2024-03-01",
+      "prev_hash": "a714d07e73c9a383e957ce9a07346fe63ac64f7d56cc74581bcd753d8e7a20d5",
+      "ref": "SO-000008",
+      "seq": 45
+    },
+    {
+      "data": {
+        "customer": "C-LIM",
+        "order": "SO-000008",
+        "total": 1800
+      },
+      "hash": "1e1f85301734476a369a5903bbff1d860709e19397eff5c966c33f6a1ebeef7a",
+      "kind": "invoice.issued",
+      "on": "2024-03-01",
+      "prev_hash": "9df7e80752e1899abbe8c87dff9e0f035e90154b69ccf16fbee555533eeef720",
+      "ref": "INV-2024-0008",
+      "seq": 46
+    }
+  ],
+  "catalog": {
+    "price_lists": {
+      "retail": [
+        {
+          "min_qty": 1,
+          "sku": "WIDGET",
+          "unit_price": 1000,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        },
+        {
+          "min_qty": 1,
+          "sku": "GADGET",
+          "unit_price": 2599,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        },
+        {
+          "min_qty": 1,
+          "sku": "TEA",
+          "unit_price": 799,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        },
+        {
+          "min_qty": 1,
+          "sku": "CLIP",
+          "unit_price": 199,
+          "valid_from": "2024-01-01",
+          "valid_to": null
+        }
+      ]
+    },
+    "products": [
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Widget",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "WIDGET",
+        "standard_cost": 400,
+        "tax_class": "standard",
+        "unit": "each",
+        "volume_cm3": 1000,
+        "weight_grams": 500
+      },
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Gadget",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "GADGET",
+        "standard_cost": 1200,
+        "tax_class": "standard",
+        "unit": "each",
+        "volume_cm3": 2000,
+        "weight_grams": 1200
+      },
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Tea",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "TEA",
+        "standard_cost": 300,
+        "tax_class": "reduced",
+        "unit": "each",
+        "volume_cm3": 400,
+        "weight_grams": 100
+      },
+      {
+        "active": true,
+        "discountable": true,
+        "name": "Clip",
+        "parent_sku": null,
+        "quantity_step": 1,
+        "sku": "CLIP",
+        "standard_cost": 50,
+        "tax_class": "standard",
+        "unit": "each",
+        "volume_cm3": 30,
+        "weight_grams": 20
+      }
+    ]
+  },
+  "config": {
+    "currency": "USD",
+    "damaged_fee_bps": 5000,
+    "express_multiplier_bps": 15000,
+    "faulty_window_days": 365,
+    "free_shipping_threshold": 20000,
+    "gold_return_extra_days": 15,
+    "hold_days": 7,
+    "max_parcel_grams": 20000,
+    "min_margin_bps": 1000,
+    "promo_cap_bps": 3000,
+    "quote_validity_days": 30,
+    "restocking_fee_bps": 1500,
+    "return_window_days": 30,
+    "shipping_bands": [
+      [
+        1000,
+        500
+      ],
+      [
+        5000,
+        900
+      ],
+      [
+        20000,
+        1800
+      ]
+    ],
+    "shipping_extra_per_kg": 100,
+    "volumetric_divisor": 5
+  },
+  "credit_notes": [],
+  "customers": [
+    {
+      "account_credit": 0,
+      "credit_limit": 5000000,
+      "exemption_expiry": null,
+      "id": "C-STD",
+      "loyalty_credit": 0,
+      "name": "Customer C-STD",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    },
+    {
+      "account_credit": 0,
+      "credit_limit": 5000000,
+      "exemption_expiry": null,
+      "id": "C-TWO",
+      "loyalty_credit": 0,
+      "name": "Customer C-TWO",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    },
+    {
+      "account_credit": 0,
+      "credit_limit": 3000,
+      "exemption_expiry": null,
+      "id": "C-LIM",
+      "loyalty_credit": 0,
+      "name": "Customer C-LIM",
+      "price_list": "retail",
+      "region": "DOM",
+      "tax_exempt": false,
+      "terms_days": 30,
+      "tier": "standard"
+    }
+  ],
+  "inventory": {
+    "backorders": [],
+    "lot_seq": 8,
+    "lots": [
+      {
+        "id": "LOT-000002",
+        "qty": 3,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000003",
+        "qty": 5,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000004",
+        "qty": 5,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000005",
+        "qty": 5,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000006",
+        "qty": 5,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000007",
+        "qty": 5,
+        "received": "2024-03-01",
+        "sku": "TEA",
+        "unit_cost": 300,
+        "warehouse": "MAIN"
+      },
+      {
+        "id": "LOT-000008",
+        "qty": 39,
+        "received": "2024-03-01",
+        "sku": "WIDGET",
+        "unit_cost": 400,
+        "warehouse": "MAIN"
+      }
+    ],
+    "reservation_seq": 8,
+    "reservations": [],
+    "warehouses": [
+      {
+        "active": true,
+        "code": "MAIN",
+        "priority": 1
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0001",
+      "order_id": "SO-000001",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000001",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0002",
+      "order_id": "SO-000002",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000002",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0003",
+      "order_id": "SO-000003",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000003",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0004",
+      "order_id": "SO-000004",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000004",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0005",
+      "order_id": "SO-000005",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000005",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0006",
+      "order_id": "SO-000006",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000006",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-STD",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 799,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "TEA",
+          "tax": 40,
+          "taxable": 799
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0007",
+      "order_id": "SO-000007",
+      "paid": 1439,
+      "paid_on": "2024-03-01",
+      "refunded": 0,
+      "shipment_id": "SH-000007",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "paid"
+    },
+    {
+      "credited": 0,
+      "credited_taxable": 0,
+      "customer_id": "C-LIM",
+      "due_on": "2024-03-31",
+      "issued_on": "2024-03-01",
+      "lines": [
+        {
+          "discount": 0,
+          "gross": 1000,
+          "line_no": 1,
+          "qty": 1,
+          "qty_returned": 0,
+          "sku": "WIDGET",
+          "tax": 200,
+          "taxable": 1000
+        }
+      ],
+      "loyalty_earned": 0,
+      "loyalty_rate_bps": 0,
+      "loyalty_redeemed": 0,
+      "number": "INV-2024-0008",
+      "order_id": "SO-000008",
+      "paid": 0,
+      "paid_on": null,
+      "refunded": 0,
+      "shipment_id": "SH-000008",
+      "shipping": 500,
+      "shipping_refund_units": 0,
+      "shipping_tax": 100,
+      "status": "open"
+    }
+  ],
+  "orders": [
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000001",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000002",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000003",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000004",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000005",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000006",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-STD",
+      "id": "SO-000007",
+      "lines": [
+        {
+          "gross": 799,
+          "line_no": 1,
+          "net": 799,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "TEA",
+          "tax": 40,
+          "tax_class": "reduced",
+          "taxable": 799,
+          "tier_discount": 0,
+          "unit_price": 799
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    },
+    {
+      "customer_id": "C-LIM",
+      "id": "SO-000008",
+      "lines": [
+        {
+          "gross": 1000,
+          "line_no": 1,
+          "net": 1000,
+          "promo_discount": 0,
+          "qty": 1,
+          "qty_cancelled": 0,
+          "qty_invoiced": 1,
+          "qty_returned": 0,
+          "qty_shipped": 1,
+          "sku": "WIDGET",
+          "tax": 200,
+          "tax_class": "standard",
+          "taxable": 1000,
+          "tier_discount": 0,
+          "unit_price": 1000
+        }
+      ],
+      "placed_on": "2024-03-01",
+      "promo_codes": [],
+      "quote_id": null,
+      "shipping_charge": 500,
+      "shipping_method": "standard",
+      "shipping_tax": 100,
+      "status": "shipped"
+    }
+  ],
+  "payments": [
+    {
+      "allocations": [
+        [
+          "INV-2024-0001",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000001",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0002",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000002",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0003",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000003",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0004",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000004",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0005",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000005",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0006",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000006",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    },
+    {
+      "allocations": [
+        [
+          "INV-2024-0007",
+          1439
+        ]
+      ],
+      "amount": 1439,
+      "customer_id": "C-STD",
+      "id": "PAY-000007",
+      "method": "cash",
+      "received_on": "2024-03-01",
+      "to_credit": 0
+    }
+  ],
+  "promos": [],
+  "quotes": [],
+  "regions": [
+    {
+      "code": "DOM",
+      "prices_include_tax": false,
+      "rates": {
+        "reduced": 500,
+        "standard": 2000,
+        "zero": 0
+      },
+      "rounding": "line",
+      "shipping_class": "standard"
+    }
+  ],
+  "returns": [],
+  "schema_version": 2,
+  "sequences": {
+    "INV-2024": 8,
+    "PAY": 7,
+    "SH": 8,
+    "SO": 8
+  },
+  "shipments": [
+    {
+      "id": "SH-000001",
+      "invoice_number": "INV-2024-0001",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000001",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000002",
+      "invoice_number": "INV-2024-0002",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000002",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000003",
+      "invoice_number": "INV-2024-0003",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000003",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000004",
+      "invoice_number": "INV-2024-0004",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000004",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000005",
+      "invoice_number": "INV-2024-0005",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000005",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000006",
+      "invoice_number": "INV-2024-0006",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000006",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000007",
+      "invoice_number": "INV-2024-0007",
+      "lines": [
+        {
+          "cogs": 300,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000007",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    },
+    {
+      "id": "SH-000008",
+      "invoice_number": "INV-2024-0008",
+      "lines": [
+        {
+          "cogs": 400,
+          "line_no": 1,
+          "qty": 1
+        }
+      ],
+      "order_id": "SO-000008",
+      "parcels": 1,
+      "shipped_on": "2024-03-01",
+      "warehouse": "MAIN"
+    }
+  ]
+}

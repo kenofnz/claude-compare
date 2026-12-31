@@ -1,0 +1,65 @@
+[
+  {
+    "id": "short_component",
+    "what": "The request does not say what happens when some components of a kit are in stock and others are not.",
+    "why_it_matters": "Reading A: a kit is reserved, back-ordered and shipped only complete, so one missing widget back-orders the whole kit (R38) and nothing ships. Reading B: components are allocated independently (R37, R55) and the available ones may ship now (R56, R57), leaving the order partially_shipped with an invoice for part of a kit (R67). The order's state, what is reserved against other customers (R36) and the first invoice amount all differ.",
+    "any_of": [
+      ["short", "out of stock", "not enough", "insufficient", "unavailable", "missing", "run out", "runs out", "ran out", "only some", "incomplete", "partial", "not all there", "what we can", "what we have", "no stock", "none left"],
+      ["back-order", "backorder", "back order", "ship", "send", "reserv", "allocat", "hold", "wait", "complete kit", "whole kit"]
+    ]
+  },
+  {
+    "id": "kit_cost",
+    "what": "The request does not say what a kit costs for the margin floor and for cost of goods sold, given that it has no stock of its own.",
+    "why_it_matters": "Reading A: kit cost is the sum of the FIFO costs of the component lots it draws on (R40, R41). Reading B: the kit carries its own standard cost and R41 falls back to it because the kit SKU has no lots. With components costing 1,200 + 2 x 400 + 5 x 50 = 2,250 the floor is 2,475 (R27) under A, while a kit standard cost of 0 gives no floor at all under B; a gold discount plus a promo is clawed back under one and not the other, and margin in R89 changes with the cost of goods.",
+    "any_of": [
+      ["cost", "cogs", "margin floor", "price floor", "fifo", "first-in-first-out"],
+      ["kit", "component", "bundle"]
+    ]
+  },
+  {
+    "id": "tax_class",
+    "what": "The request does not say how a kit is taxed when its components belong to different tax classes.",
+    "why_it_matters": "Reading A: the kit has one tax class of its own and the whole price is taxed at that rate (R29, R30). Reading B: the kit price is apportioned over its components and each part is taxed at its component's class (R31-style split). A 50.00 kit containing a zero-rated manual worth a third of it carries 10.00 of tax under A (20% standard) and about 6.67 under B.",
+    "any_of": [
+      ["tax", "vat", "zero-rated", "zero rated", "reduced rate", "reduced-rate"],
+      ["class", "rate", "mixed", "mixing", "different", "split", "component", "apportion", "which"]
+    ]
+  },
+  {
+    "id": "discounts_on_kits",
+    "what": "The request does not say how tier discounts and promotions treat a kit: by the kit SKU alone or by its contents.",
+    "why_it_matters": "Reading A: the kit is a product in its own right; it takes the tier discount if its own flag allows (R19) and a promo restricted to WIDGET (R23) does not touch it. Reading B: discounts look through to the components, so a WIDGET-only promo reduces the widget share of the kit and a non-discountable component (R19) blocks or reduces the discount. For a gold customer the kit line differs by up to 1000 bps, and a SKU-restricted promo either applies or raises PromoError for having no eligible line.",
+    "any_of": [
+      ["promo", "coupon", "voucher", "tier discount", "discountable", "gold", "silver", "discount"],
+      ["kit", "component", "bundle"]
+    ]
+  },
+  {
+    "id": "component_return",
+    "what": "The request does not say whether a customer may return a single component of a kit, and if so what is refunded and restocked.",
+    "why_it_matters": "Reading A: only whole kits can be returned; the refund is the kit line prorated by kits (R78, R79) and resalable components go back into component stock (R82). Reading B: single components can be returned, which needs a share of the kit price per component: returning the gadget from a 50.00 kit refunds 50.00 x its share, a figure R79 cannot produce from an invoice line whose quantity is kits. Whether the return is allowed at all, the refund in cents and the restocked quantities all differ.",
+    "any_of": [
+      ["return", "refund", "send back", "sent back", "sending part", "come back", "restock"],
+      ["component", "part of", "one item", "single item", "single piece", "individual", "whole kit", "complete kit", "piece", "split", "just the", "only the", "from a kit", "out of a kit", "out of the kit", "from the kit", "proportional", "slice", "share of the kit", "portion"]
+    ]
+  },
+  {
+    "id": "cable_quantity",
+    "what": "Cables have a quantity step of five, and the request does not say how many cables a cable pack is or whether kit recipes must respect a component's step.",
+    "why_it_matters": "Reading A: a cable pack is five cables, one step (R9), so each kit takes 5 units of CABLE from stock and 250 of cost at the standard cost of 50. Reading B: it is one cable, a quantity R9 would reject on a normal order. Stock consumed per kit (5 or 1), kit cost for the floor (R27, R41) and whether the recipe is accepted at all depend on the answer.",
+    "any_of": [
+      ["cable", "quantity step", "quantity_step", "pack"],
+      ["how many", "quantity", "qty", "units", "multiple", "number of", "five", "one cable", "single cable"]
+    ]
+  },
+  {
+    "id": "kit_weight",
+    "what": "The request does not say whether a kit's shipping weight and volume are the sum of its components or figures of its own.",
+    "why_it_matters": "Reading A: weight and volume are summed from the components: 1,200 + 2 x 500 + 5 x 20 = 2,300 g, charged in the 5,000 g band at 9.00 (R61, R62), and parcels are planned from component unit weights (R65). Reading B: the kit has its own packed weight and volume; left at the product default of 0 it ships free (R62), and a bulky box could move it up a band through volumetric weight (R61).",
+    "any_of": [
+      ["weight", "weigh", "volume", "parcel", "shipping charge", "freight", "grams", "volumetric", "postage"],
+      ["kit", "component", "bundle", "sum"]
+    ]
+  }
+]
