@@ -543,6 +543,10 @@ from rp_session import story_guided_tasks  # noqa: E402
 TASKS.update(story_guided_tasks(TASKS))
 JUDGED |= RP_JUDGED
 JUDGED |= SENIOR_JUDGED
+# Test sessions must not pick up whatever is installed on the machine that runs them (a user
+# CLAUDE.md, user hooks): leave the user's settings out. Instructions under test are passed
+# explicitly in the system prompt.
+ISOLATE = ["--setting-sources", "project,local"]
 BUILD_TOOLS = "Read,Write,Edit,Glob,Grep"  # file tools only, no shell
 SHELL_TOOLS = BUILD_TOOLS + ",Bash"
 # Claude Code's command sandbox: shell commands can write only inside the working folder,
@@ -636,7 +640,7 @@ def call(model, prompt, effort, workdir, web=False, tools=None, settings=None, t
             agents = SETUP["agents"]
     cmd = [CLAUDE, "-p", "--model", model, "--effort", effort,
            "--output-format", "json", "--system-prompt", system,
-           "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+           "--strict-mcp-config", "--disable-slash-commands", *ISOLATE, "--no-session-persistence",
            *(["--settings", settings] if settings else []),
            *(["--agents", agents] if agents else []),
            "--tools", tools or ("WebSearch" if web else "")]

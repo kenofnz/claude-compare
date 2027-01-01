@@ -306,7 +306,7 @@ def grade(d):
 
 def turn(model, effort, prompt, d, sid, first, system, tools, shell, timeout=1800):
     cmd = [c.CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "json",
-           "--system-prompt", system, "--strict-mcp-config", "--disable-slash-commands",
+           "--system-prompt", system, "--strict-mcp-config", "--disable-slash-commands", *c.ISOLATE,
            *(["--settings", c.SANDBOX_SETTINGS] if shell else []),
            "--autocompact", str(WINDOW), "--tools", tools, "--permission-mode", "acceptEdits",
            *(["--session-id", sid] if first else ["--resume", sid]),

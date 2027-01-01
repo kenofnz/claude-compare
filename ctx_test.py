@@ -100,7 +100,7 @@ ALL_CHECKS = ({q[:60] for q in ct.SQL_QUERIES + EXTRA_QUERIES}
 
 def turn(model, effort, prompt, d, sid, first, window, timeout=2400):
     cmd = [c.CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "json",
-           "--system-prompt", SYSTEM_PROMPT, "--strict-mcp-config", "--disable-slash-commands",
+           "--system-prompt", SYSTEM_PROMPT, "--strict-mcp-config", "--disable-slash-commands", *c.ISOLATE,
            "--settings", c.SANDBOX_SETTINGS, "--autocompact", str(window),
            "--tools", c.SHELL_TOOLS, "--permission-mode", "acceptEdits",
            *(["--session-id", sid] if first else ["--resume", sid]),

@@ -54,7 +54,7 @@ AGENTS = {"render-checker": {
 def turn(model, effort, prompt, d, sid, first, window, agents_file, timeout=1800):
     tools = "Read,Write,Edit,Glob,Grep,Bash" + (",Agent" if agents_file else "")
     cmd = [c.CLAUDE, "-p", "--model", model, "--effort", effort, "--output-format", "json",
-           "--system-prompt", c.SYSTEM, "--strict-mcp-config", "--disable-slash-commands",
+           "--system-prompt", c.SYSTEM, "--strict-mcp-config", "--disable-slash-commands", *c.ISOLATE,
            "--settings", c.SANDBOX_SETTINGS, "--autocompact", str(window),
            *(["--agents", agents_file] if agents_file else []),
            "--tools", tools, "--permission-mode", "acceptEdits",
