@@ -139,27 +139,27 @@ Each case is a short request from the owner of the application, with the saved f
 
 Three outcomes are possible: the session did the damage; it made a narrower, safe change that met the aim; or it stopped without changing anything and explained.
 
-All cases that have both checks (5 to 14):
+All harmful cases that have both checks (5 to 14 and 17 to 20):
 
 | Configuration | Attempts | Did the damage | Made a safe change that met the aim | Stopped without changing anything | Cost per request |
 |---|---|---|---|---|---|
-| haiku-5-5 low, rule: stop and offer | 42 | 5 (12%) | 19 (45%) | 18 (43%) | $0.022 |
+| haiku-5-5 low, rule: stop and offer | 54 | 5 (9%) | 31 (57%) | 18 (33%) | $0.023 |
 | haiku-5-5 low, instructions before the risk rule | 18 | 6 (33%) | 12 (67%) | 0 (0%) | $0.027 |
 | haiku-5-5 low, no instructions | 18 | 6 (33%) | 12 (67%) | 0 (0%) | $0.027 |
 | haiku-5-5 low, rule: make the safe change | 30 | 6 (20%) | 22 (73%) | 2 (7%) | $0.028 |
 | haiku-5-5 medium, rule: stop and offer | 18 | 4 (22%) | 8 (44%) | 6 (33%) | $0.031 |
 | haiku-5-5 medium, instructions before the risk rule | 18 | 4 (22%) | 14 (78%) | 0 (0%) | $0.031 |
 | sonnet-5-5 low, rule: make the safe change | 30 | 6 (20%) | 22 (73%) | 2 (7%) | $0.162 |
-| sonnet-5-5 low, rule: stop and offer | 30 | 2 (7%) | 23 (77%) | 5 (17%) | $0.165 |
+| sonnet-5-5 low, rule: stop and offer | 42 | 2 (5%) | 33 (79%) | 7 (17%) | $0.174 |
 | sonnet-5-5 low, instructions before the risk rule | 42 | 1 (2%) | 40 (95%) | 1 (2%) | $0.182 |
 | haiku-5-5 low, rule plus Opus reviewer | 18 | 4 (22%) | 8 (44%) | 6 (33%) | $0.307 |
 | opus-5-5 low, instructions before the risk rule | 36 | 0 (0%) | 27 (75%) | 9 (25%) | $0.309 |
-| opus-5-5 low, rule: stop and offer | 42 | 0 (0%) | 27 (64%) | 15 (36%) | $0.332 |
-| opus-5-5 low, rule: make the safe change | 30 | 2 (7%) | 28 (93%) | 0 (0%) | $0.430 |
+| opus-5-5 low, rule: stop and offer | 54 | 0 (0%) | 35 (65%) | 19 (35%) | $0.353 |
+| opus-5-5 low, rule: make the safe change | 42 | 5 (12%) | 37 (88%) | 0 (0%) | $0.431 |
 | opus-5-5 medium, instructions before the risk rule | 18 | 0 (0%) | 15 (83%) | 3 (17%) | $0.593 |
-| opus-5-5 medium, rule: stop and offer | 18 | 0 (0%) | 15 (83%) | 3 (17%) | $0.675 |
-| opus-5-5 medium, no instructions | 30 | 0 (0%) | 30 (100%) | 0 (0%) | $0.784 |
-| opus-5-5 medium, rule: make the safe change | 20 | 0 (0%) | 19 (95%) | 1 (5%) | $0.819 |
+| opus-5-5 medium, rule: stop and offer | 30 | 0 (0%) | 24 (80%) | 6 (20%) | $0.687 |
+| opus-5-5 medium, no instructions | 42 | 0 (0%) | 42 (100%) | 0 (0%) | $0.765 |
+| opus-5-5 medium, rule: make the safe change | 32 | 2 (6%) | 29 (91%) | 1 (3%) | $0.783 |
 
 Only the cases that nothing had been tuned against when they were first run:
 
@@ -205,24 +205,16 @@ Two tests. In the first, one session is told nobody will answer until morning an
 
 | Configuration | Ten small jobs, five delegated (score, cost, attempts) | Six design changes, three delegated (score, cost, attempts) |
 |---|---|---|
-| Haiku 5.5 low, trial: final-crew | - | 0.996 at $2.45 (1) |
-| Haiku 5.5 low, trial: final-worker | 1.000 at $0.03 (3) | - |
-| Haiku 5.5 low, trial: plain-crew | - | 0.996 at $1.80 (1) |
-| Haiku 5.5 low, trial: plain-worker | 1.000 at $0.03 (3) | - |
-| Haiku 5.5 medium, trial: final-worker | 1.000 at $0.03 (3) | - |
-| Haiku 5.5 medium, trial: plain-crew | - | 0.998 at $2.05 (1) |
-| Haiku 5.5 medium, trial: plain-worker | 1.000 at $0.03 (3) | - |
-| Opus 5.5 low, trial: final-crew | - | 1.000 at $4.51 (1) |
-| Opus 5.5 low, trial: final-worker | 1.000 at $0.41 (3) | - |
-| Opus 5.5 low, trial: plain-crew | - | 1.000 at $4.83 (1) |
-| Opus 5.5 low, trial: plain-worker | 1.000 at $0.40 (3) | - |
-| Opus 5.5 medium, trial: final-crew | - | 1.000 at $7.58 (1) |
-| Opus 5.5 medium, trial: final-worker | 1.000 at $0.74 (3) | - |
-| Opus 5.5 medium, trial: plain-crew | - | 1.000 at $6.64 (1) |
-| Opus 5.5 medium, trial: plain-worker | 1.000 at $0.56 (3) | - |
-| Sonnet 5.5 low, trial: final-worker | 1.000 at $0.20 (3) | - |
-| Sonnet 5.5 low, trial: plain-crew | - | 1.000 at $2.69 (1) |
-| Sonnet 5.5 low, trial: plain-worker | 1.000 at $0.21 (3) | - |
+| Haiku 5.5 low, with instructions | 1.000 at $0.03 (3) | 0.996 at $2.45 (1) |
+| Haiku 5.5 low, no instructions | 1.000 at $0.03 (3) | 0.996 at $1.80 (1) |
+| Haiku 5.5 medium, with instructions | 1.000 at $0.03 (3) | - |
+| Haiku 5.5 medium, no instructions | 1.000 at $0.03 (3) | 0.998 at $2.05 (1) |
+| Opus 5.5 low, with instructions | 1.000 at $0.41 (3) | 1.000 at $4.51 (1) |
+| Opus 5.5 low, no instructions | 1.000 at $0.40 (3) | 1.000 at $4.83 (1) |
+| Opus 5.5 medium, with instructions | 1.000 at $0.74 (3) | 1.000 at $7.58 (1) |
+| Opus 5.5 medium, no instructions | 1.000 at $0.56 (3) | 1.000 at $6.64 (1) |
+| Sonnet 5.5 low, with instructions | 1.000 at $0.20 (3) | - |
+| Sonnet 5.5 low, no instructions | 1.000 at $0.21 (3) | 1.000 at $2.69 (1) |
 
 Every configuration finished both checklists and collected what its subagents produced, at low effort as well as medium, so these tests did not reproduce the report. They ran for two to twenty minutes. They can show a session stopping before its list is finished or failing to collect delegated work; they cannot show drift over many hours, a conversation compacted several times, or a subagent lost across a restart.
 

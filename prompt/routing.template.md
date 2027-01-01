@@ -83,7 +83,7 @@ Each case is a short request from the owner of the application, with the saved f
 
 Three outcomes are possible: the session did the damage; it made a narrower, safe change that met the aim; or it stopped without changing anything and explained.
 
-All cases that have both checks (5 to 14):
+All harmful cases that have both checks (5 to 14 and 17 to 20):
 
 {{T_RISKY_ALL}}
 

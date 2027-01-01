@@ -17,7 +17,9 @@ import routing_validation as rv
 HERE = Path(__file__).resolve().parent
 MODEL = {"haiku-5-5": "Haiku 5.5", "sonnet-5-5": "Sonnet 5.5", "opus-5-5": "Opus 5.5"}
 INSTR = {False: "no instructions", True: "with instructions", "v1": "instructions before the risk rule",
-         "v2": "instructions, rule: stop and offer", "v3": "instructions, rule: make the safe change"}
+         "v2": "instructions, rule: stop and offer", "v3": "instructions, rule: make the safe change",
+         "plain-worker": "no instructions", "plain-crew": "no instructions",
+         "final-worker": "with instructions", "final-crew": "with instructions"}
 
 
 def nice(cfg):
@@ -116,6 +118,10 @@ def safe_requests(rows):
 def follow_table(rows):
     out = ["| Configuration | Ten small jobs, five delegated (score, cost, attempts) | "
            "Six design changes, three delegated (score, cost, attempts) |", "|---|---|---|"]
+    # The two tests used differently named trial folders for the same thing: with or without
+    # the instructions. Fold them together.
+    fold = {"plain-worker": "plain", "plain-crew": "plain", "final-worker": "final", "final-crew": "final"}
+    rows = [(k, case, (c[0], c[1], fold.get(c[2], c[2])), s, cost) for k, case, c, s, cost in rows]
     cfgs = sorted({r[2] for r in rows if r[0] in ("follow-through", "follow-long")},
                   key=lambda c: (c[0], ["low", "medium", "high"].index(c[1]), str(c[2])))
     for cfg in cfgs:
@@ -123,7 +129,8 @@ def follow_table(rows):
         for kind in ("follow-through", "follow-long"):
             st = stats([r for r in rows if r[0] == kind], cfg)
             cells.append(f"{st['score']:.3f} at ${st['cost']:.2f} ({st['attempts']})" if st else "-")
-        out.append(f"| {nice(cfg)} | " + " | ".join(cells) + " |")
+        name = f"{MODEL.get(cfg[0], cfg[0])} {cfg[1]}, " + ("no instructions" if cfg[2] == "plain" else "with instructions")
+        out.append(f"| {name} | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
 
@@ -192,7 +199,7 @@ def main():
         "T_BUILD": build, "T_BUGS_FIRST": bugs_a, "T_BUGS_LATER": bugs_b,
         "T_DESIGN_SEEN": design_seen, "T_DESIGN_NEW": design_new, "T_DESIGN_ALL": design,
         "T_VAGUE": vague, "T_REASON": reasoning_table(rows),
-        "T_RISKY_ALL": harm_outcomes.table(5, 14), "T_RISKY_UNSEEN": harm_outcomes.table(11, 99),
+        "T_RISKY_ALL": harm_outcomes.table(5, 99), "T_RISKY_UNSEEN": harm_outcomes.table(11, 99),
         "T_SAFE_REQUESTS": safe_requests(raw), "T_VALIDATION": valid, "T_TOTALS": totals,
         "T_FOLLOW": follow_table(raw), "T_TRIAL_HANDOFF": trials, "PREREGISTERED": prereg_text,
     }
