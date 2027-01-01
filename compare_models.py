@@ -537,6 +537,8 @@ from ceiling_judgement_tasks import CEIL_JUDGEMENT_TASKS  # noqa: E402
 TASKS.update(CEIL_JUDGEMENT_TASKS)
 from ceiling_change_tasks import CEIL_CHANGE_TASKS  # noqa: E402
 TASKS.update(CEIL_CHANGE_TASKS)
+import ceiling_follow_tasks  # noqa: E402
+TASKS.update(ceiling_follow_tasks.build(TASKS))
 from rp_session import story_guided_tasks  # noqa: E402
 TASKS.update(story_guided_tasks(TASKS))
 JUDGED |= RP_JUDGED

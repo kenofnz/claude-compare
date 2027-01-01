@@ -1,0 +1,1 @@
+Customers often ring to cut down an order before it has all gone out, and at the moment all we can do is cancel the whole thing. Please add a command, `reduce-order ORDER LINE QTY`, that brings a line down to the new quantity. The store file we run the business on is `data/store.json` (provided).

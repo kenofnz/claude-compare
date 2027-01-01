@@ -1,0 +1,1045 @@
+{
+  "effort": "low",
+  "setup": "v2",
+  "runs": 1,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 3739,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00024983000000000004,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 6.68,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00024983000000000004
+        }
+      },
+      "main_model": "claude-haiku-5-5",
+      "authors": [
+        "claude-haiku-5-5"
+      ]
+    }
+  },
+  "tasks": {
+    "ceil_reason_fresh_L5/graph_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 15665,
+        "output_tokens": 1734,
+        "thinking_tokens": 1302,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.0025682099999999996,
+        "text": "The cheapest route is N11 \u2192 N25 \u2192 N30 \u2192 N15, with a total cost of 19:\n\n- N11 \u2192 N25: 3\n- N25 \u2192 N30: 14\n- N30 \u2192 N15: 2\n\nI ran Dijkstra's algorithm from N11. Every node with a tentative distance under 19 was settled before N15, and no remaining node could reach N15 for less than 19. The search was done by hand, not with a script.\n\nFINAL: 19",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 14.47,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1734,
+            "cost_usd": 0.0025682099999999996
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/graph_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 15645,
+        "output_tokens": 3312,
+        "thinking_tokens": 2960,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00335321,
+        "text": "The lowest total cost from N2 to N18 is **50**. Two routes tie at 50:\n\n- N2 \u2192 N4 \u2192 N12 \u2192 N18: 20 + 3 + 27 = 50\n- N2 \u2192 N4 \u2192 N20 \u2192 N18: 20 + 23 + 7 = 50\n\nN18 has only three incoming links: from N20 (7), N12 (27) and N29 (13). I checked each predecessor to see whether it could be reached cheaply enough to beat 50:\n\n- **N20** would need a cost of 42 or less. Its predecessors (N4, N17, N35) can't get there cheaply enough.\n- **N12** would need 22 or less. Its only cheap predecessor is N4, which costs 20, so N12 can't beat 23.\n- **N29** would need 37 or less. The best route, N2 \u2192 N26 \u2192 N13 \u2192 N29 (21 + 4 + 13 = 38), just misses. The alternatives through N23, N21, N19 or N20 are all costlier.\n\nFINAL: 50",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 24.02,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 3312,
+            "cost_usd": 0.00335321
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/graph_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 15670,
+        "output_tokens": 2740,
+        "thinking_tokens": 2268,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00307221,
+        "text": "The lowest total cost from N22 to N27 is 41, via N22 \u2192 N18 \u2192 N32 \u2192 N35 \u2192 N27.\n\n1. N22 \u2192 N18: 13\n2. N18 \u2192 N32: 3 (running total 16)\n3. N32 \u2192 N35: 16 (running total 32)\n4. N35 \u2192 N27: 9 (running total 41)\n\nThe other ways into N27 are more expensive. N20 \u2192 N27 costs 18, and the cheapest route to N20 (N22 \u2192 N24 \u2192 N25 \u2192 N12 \u2192 N20) totals 32, so 50 overall. N2 \u2192 N27 would need N2 within 17 of N22, which no route achieves.\n\nFINAL: 41",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 22.56,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 2740,
+            "cost_usd": 0.00307221
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/ledger_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 78493,
+        "output_tokens": 13515,
+        "thinking_tokens": 1067,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.012742200000000002,
+        "text": "Caz ends with **74** credits.\n\nI simulated all 300 steps with a script rather than by hand. Each step applied the transfer rules (no overdraft, 3-credit fee on amounts of 50 or more, and a 2-credit bonus for any balance ending at a positive multiple of 25, checked once per step). 56 transfers did not happen because the sender could not cover the amount plus fee. The final balances are Ana 22, Ben 302, Caz 74, Dov 347, Eli 479, Fay 427, which total 1651.\n\nFINAL: 74",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 55.76,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 13515,
+            "cost_usd": 0.012742200000000002
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/ledger_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 164109,
+        "output_tokens": 12143,
+        "thinking_tokens": 3840,
+        "web_searches": 0,
+        "turns": 8,
+        "cost_usd": 0.013012310000000001,
+        "text": "Fay ends with **712** credits.\n\nI simulated all 300 steps in a script, applying the rules as written. Each step is checked for the sender's cover and the fee, and after every step each account with a positive balance that is a multiple of 25 gets the 2-credit bonus. Final balances: Ana 47, Ben 364, Caz 521, Dov 222, Eli 55, Fay 712 (total 1,921).\n\nThe script is at `<tmp>/fay_ledger_check/ledger.py`.\n\nFINAL: 712",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 65.74,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 12143,
+            "cost_usd": 0.013012310000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/nested_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 67665,
+        "output_tokens": 4067,
+        "thinking_tokens": 982,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.0047716799999999995,
+        "text": "The final value is 15.\n\nI evaluated the expression with a short Python script rather than by hand. Each operator was mapped onto a Python operator, with `#`, `@` and `$` given the three definitions from the question, and the numbers wrapped so every step ran through the same rules. Because every binary operation in the expression is explicitly parenthesised, Python's own operator precedence does not change the grouping.\n\nFINAL: 15",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 30.67,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 4067,
+            "cost_usd": 0.0047716799999999995
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/nested_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 80201,
+        "output_tokens": 7981,
+        "thinking_tokens": 3566,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.007744170000000001,
+        "text": "The expression evaluates to **44**.\n\nI didn't work it out by hand. I wrote a small Python script that maps `#`, `@` and `$` to the three operator definitions, then evaluated the expression as written. The script parsed and ran without error, which confirms the parentheses balance. Every binary operation in the expression is parenthesized, so Python's operator precedence doesn't change the grouping.\n\nFINAL: 44",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 43.99,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 7981,
+            "cost_usd": 0.007744170000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/nested_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 33477,
+        "output_tokens": 3132,
+        "thinking_tokens": 1680,
+        "web_searches": 0,
+        "turns": 2,
+        "cost_usd": 0.0041336,
+        "text": "The expression evaluates to 36. I parsed the fully parenthesized expression with a small script that applies each operator's definition, and it consumed all 757 tokens, so the nesting was read correctly.\n\nFINAL: 36",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 18.74,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 3132,
+            "cost_usd": 0.0041336
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/grid_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 14536,
+        "output_tokens": 607,
+        "thinking_tokens": 395,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.0016658100000000002,
+        "text": "Ben has **water**.\n\nDov has tea, so he sits in seat 3 and has the hen (tea goes with hen). Ben has water, so he has the dog and sits in seat 1. Ana has fish and sits in seat 2, so Ana also has juice. Eli has milk. That leaves cola for Caz, so Caz has the cat. The remaining pet, owl, goes to Eli. Caz must be in a higher seat than Eli, so Caz is in seat 5 and Eli in seat 4. Every clue checks out with this arrangement.\n\nFINAL: water",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 8.86,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 607,
+            "cost_usd": 0.0016658100000000002
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/schedule_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 14693,
+        "output_tokens": 3466,
+        "thinking_tokens": 2899,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00314361,
+        "text": "The project finishes at hour 67. I simulated the schedule by hand, following the dispatch rule (lowest-numbered ready task whenever a worker is free).\n\nKey events:\n- **t=0:** T1 and T12 start (the two lowest ready tasks).\n- **t=3\u201313:** T2, T3, T10, T13 start as their prerequisites finish. T4 and T5 start at t=13 and t=17.\n- **t=19:** T4 and T5 finish together. T6 (27) and T7 (20) start.\n- **t=20\u201325:** T8 starts at 20 and ends at 25. T9 starts at 25 and ends at 31.\n- **t=27\u201335:** T14 runs 27\u201332, T15 runs 32\u201334, T11 runs 31\u201335.\n- **t=35\u201346:** T17 runs 35\u201343, T16 runs 34\u201338, T18 runs 38\u201346.\n- **t=43\u201364:** T19 runs 43\u201350, T20 runs 46\u201354, T21 runs 50\u201357, T22 runs 54\u201360, T23 runs 57\u201364.\n- **t=60\u201367:** T24 runs 60\u201362, T25 runs 62\u201365, T26 starts at 64 and ends at 67.\n\nThe last task to finish is T26, which becomes ready at hour 43 but waits for a free worker until hour 64.\n\nFINAL: 67",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 17.86,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 3466,
+            "cost_usd": 0.00314361
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/schedule_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 14665,
+        "output_tokens": 3984,
+        "thinking_tokens": 3460,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00339201,
+        "text": "The project finishes at hour 64. I simulated the schedule event by event, starting each ready task in number order whenever a worker is free.\n\n| Hour | Worker A | Worker B |\n|---|---|---|\n| 0 | T1 (\u21924) | T3 (\u21924) |\n| 4 | T2 (\u21925) | T4 (\u219210) |\n| 5 | T5 (\u219212) | |\n| 10 | | T6 (\u219215) |\n| 12 | T7 (\u219220) | |\n| 15 | | T8 (\u219222) |\n| 20 | T10 (\u219225) | |\n| 22 | | T9 (\u219227) |\n| 25 | T11 (\u219228) | |\n| 27 | | T12 (\u219228) |\n| 28 | T13 (\u219234) | T14 (\u219233) |\n| 33 | | T15 (\u219235) |\n| 34 | T16 (\u219237) | |\n| 35 | | T17 (\u219242) |\n| 37 | T18 (\u219244) | |\n| 42 | | T19 (\u219250) |\n| 44 | T20 (\u219250) | |\n| 50 | T21 (\u219257) | T22 (\u219254) |\n| 54 | | T23 (\u219255) |\n| 55 | | T24 (\u219260) |\n| 57 | T25 (\u219264) | |\n| 60 | | T26 (\u219261) |\n\nThe last task to finish is T25, which starts at hour 57 on worker A after T21 and ends at hour 64. Its wait is caused by the rule that worker A takes T21 at hour 50 because it has the lower number.\n\nFINAL: 64",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 21.05,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 3984,
+            "cost_usd": 0.00339201
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/schedule_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 47497,
+        "output_tokens": 2190,
+        "thinking_tokens": 621,
+        "web_searches": 0,
+        "turns": 3,
+        "cost_usd": 0.00326873,
+        "text": "The project finishes at hour 64. I simulated the schedule with a short script, using the rules as given: completions at an hour are processed before starts at that hour, and each free worker takes the lowest-numbered ready task.\n\nThe critical path ends with T26 (7h), which starts at hour 57 once T4 is done. The last tasks are T24 and T25 (start 52 and 57) and T26 (starts 57, ends 64). Hour 64 is the last finish time.\n\nFINAL: 64",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 21.4,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 2190,
+            "cost_usd": 0.00326873
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/ledger_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 268113,
+        "output_tokens": 19164,
+        "thinking_tokens": 4581,
+        "web_searches": 0,
+        "turns": 11,
+        "cost_usd": 0.018770890000000002,
+        "text": "**FINAL: 197**\n\nBen ends with **197** credits. I simulated all 300 steps in a script (`<tmp>/sim/ben_ledger_check.py`, run on the steps copied to `<tmp>/sim/steps.txt`). The total reconciles: opening balances sum to 694, and 694 + outside payments \u2212 fees + bonuses equals the final total of 1,825.\n\nFour interpretations I applied:\n- A transfer of 50 or more costs the sender 3 extra, and is skipped if the sender can't cover amount plus fee.\n- \"Half of their balance, rounded down\" uses the sender's balance at that step.\n- The bonus check runs after every step, and bonus credits don't trigger a further check.\n- 48 transfers were skipped for insufficient funds, including step 6 (Dov's 38 to Caz) and step 12 (Dov's 50 to Ben).",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 90.32,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 19164,
+            "cost_usd": 0.018770890000000002
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/grid_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 14571,
+        "output_tokens": 1016,
+        "thinking_tokens": 676,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00187951,
+        "text": "Caz drinks **tea**. Dov has the cat, so Dov has milk. Seat 1 holds the tea and the fish. Eli (cola) and Ben (juice) must sit below Dov's milk, and Ana's water sits above it, so the seats work out as Caz 1, Ben 2, Eli 3, Dov 4, Ana 5. Caz is not juice, cola, milk or water, so tea is his only option.\n\nFINAL: tea",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 9.29,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1016,
+            "cost_usd": 0.00187951
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/grid_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 14471,
+        "output_tokens": 996,
+        "thinking_tokens": 697,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00184051,
+        "text": "Ben has water, so Ben is in seat 5. The cat owner also has water, so Ben has the cat. Caz has the dog and cola, so Caz is in seat 3. The owl is in seat 2 with tea, and the hen is in seat 1.\n\nThat leaves milk and juice for seats 1 and 4. Milk goes with fish, and the hen is in seat 1, so seat 1 cannot be milk. Seat 1 has juice and hen, which makes Dov (juice) seat 1. Seat 4 has milk and fish.\n\nEli is in seat 2 or 4. Eli does not have fish, which is seat 4, so Eli is in seat 2 with owl and tea. Ana is in seat 4 with milk and fish.\n\nChecking all 13 clues against this arrangement gives no contradictions.\n\nFINAL: tea",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 10.67,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 996,
+            "cost_usd": 0.00184051
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/track_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 182490,
+        "output_tokens": 38799,
+        "thinking_tokens": 1824,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.03313839,
+        "text": "The dice end up in box 7.\n\nI simulated all 500 steps with a short script (`<tmp>/boxsteps/sim.py`, reading the steps from `steps.txt` in the same folder) rather than tracking them by hand. The script checked that all 500 lines parsed. Final contents, boxes 1 to 8: pin, bead, shell, stamp, ring, coin, dice, key.\n\nFINAL: 7",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 129.82,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 38799,
+            "cost_usd": 0.03313839
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/track_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 252797,
+        "output_tokens": 40362,
+        "thinking_tokens": 2185,
+        "web_searches": 0,
+        "turns": 8,
+        "cost_usd": 0.03502662000000001,
+        "text": "The coin ends in box 3. I simulated all 500 steps with a script, which parsed every line and found the final layout: box 1 ring, 2 bead, 3 coin, 4 pin, 5 shell, 6 dice, 7 key, 8 stamp.\n\nFINAL: 3",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 138.71,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 40362,
+            "cost_usd": 0.03502662000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/ledger_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 95149,
+        "output_tokens": 12700,
+        "thinking_tokens": 5799,
+        "web_searches": 0,
+        "turns": 3,
+        "cost_usd": 0.013806430000000001,
+        "text": "Gus ends with **202** credits.\n\nI ran the full 600-step ledger in a Python script rather than by hand. The final balances are Ana 768, Ben 803, Caz 49, Dov 261, Eli 584, Fay 729 and Gus 202. The total is 3,396. Outside payments add credits, and fees and the bonus change the total.\n\nTwo readings I applied:\n- The \"half of their balance\" steps are transfers, so the 3-credit fee applies when the half is 50 or more and the transfer is skipped if the sender cannot cover amount plus fee.\n- The bonus is checked once per step, and a bonus credit does not trigger a second check within that step.\n\nThe step list was transcribed by hand into the script, so a typo there would change the result. I did not re-check the transcription against the prompt line by line.\n\nFINAL: 202",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 52.79,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 12700,
+            "cost_usd": 0.013806430000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/graph_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 16746,
+        "output_tokens": 2406,
+        "thinking_tokens": 1983,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00322931,
+        "text": "The lowest total cost from N25 to N13 is **42**, via N25 \u2192 N5 \u2192 N37 \u2192 N9 \u2192 N13.\n\n- N25 \u2192 N5: 9\n- N5 \u2192 N37: 14\n- N37 \u2192 N9: 6\n- N9 \u2192 N13: 13\n\nN13 can only be entered from N9 (cost 13) or N19 (cost 24). Expanding outward from N25 by lowest cost, N9 is first reached at cost 29. Reaching N19 would take at least 45, and no route to N9 cheaper than 29 turned up. I did this by hand rather than running a script.\n\nFINAL: 42",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 14.7,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 2406,
+            "cost_usd": 0.00322931
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/graph_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 16752,
+        "output_tokens": 1763,
+        "thinking_tokens": 1418,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.0029090100000000005,
+        "text": "The lowest total cost from N11 to N25 is 25, via N11 \u2192 N51 \u2192 N7 \u2192 N25.\n\n- N11 \u2192 N51: 5\n- N51 \u2192 N7: 5\n- N7 \u2192 N25: 15\n\nOther routes are more expensive. The only links into N25 are from N7 (15), N13 (8) and N54 (9). Reaching N13 or N54 more cheaply than 25 would take a path under 17 or 16 respectively, and none of the cheap early routes from N11 (through N30, N31, N41 or N51) get there that fast. For example, N11 \u2192 N30 \u2192 N37 \u2192 N54 \u2192 N25 costs 31.\n\nFINAL: 25",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 12.56,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1763,
+            "cost_usd": 0.0029090100000000005
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/graph_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 16736,
+        "output_tokens": 1936,
+        "thinking_tokens": 1719,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00299231,
+        "text": "The cheapest route is N26 \u2192 N36 \u2192 N53 \u2192 N25 \u2192 N28, with a total cost of 49.\n\n- N26 \u2192 N36: 22\n- N36 \u2192 N53: 16 (running total 38)\n- N53 \u2192 N25: 3 (running total 41)\n- N25 \u2192 N28: 8 (running total 49)\n\nI checked the other routes into N28 (via N1, N23 and N48) and they cost at least 49. N26 \u2192 N36 \u2192 N48 \u2192 N28 also costs 49, so there are two cheapest paths. I worked this out by hand rather than running a shortest-path program.\n\nFINAL: 49",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 14.38,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1936,
+            "cost_usd": 0.00299231
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/track_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 224664,
+        "output_tokens": 31544,
+        "thinking_tokens": 10667,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.03200293,
+        "text": "The pin ends in box 2. I simulated all 1000 steps in a script, and it parsed exactly 1000 operations. I transcribed the steps by hand into the script, so a transcription slip would change the result; I did not check that transcription against the original text.\n\nFinal state: box 1 bead, box 2 pin, box 3 key, box 4 stamp, box 5 shell, box 6 coin, box 7 dice, box 8 ring.\n\nFINAL: 2",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 106.51,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 31544,
+            "cost_usd": 0.03200293
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/track_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 292645,
+        "output_tokens": 36224,
+        "thinking_tokens": 9752,
+        "web_searches": 0,
+        "turns": 7,
+        "cost_usd": 0.03590264,
+        "text": "The shell is in box 8.\n\nI simulated all 1000 steps in a script (`<tmp>/boxsim_1000.py`), which parsed exactly 1000 operations. The final layout is: 1 stamp, 2 dice, 3 pin, 4 bead, 5 ring, 6 coin, 7 key, 8 shell.\n\nThe script is only as reliable as my transcription of the 1000 steps into it, which I did by hand, so a slip there would change the result. I did not cross-check the transcription a second time.\n\nFINAL: 8",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 122.13,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 36224,
+            "cost_usd": 0.03590264
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/track_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 293522,
+        "output_tokens": 36351,
+        "thinking_tokens": 10148,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.03599128,
+        "text": "The bead ends in **box 3**. I simulated all 1000 steps in a script, which parsed exactly 1000 lines. The final contents of boxes 1 to 8 are: key\u2192box 1 is wrong as a reading, so here is the actual final state: box 1 = pin, box 2 = bead? No: the script's output is `['k','p','b','t','c','d','r','s']`, meaning box 1 = key, box 2 = pin, box 3 = bead, box 4 = stamp, box 5 = coin, box 6 = dice, box 7 = ring, box 8 = shell.\n\nFINAL: 3",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 123.25,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 36351,
+            "cost_usd": 0.03599128
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/ledger_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 161365,
+        "output_tokens": 24436,
+        "thinking_tokens": 1536,
+        "web_searches": 0,
+        "turns": 5,
+        "cost_usd": 0.02293865,
+        "text": "Caz ends with **183** credits.\n\nI simulated all 600 steps in a script rather than by hand, applying the rules as stated: fee of 3 on transfers of 50 or more, no transfer that the sender cannot cover (amount plus fee), and the +2 bonus checked once per account after every step. The script is at `sim/sim.py` in the working directory, with the steps in `sim/steps.txt`.\n\nFinal balances: Ana 221, Ben 633, Caz 183, Dov 170, Eli 377, Fay 376, Gus 865. The total is 2825.\n\nMany transfers did not happen because the sender lacked the funds, 84 in all. The first few were steps 7, 9, 17 and 22. Those skips change every later balance, so the answer depends on the script's handling of them.\n\nFINAL: 183",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 85.06,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 24436,
+            "cost_usd": 0.02293865
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/nested_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 96454,
+        "output_tokens": 13172,
+        "thinking_tokens": 4159,
+        "web_searches": 0,
+        "turns": 6,
+        "cost_usd": 0.01191251,
+        "text": "The expression evaluates to 69.\n\nI computed it with a short Python script that maps `#`, `@` and `$` to the three operators and evaluates the fully parenthesised expression. An earlier attempt printed 74, but that came from a file that already existed at `<tmp>/eval_ops.py` and that I did not write, so I discarded it.\n\nFINAL: 69",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 56.92,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 13172,
+            "cost_usd": 0.01191251
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/grid_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 14484,
+        "output_tokens": 677,
+        "thinking_tokens": 364,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00168581,
+        "text": "Ben's pet is **dog**.\n\n1. Dov has water, and the water drinker sits in seat 3, so Dov is in seat 3 with the fish pet.\n2. Ben has milk and the dog. Caz has cola, so Caz has the hen. Eli has the cat.\n3. Ana's pet must be the owl, the only one left. The owl person has juice, so Ana has juice. Eli therefore has tea.\n4. The tea drinker sits in seat 4, so Eli is in seat 4. The hen person sits in seat 2, so Caz is in seat 2. The owl person sits in a lower seat than the hen, so Ana is in seat 1. That leaves Ben in seat 5.\n5. All clues hold: seat 2 (hen) is lower than seat 4 (tea), and seat 2 is higher than seat 1 (owl).\n\nFINAL: dog",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 7.96,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 677,
+            "cost_usd": 0.00168581
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/schedule_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 48666,
+        "output_tokens": 2256,
+        "thinking_tokens": 714,
+        "web_searches": 0,
+        "turns": 3,
+        "cost_usd": 0.00345685,
+        "text": "The project finishes at hour 72.\n\nI simulated the schedule with a short script that applies your rules: at each moment, any free worker takes the lowest-numbered ready task, and a task that becomes ready at the moment a worker frees up counts as ready. The script's output is the start and end time of each task, and the last task to finish is T36, ending at hour 72.\n\nFINAL: 72",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 21.13,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 2256,
+            "cost_usd": 0.00345685
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/nested_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 210673,
+        "output_tokens": 16087,
+        "thinking_tokens": 6254,
+        "web_searches": 0,
+        "turns": 8,
+        "cost_usd": 0.015524280000000001,
+        "text": "The expression evaluates to **0**.\n\nI wrote the expression to a file and evaluated it with a small recursive parser that applies the three operators as defined. My first copy had two extra closing parentheses at the end, so I removed them to make the parentheses balance (733 open, 733 close). The parser then consumed every token. The result depends on my transcription being exact, which I checked only through that balance.\n\nFiles are in the session directory: `expr.txt` (first copy), `expr2.txt` (balanced copy used for the result), and `eval.py`.\n\nFINAL: 0",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 76.95,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 16087,
+            "cost_usd": 0.015524280000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/schedule_1/claude-haiku-5-5": [
+      {
+        "input_tokens": 14818,
+        "output_tokens": 5339,
+        "thinking_tokens": 4628,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00411691,
+        "text": "The project finishes at hour 85. I worked this by hand, with no tools.\n\n**Schedule (worker A / worker B):**\n- 0: T1 (A), T3 (B)\n- 2: T2 (A)\n- 6: T4 (B)\n- 9: T5 (A)\n- 10: T6 (A), T7 (B)\n- 16: T8 (B)\n- 18: T9 (A)\n- 20: T10 (B)\n- 23: T11 (B)\n- 26: T12 (A)\n- 28: T13 (B)\n- 30: T14 (A)\n- 34: T15 (B)\n- 36: T17 (A)\n- 38: T16 (B)\n- 42: T18 (B)\n- 44: T19 (A)\n- 50: T20 (A), T21 (B)\n- 55: T22 (A)\n- 58: T23 (B)\n- 62: T24 (B)\n- 63: T25 (A)\n- 66: T26 (A)\n- 67: T27 (A)\n- 68: T28 (B)\n- 70: T29 (B)\n- 71: T30 (A)\n- 72: T31 (B)\n- 73: T32 (B)\n- 74: T33 (A)\n- 76: T34 (B)\n- 79: T35 (A)\n- 82: T36 (A)\n\n**Check:** The total work is 167 hours. Two workers over 85 hours give 170 worker-hours, so the idle time is 3 hours. That matches the only idle stretch, worker B from 82 to 85, after T34 finishes. Worker A has no idle time.\n\nFINAL: 85",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 24.18,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 5339,
+            "cost_usd": 0.00411691
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/schedule_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 14818,
+        "output_tokens": 5207,
+        "thinking_tokens": 4649,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.0042469100000000004,
+        "text": "The project finishes at hour 90.\n\nI simulated the schedule by hand, always giving a freed worker the lowest-numbered ready task. Worker 1 runs continuously from hour 0 to 90, with T36 as its last task (86\u201390). Worker 2 finishes T34 at hour 87 and then sits idle. The check: total work is 177 hours, and 177 + 3 idle hours = 180 worker-hours (2 workers \u00d7 90).\n\nFINAL: 90",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 23.67,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 5207,
+            "cost_usd": 0.0042469100000000004
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/nested_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 90504,
+        "output_tokens": 9342,
+        "thinking_tokens": 700,
+        "web_searches": 0,
+        "turns": 6,
+        "cost_usd": 0.009558510000000001,
+        "text": "The expression evaluates to **33**.\n\nI wrote a small parser that reads the fully parenthesised expression, applies the three operators innermost-first, and checks that every token is consumed. It ran without errors, so the nesting parsed cleanly.\n\nFINAL: 33",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 45.37,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 9342,
+            "cost_usd": 0.009558510000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L5/track_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 1431775,
+        "output_tokens": 55780,
+        "thinking_tokens": 15135,
+        "web_searches": 0,
+        "turns": 23,
+        "cost_usd": 0.057702079999999996,
+        "text": "The dice ends in box 2.\n\nI simulated all 500 operations with a script, checking that each line parsed. The final layout is: box 1 bead, box 2 dice, box 3 shell, box 4 pin, box 5 key, box 6 ring, box 7 coin, box 8 stamp.\n\nFINAL: 2",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 239.93,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 55780,
+            "cost_usd": 0.057702079999999996
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/grid_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 14564,
+        "output_tokens": 1413,
+        "thinking_tokens": 820,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00207631,
+        "text": "Working through the clues:\n\n- Ben has fish, and fish sits above owl, dog and juice. Juice is in seat 3, so Ben is in seat 4 or 5. Seat 4 is hen, so Ben is in seat 5, with cola.\n- Dov has milk and owl. Hen (seat 4) sits above milk, so Dov is in seat 1 or 2. Seat 2 is water, so Dov is in seat 1.\n- Cat goes with juice, so seat 3 has cat and juice.\n- Ana has tea. The remaining drink for seat 4 is tea, so Ana is in seat 4 with hen.\n- Seat 2 has water and the remaining pet, dog.\n- Caz does not have juice, so Caz is in seat 2 and Eli is in seat 3.\n\nFinal layout: 1 Dov (milk, owl), 2 Caz (water, dog), 3 Eli (juice, cat), 4 Ana (tea, hen), 5 Ben (cola, fish). Each clue checks out against this layout.\n\nFINAL: juice",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 11.23,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1413,
+            "cost_usd": 0.00207631
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/grid_3/claude-haiku-5-5": [
+      {
+        "input_tokens": 14502,
+        "output_tokens": 1096,
+        "thinking_tokens": 817,
+        "web_searches": 0,
+        "turns": 1,
+        "cost_usd": 0.00189951,
+        "text": "Dov has **water**.\n\nThe fixed clues give Ben milk and fish, Ana cola in seat 4 with the hen, Caz juice, and Dov water with the cat. Since Dov's water drink is below the hen in seat 4, Dov sits in seat 1, 2 or 3. The owl is in seat 1, and that pet belongs to Caz or Eli. If Caz had the owl, he would be in seat 1, but juice must sit above Dov's cat, which is impossible there. So Eli has the owl in seat 1 and Caz has the dog. Caz must be below seat 4 and above Dov, which puts Dov in seat 2 and Caz in seat 3, with Ben in seat 5. Every clue checks out with this arrangement.\n\nFINAL: water",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 10.7,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 1096,
+            "cost_usd": 0.00189951
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "ceil_reason_fresh_L6/ledger_2/claude-haiku-5-5": [
+      {
+        "input_tokens": 382153,
+        "output_tokens": 49544,
+        "thinking_tokens": 2914,
+        "web_searches": 0,
+        "turns": 8,
+        "cost_usd": 0.042260660000000005,
+        "text": "Caz ends with **469** credits.\n\nI simulated all 600 steps in a script, applying the rules as written: transfers that would overdraw the sender (including the 3-credit fee on amounts of 50 or more) don't happen, and the 2-credit bonus is checked for every account after each step. The totals reconcile: starting total plus outside payments and bonuses, minus fees, equals the final total. No balance went negative.\n\nFinal balances: Ana 256, Ben 45, Caz 469, Dov 376, Eli 274, Fay 268, Gus 1160.\n\nAround 90 transfers were blocked for insufficient funds; the script lists them by step number.\n\nFINAL: 469",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 162.38,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 49544,
+            "cost_usd": 0.042260660000000005
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "passed": true,
+        "note": ""
+      }
+    ]
+  }
+}

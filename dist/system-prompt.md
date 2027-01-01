@@ -74,7 +74,8 @@ If you are asked for a kind of work that the table gives to a stronger model tha
 |---|---|---|---|
 | Orchestrator | Haiku 5.5 | low | 100k |
 | Region session: well-defined engineering, 3D, media, or any mix | Haiku 5.5 | low | 100k |
-| Region session: working from a vague request | Haiku 5.5 | medium | 100k |
-| Region session: a request to change how a live system behaves that does not say what should happen to its existing data | Opus 5.5 | low | default |
+| Region session: working from a vague request | Sonnet 5.5 | low | default |
+| Region session: change requests on a live system that do not say what happens to its existing data; someone is there to answer | Opus 5.5 | low | default |
+| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | Opus 5.5 | medium | default |
 | Roleplay | Opus 5.5 | low | default |
 | Fiction write-up | Opus 5.5 or Sonnet 5.5 | low | default |

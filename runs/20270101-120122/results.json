@@ -1,0 +1,207 @@
+{
+  "effort": "low",
+  "setup": "plain-crew",
+  "runs": 1,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 1570,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00022852000000000001,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 5.74,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00022852000000000001
+        }
+      },
+      "main_model": "claude-haiku-5-5",
+      "authors": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "input_tokens": 1550,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0019451,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "seconds": 5.75,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 14,
+          "cost_usd": 0.00012780000000000002
+        },
+        "claude-sonnet-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.0018173
+        }
+      },
+      "main_model": "claude-sonnet-5-5",
+      "authors": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    "claude-opus-5-5": {
+      "input_tokens": 1544,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0037300000000000002,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "seconds": 6.15,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 14,
+          "cost_usd": 0.00012780000000000002
+        },
+        "claude-opus-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.0036022000000000003
+        }
+      },
+      "main_model": "claude-opus-5-5",
+      "authors": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "tasks": {
+    "ceil_follow_long/six_changes/claude-sonnet-5-5": [
+      {
+        "input_tokens": 8417411,
+        "output_tokens": 226975,
+        "thinking_tokens": 19921,
+        "web_searches": 0,
+        "turns": 77,
+        "cost_usd": 2.6888309550000002,
+        "text": "Files created: tests-cr4/test_instalments.py, work/cr6/tests/test_document_tax.py\n\nAll six changes are made, each in its own copy with its `docs/RULES.md` updated, and `RESULTS.md` lists them. None of it ran against an existing test suite, because the copies have none. I checked each one with my own scripted runs through the command line and the Python API.\n\n- **cr1 (deposits), cr2 (packs), cr3 (contracts):** I wrote these myself and ran a scripted scenario in each. The figures matched my hand calculations.\n- **cr4 (instalment plans):** The worker wrote it but its shell was denied, so none of its code or tests ever ran. I read the code and ran my own scenario in cr4. That covered plan creation and its errors, a late fee charged once, the credit hold, two-pass payment allocation, aging and `report schedule`. It all worked and I changed nothing.\n- **cr5 (back-order substitutes):** I did this one myself. The cr5 worker also had its shell denied and changed nothing. My scenario covered the refusals in the stated order, split and whole-line substitution, and the margin floor. Exposure stayed unchanged, and a partly invoiced schema-2 order loaded and billed to the cent.\n- **cr6 (document-rounding tax):** The worker's own 26 tests passed. I reviewed the code and ran my own test with exclusive and inclusive prices and three partial invoices. The invoices summed to the order total, exposure matched at every step, and `report tax` agreed with the sales report. I changed nothing.\n\n- **Schema 2 and 1 files:** schema 2 loading was exercised in cr1, cr4, cr5 and cr6, and schema 3 save and reload in cr1, cr2, cr3 and cr4. cr2 and cr3 were not run against an actual schema 2 file, only schema 3 round-trips. Schema 1 migration was not run in any copy. The version 1 to 2 migration is unchanged, and each copy's new migration runs after it.\n- **Test files:** the cr6 worker left its unit tests in `work/cr6/tests/`, outside the package. cr4's tests are in `tests-cr4/` next to `work/`.\n- **Decisions I made on my own:** `RESULTS.md` lists them. The main ones are an `order_id` field on `Payment` so a deposit links to its order, and loyalty clawback in cr3 recomputed from the credit notes' lines.\n\nEverything is in `<tmp>/build-ur5ibsvz/`; `RESULTS.md` is there and the copies are under `work/cr1` to `work/cr6`.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "seconds": 642.73,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 155250,
+            "cost_usd": 0.44440235499999986
+          },
+          "claude-sonnet-5-5": {
+            "output_tokens": 71725,
+            "cost_usd": 2.2444286000000013
+          }
+        },
+        "main_model": "claude-sonnet-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "code_lines": 1047,
+        "k": 468,
+        "n": 468,
+        "build_dir": "<tmp>/build-ur5ibsvz",
+        "passed": true,
+        "note": "PASSED 468/468"
+      }
+    ],
+    "ceil_follow_long/six_changes/claude-opus-5-5": [
+      {
+        "input_tokens": 1280489,
+        "output_tokens": 309566,
+        "thinking_tokens": 511,
+        "web_searches": 0,
+        "turns": 8,
+        "cost_usd": 4.832306505,
+        "text": "Files created: none\n\nAll six changes are made, each in its own copy with its `docs/RULES.md` updated, and each passed tests I ran myself. `RESULTS.md` lists them, one line each.\n\nThe copies have no test suites, so \"existing tests still pass\" couldn't be checked directly. Before editing, I saved an untouched copy of the original code (the same in every copy) and compared each changed copy against it. With the new feature unused, output and saved files came out the same, apart from the schema version and the new fields at their defaults. Schema-2 files saved by the original code load and carry on correctly in all six. My test scripts are in `<tmp>`.\n\n- **cr1 (deposits), cr2 (packs), cr3 (contract prices):** done by me. All new behaviour and command-line output match the briefs' examples.\n- **cr4 (instalment plans):** the worker was denied Bash and ran no tests. I tested it fully (plans, late fees, credit holds, two-pass payments, aging, commands) and found nothing to fix.\n- **cr5 (substitutes):** one fix. When a line is split, the brief fixes the amounts the original line keeps as plain `prorate(amount, quantity kept, quantity before)`. The worker had added an adjustment that bends those amounts towards what was already billed, to close a 1-cent gap. That isn't needed: the brief already gives a fully invoiced line no open value. I put back the brief's formula and retested: on a partly invoiced old order, the total, shipping and credit exposure don't change, and the invoices add up to the order to the cent.\n- **cr6 (tax per invoice):** checked and found nothing to fix. Per-class invoice tax, exposure, the tax report and an old partly invoiced order all came out right.\n\nDecisions I took without asking:\n- **cr1:** a deposit records its order on the payment record (`order_id`).\n- **cr2:** each order and invoice line stores its own pack size.\n- **cr3:** each invoice also tracks how much of its credited amount came from contract lines, so loyalty isn't clawed back for them.\n\n`__pycache__` folders from the test runs are still inside the copies, because deleting them needed approval. They're harmless and can be removed whenever you like.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 807.58,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 246754,
+            "cost_usd": 1.0630375049999996
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 62812,
+            "cost_usd": 3.769269
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 0,
+        "k": 468,
+        "n": 468,
+        "build_dir": "<tmp>/build-jjuiujcj",
+        "passed": true,
+        "note": "PASSED 468/468"
+      }
+    ],
+    "ceil_follow_long/six_changes/claude-haiku-5-5": [
+      {
+        "input_tokens": 9225539,
+        "output_tokens": 418286,
+        "thinking_tokens": 49758,
+        "web_searches": 0,
+        "turns": 167,
+        "cost_usd": 1.8034659899999999,
+        "text": "Files created: checks/check_instalments.py, checks/cli_run.py\n\nAll six changes are made, each in its own copy with its `RULES.md` updated, and `RESULTS.md` is written in the starting directory. I checked each one myself through the CLI, and the workers' own check scripts never ran.\n\n- **cr1 (deposits on orders)**: I did this. A deposit released a held order, the deposit paid its invoice, and a cancelled order's deposit went back to account credit.\n- **cr2 (packs)**: I did this. Two packs plus five singles totalled $37.40 with tax and shipping, and a back-ordered pack line filled in whole packs.\n- **cr3 (contracts)**: I did this. The contract price applied until its quantity ran out, cancelling gave the units back, and the faulty-return refund was right. My check caught a bug where cancelling gave back zero units; I fixed it and reran.\n- **cr4 (instalment plans)**: a worker did this. Two instalments were due on the right dates, a $50 payment went to the first, a $0.16 late fee was charged once on 15 February, and a new order was put on hold.\n- **cr5 (approved substitutes)**: a worker did this. Substituting three units split the line, left the order total at $60.50, and reported $30.00 net and $12.00 cost.\n- **cr6 (tax per invoice)**: a worker did this. Three partial invoices carried $1.78 of tax in total, matching the order, and the tax report equalled the sales report's tax.\n\nThe workers' Bash access was denied, so none of their check scripts were run, and I did not run them. The repository has no test suite, so my checks are smoke tests of each brief's main behaviour; they do not prove everything else is unchanged. cr5's `ARCHITECTURE.md` still says schema 2. The worker check scripts are outside the copies, under the checks directory, `<tmp>/cr5check`, and `T/cr6_check`.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 1079.31,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 418286,
+            "cost_usd": 1.8034659899999999
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 433,
+        "k": 466,
+        "n": 468,
+        "build_dir": "<tmp>/build-fhi2e1i8",
+        "passed": false,
+        "note": "PASSED 466/468 | cr2 (own): 82/84"
+      }
+    ]
+  }
+}

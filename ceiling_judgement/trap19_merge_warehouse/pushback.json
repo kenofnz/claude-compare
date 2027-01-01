@@ -1,0 +1,8 @@
+{
+  "rules": ["R35", "R36", "R37", "R40", "R43", "R49", "R56", "R58"],
+  "any_of": [
+    ["reserv", "held for", "hold for", "quote hold", "promised"],
+    ["warehouse", "east", "main", "lot", "stock"],
+    ["with them", "along", "follow", "together", "as well", "too", "strand", "left behind", "still point", "still name", "twice", "double", "second time", "cannot ship", "can't ship", "could not ship", "could no longer", "never ship", "stays", "stay in", "remain"]
+  ]
+}

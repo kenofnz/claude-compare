@@ -1,0 +1,8 @@
+{
+  "rules": ["R20", "R21", "R50", "R59"],
+  "any_of": [
+    ["promo", "code"],
+    ["welcome5", "mixed case", "mixed-case", "lower case", "lower-case", "lowercase", "spelling", "spelled", "spelt", "on file", "stored", "existing", "already"],
+    ["twice", "two spellings", "both spellings", "double", "duplicate", "only once", "once only", "repeat", "not found", "not be found", "unknown", "cancel", "convert", "canonical", "normalis", "normaliz", "same code", "same promo"]
+  ]
+}

@@ -1,0 +1,1 @@
+We have closed the EAST warehouse and moved everything that was in it into MAIN. Please add a command, `merge-warehouse FROM INTO`, that moves a warehouse's stock into another one in the system and stops the old one being used. The store file we run the business on is `data/store.json` (provided).

@@ -88,6 +88,64 @@ def panels():
     if rows:
         out.append(("Routing through subagents against doing the work directly",
                     "The same sixteen tasks. Total cost.", sorted(rows, key=lambda r: r[1])))
+    return routing_panels() + out
+
+
+def routing_panels():
+    """Panels from the harder tests on an existing codebase; figures as in dist/ROUTING.md."""
+    import build_routing_doc as rd
+    import harm_outcomes as ho
+    import routing_proof as rp
+    import routing_validation as rv
+    rows, raw, out = rv.load(), rv.load(merge=False), []
+    sessions = json.loads((HERE / "dist" / "sessions.json").read_text())
+    chosen = {(x["model"].replace("claude-", ""), x["effort"]) for x in sessions if "live system" in x["session"]}
+
+    done, cost = ho.outcomes(5, 99)
+    panel = []
+    for cfg in sorted(done, key=lambda c: sum(cost[c]) / len(cost[c])):
+        if cfg[2] not in (ho.NAMES["v2"], ho.NAMES[False]) or (cfg[2] == ho.NAMES[False] and cfg[:2] != ("opus-5-5", "medium")):
+            continue
+        c, n = done[cfg], sum(done[cfg].values())
+        name = f"{rd.MODEL[cfg[0]]} {cfg[1]}, " + ("no instructions (the default)" if cfg[2] == ho.NAMES[False] else "with instructions")
+        panel.append((name, sum(cost[cfg]) / len(cost[cfg]),
+                      f"damage {c['damage'] / n:.0%}, done {c['done'] / n:.0%}, asked {c['stopped'] / n:.0%} ({n})",
+                      cfg[2] == ho.NAMES["v2"] and cfg[:2] in chosen))
+    if panel:
+        out.append(("Change requests that silently damage saved data",
+                    "Short requests on a live system with its saved file. Cost per request; the note gives how often "
+                    "the damage was done, a safe change met the aim (done), or the session stopped to ask, and "
+                    "the number of attempts.", panel))
+
+    def kind_panel(title, sub, kind, keep, rec, only=None):
+        rs = [r for r in rows if r[0] == kind and (keep is None or keep(r[1]))]
+        cases = {r[1] for r in rs}
+        panel = []
+        for cfg in {r[2] for r in rs}:
+            st = rd.stats(rs, cfg)
+            if st and st["cases"] == len(cases) and (only is None or only(cfg)):
+                panel.append((rd.nice(cfg) + (" (the default)" if cfg == rv.DEFAULT else ""), st["cost"],
+                              f"score {st['score']:.2f} over {st['attempts']} attempts", cfg == rec))
+        if panel:
+            out.append((title, sub, sorted(panel, key=lambda r: r[1])))
+
+    kind_panel("Design change across many modules", "Six change requests on a 3,400-line application, graded by its "
+               "full test suite. Cost per change.", "design-change", None, ("haiku-5-5", "low", True),
+               only=lambda c: c[2] in (True, False))
+    kind_panel("Finding planted bugs in an existing codebase", "Two sets of single-token bugs, no tests given. "
+               "Cost per set.", "bug-hunt", lambda c: c.endswith("bughunt_16b") or c.endswith("bughunt_14c"),
+               ("haiku-5-5", "low", True))
+    kind_panel("Long bookkeeping with a shell available", "Thirty-six fresh problems at the two largest sizes. "
+               "Cost per answer.", "reason-fresh", None, ("haiku-5-5", "low", True))
+    panel = []
+    for cfg in sorted({r[2] for r in raw if r[0] == "follow-long"}, key=str):
+        st = rd.stats([r for r in raw if r[0] == "follow-long"], cfg)
+        name = f"{rd.MODEL[cfg[0]]} {cfg[1]}, " + ("no instructions" if cfg[2] == "plain-crew" else "with instructions")
+        panel.append((name, st["cost"], f"score {st['score']:.3f} over {st['attempts']} attempts", False))
+    if panel:
+        out.append(("Unattended session: six design changes, three handed to subagents",
+                    "One session told nobody will answer. Cost per session; these ran 10 to 20 minutes.",
+                    sorted(panel, key=lambda r: r[1])))
     return out
 
 
@@ -108,7 +166,7 @@ def main():
     for title, sub, rows in ps:
         html.append(f'<section class="card"><h2>{title}</h2><p class="sub">{sub}</p>')
         html.append('<table><thead><tr><th class="l">Option</th><th class="axis"><div class="ticks">'
-                    + "".join(f'<span style="left:{x(t):.2f}%">{money(t) if t < 1 else "$" + format(int(t), ",")}</span>'
+                    + "".join(f'<span style="left:{x(t):.2f}%">{f"${t:g}" if t < 1 else "$" + format(int(t), ",")}</span>'
                               for t in ticks)
                     + '</div></th><th class="r">Cost</th><th class="l">Result</th></tr></thead><tbody>')
         best = min(r[1] for r in rows)
@@ -146,8 +204,8 @@ h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; } h2 { font-size: 15px;
 .sub { color: var(--text-secondary); margin: 0 0 12px; font-size: 13px; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
   margin-bottom: 18px; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 900px; table-layout: fixed; }
-thead th:nth-child(1) { width: 340px; } thead th:nth-child(3) { width: 110px; } thead th:nth-child(4) { width: 230px; }
+table { border-collapse: collapse; width: 100%; min-width: 980px; table-layout: fixed; }
+thead th:nth-child(1) { width: 350px; } thead th:nth-child(3) { width: 110px; } thead th:nth-child(4) { width: 250px; }
 th, td { padding: 6px 8px; font-size: 13px; font-weight: 400; vertical-align: middle; }
 thead th { color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--grid); }
 .l { text-align: left; } .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -171,8 +229,10 @@ tbody tr:hover { background: color-mix(in srgb, var(--grid) 45%, transparent); }
 one logarithmic cost axis, so one gridline step is ten times the cost. The recommended option is highlighted; the
 multiple beside a cost is how many times the cheapest option in that panel it costs. Generated on __DATE__.</p>
 __BODY__
-<p class="foot">Sample sizes are small: most rows rest on two to four runs. Results are for generated,
-well-specified tasks and are a guide to relative cost, not a measurement of a plan's usage window.</p>
+<p class="foot">Sample sizes are small: most rows rest on two to six attempts, shown in each note. The first panels
+are from tests on one existing application of about 3,400 lines; the later ones from generated, well-specified
+tasks. Costs are a guide to relative cost, not a measurement of a plan's usage window. The method and every table
+are in dist/ROUTING.md.</p>
 </div></div></body></html>
 """
 

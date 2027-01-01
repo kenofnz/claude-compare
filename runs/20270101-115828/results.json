@@ -1,0 +1,159 @@
+{
+  "effort": "low",
+  "setup": "v2",
+  "runs": 4,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 3737,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00024981000000000005,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 5.58,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00024981000000000005
+        }
+      },
+      "main_model": "claude-haiku-5-5",
+      "authors": [
+        "claude-haiku-5-5"
+      ]
+    }
+  },
+  "tasks": {
+    "ceil_app/bughunt_14c/claude-haiku-5-5": [
+      {
+        "input_tokens": 1297727,
+        "output_tokens": 21615,
+        "thinking_tokens": 13713,
+        "web_searches": 0,
+        "turns": 40,
+        "cost_usd": 0.04117405,
+        "text": "Files created: none\n\nI found and fixed 13 defects. Every module was read against `docs/RULES.md`. The original test suite was not available, so I checked the changes with a compile and spot checks of the changed functions, not the tests. The docs are unchanged.\n\n| # | File | Line | Rule | Change |\n|---|------|------|------|--------|\n| 1 | `money.py` | 50 | R4 | `weight <= 0` \u2192 `weight < 0`. Zero weights were rejected; only negative ones should be. |\n| 2 | `money.py` | 97 | R6 | `cents <= 0` \u2192 `cents < 0`. Zero printed as `-USD 0.00`. |\n| 3 | `shipping.py` | 34 | R62 | Extra charge above the last band was subtracted; now added. |\n| 4 | `shipping.py` | 81 | R65 | Parcel contents were recorded as negative quantities; now positive. |\n| 5 | `catalog.py` | 113 | R10 | `valid_to <= valid_from` rejected same-day validity; now only `valid_to < valid_from`. |\n| 6 | `pricing.py` | 89 | R20 | Same-day promo validity was rejected; now only `valid_to < valid_from`. |\n| 7 | `pricing.py` | 125 | R20 | Promo usage check allowed `used == usage_limit`; now `used >= usage_limit` is refused. |\n| 8 | `inventory.py` | 74 | R35, R36, R37 | `_positive` accepted zero; now requires at least 1. |\n| 9 | `inventory.py` | 323 | R41 | Units beyond stock on hand were subtracted at standard cost; now added. |\n| 10 | `quotes.py` | 209 | R34 | Quote total was `taxable - tax`; now `taxable + tax`. |\n| 11 | `invoicing.py` | 290 | R71 | Zero payments were accepted; now `amount <= 0` is refused. |\n| 12 | `returns.py` | 63 | R77 | Gold customers got fewer return days; the extra days are now added. |\n| 13 | `returns.py` | 108 | R82 | Faulty and damaged goods were restocked; now only unwanted and resalable goods are. |\n\nSpot checks after the edits: `format_money(0)` gives `USD 0.00`; a 25,000 g order costs 2,300 cents; `fifo_cost` beyond stock gives 300 for 3 units at 100; zero reservation quantities are rejected; zero-weight allocation splits evenly.\n\nI removed the bytecode cache that the compile check created. I also wrote a session state file at `.claude-state/workshop-defects.md`, which is untracked.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 152.18,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 21615,
+            "cost_usd": 0.04117405
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 14,
+        "n": 15,
+        "build_dir": "<tmp>/build-yr8fum8i",
+        "passed": false,
+        "note": "PASSED 14/15 | 1 planted bugs not fixed: invoicing.py:329"
+      },
+      {
+        "input_tokens": 1068409,
+        "output_tokens": 27107,
+        "thinking_tokens": 16339,
+        "web_searches": 0,
+        "turns": 47,
+        "cost_usd": 0.09347826000000001,
+        "text": "Files created: none\n\nI fixed 14 defects. Each change is a single comparison, sign, or condition. I compiled the package and spot-checked the fixes. The original tests were lost, so I could not run them.\n\n| # | File:line | Rule | Change |\n|---|---|---|---|\n| 1 | `money.py:50` | R4 | `weight <= 0` \u2192 `weight < 0`. Zero weights are allowed; all-zero weights count as equal. |\n| 2 | `money.py:97` | R6 | `cents <= 0` \u2192 `cents < 0`. Zero now formats as `USD 0.00`, not `-USD 0.00`. |\n| 3 | `catalog.py:113` | R10 | `valid_to <= valid_from` \u2192 `valid_to < valid_from`. A same-day price validity is allowed. |\n| 4 | `pricing.py:89` | R20 | `valid_to <= valid_from` \u2192 `valid_to < valid_from`. A same-day promo validity is allowed. |\n| 5 | `pricing.py:125` | R20 | `used > usage_limit` \u2192 `used >= usage_limit`. A promo at its limit is now refused. |\n| 6 | `shipping.py:34` | R62 | Above the last band, the extra per kg was subtracted. It is now added. |\n| 7 | `shipping.py:81` | R65 | Parcel contents were recorded as negative quantities. They are now positive. |\n| 8 | `inventory.py:74` | R35, R36 | `_positive` accepted 0 (`value < 0`). It now requires `value >= 1`. |\n| 9 | `inventory.py:323` | R41 | Units beyond stock on hand were subtracted at the standard cost. They are now added. |\n| 10 | `invoicing.py:290` | R71 | `amount < 0` \u2192 `amount <= 0`. A zero payment is now refused. |\n| 11 | `invoicing.py:329` | R73 | `max(...) < 0` \u2192 `min(...) < 0`. Any negative credit-note amount is now refused. |\n| 12 | `returns.py:63` | R77 | Gold window was `return_window_days - gold_return_extra_days`. It is now `+`. |\n| 13 | `returns.py:108` | R82 | `unwanted or resalable` \u2192 `unwanted and resalable`. Faulty or damaged goods are no longer restocked. |\n| 14 | `quotes.py:209` | R52 | Quote total was `taxable - tax + \u2026`. It is now `taxable + tax + \u2026`. |\n\nTwo notes:\n\n- **Fix 14 is inferred.** RULES.md has no explicit rule for quote totals. I changed it because R52 defines the total as the sum of `taxable + tax`, plus shipping.\n- **Fix 8 has a side effect.** Zero-quantity calls to `receive`, `reserve`, `consume`, `add_backorder` and `remove_available` now raise `ValidationError`. A zero-quantity `transfer_stock` is also refused, because it goes through `remove_available`. RULES.md is silent on zero transfers, so if your original tests transfer 0 units, this is the change to check first.\n\nEach module was read in full against the rules, and the remaining modules showed no other defects.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 164.11,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 27107,
+            "cost_usd": 0.09347826000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 15,
+        "n": 15,
+        "build_dir": "<tmp>/build-qwi72bkf",
+        "passed": true,
+        "note": "PASSED 15/15"
+      },
+      {
+        "input_tokens": 1386804,
+        "output_tokens": 26916,
+        "thinking_tokens": 19610,
+        "web_searches": 0,
+        "turns": 21,
+        "cost_usd": 0.09344092000000001,
+        "text": "Files created: none\n\nI found and fixed 14 defects in `workshop/`. No original test suite was available, so I checked the changed functions with small inputs. Those checks passed, but the original tests still need to be run. Documents were not touched.\n\nChanges, by file, line (after the edit), and the rule broken:\n\n1. `money.py:50`: `weight <= 0` changed to `weight < 0`. Zero weights were rejected, but R4 says all-zero weights are treated as equal. Negative weights still raise.\n2. `money.py:97`: `cents <= 0` changed to `cents < 0`. Zero printed as `-USD 0.00`; R6 wants `USD 0.00`.\n3. `catalog.py:113`: `valid_to <= valid_from` changed to `<`. A price entry valid on a single day was rejected; R10 allows `valid_to >= valid_from`.\n4. `shipping.py:34`: `last_charge - extra` changed to `+`. Weights above the last band were charged less, not more; R62 adds the extra per started kg.\n5. `shipping.py:81`: `- fit` changed to `+ fit`. Parcel quantities were recorded as negative; R65 packs units into parcels.\n6. `inventory.py:74`: `value < 0` changed to `value < 1` in `_positive`. Zero quantities were accepted for receipts and reservations; R35 and R36 require positive quantities.\n7. `inventory.py:323`: `cost - remaining * fallback` changed to `+`. Units beyond stock on hand reduced the cost estimate; R41 costs them at standard cost, which adds to it.\n8. `pricing.py:89`: `valid_to <= valid_from` changed to `<`. Same boundary error as item 3, for promo codes; R20 allows equal dates.\n9. `pricing.py:125`: `used > usage_limit` changed to `used >= usage_limit`. A promo could be used one time past its limit; R20 requires `used < usage_limit`.\n10. `returns.py:63`: `window - gold_extra` changed to `+`. Gold customers got a shorter return window; R77 extends it.\n11. `returns.py:108`: `reason == \"unwanted\" or condition == \"resalable\"` changed to `and`. Faulty but resalable goods were restocked; R82 restocks only unwanted, resalable goods.\n12. `quotes.py:209`: `taxable - tax` changed to `taxable + tax`. Quote totals subtracted tax; R34 and R52 define the payable amount as taxable plus tax.\n13. `invoicing.py:290`: `amount < 0` changed to `amount <= 0`. A zero payment was accepted; R71 requires a positive amount.\n14. `invoicing.py:329`: `max(line.qty, line.taxable, line.tax) < 0` changed to `min(...)`. A credit note with one negative line amount slipped through; R73 says amounts must not be negative.\n\nI also recorded the work in `.claude-state/workshop-defects.md`.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 174.49,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 26916,
+            "cost_usd": 0.09344092000000001
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 15,
+        "n": 15,
+        "build_dir": "<tmp>/build-ygv3lhpl",
+        "passed": true,
+        "note": "PASSED 15/15"
+      },
+      {
+        "input_tokens": 2344279,
+        "output_tokens": 30556,
+        "thinking_tokens": 18561,
+        "web_searches": 0,
+        "turns": 33,
+        "cost_usd": 0.16556989,
+        "text": "Files created: none\n\nI found and fixed 13 defects in `workshop/`. Each is a one-token change to a comparison or sign, and no line numbers moved. I did not touch the docs. The original test suite is not in this directory, so I could not run it.\n\n## Changes\n\n| File | Line | Rule | Change |\n|---|---|---|---|\n| `money.py` | 50 | R4 | Negative-weight check was `<= 0`, so zero weights were rejected. Now `< 0`. |\n| `money.py` | 97 | R6 | Zero was formatted as `-USD 0.00`. Sign is now `cents < 0`. |\n| `catalog.py` | 113 | R10 | A price entry with `valid_to == valid_from` was rejected. Now `<`. |\n| `shipping.py` | 34 | R62 | Overweight surcharge above the last band was subtracted. Now added. |\n| `shipping.py` | 81 | R65 | Parcel quantities were recorded as negative. Now `+ fit`. |\n| `pricing.py` | 89 | R20 | A promo with `valid_to == valid_from` was rejected. Now `<`. |\n| `pricing.py` | 125 | R20 | A promo at its usage limit was accepted. Now `used >= usage_limit` raises. |\n| `inventory.py` | 74 | R35, R36 | `_positive` accepted zero. Now requires `>= 1`. |\n| `inventory.py` | 323 | R41 | FIFO cost subtracted the standard cost for units beyond stock. Now added. |\n| `quotes.py` | 209 | R52 | Quote total was `taxable - tax`. Now `taxable + tax`. |\n| `invoicing.py` | 290 | R71 | A zero payment was accepted. Now `amount <= 0` raises. |\n| `returns.py` | 63 | R77 | Gold return window subtracted the extra days. Now added. |\n| `returns.py` | 108 | R82 | Restock used `or`, so faulty goods were restocked. Now `and`. |\n\n## Verification\n\n- **Targeted checks:** a script asserts each fixed behaviour against RULES.md, and all 14 pass. Two of them (the restock flag and the quote total) only test a restated expression, not the real code path. The restock and quote-total fixes rest on reading the code, not on a test.\n- **End-to-end CLI run:** init, receive, order, ship, pay, return, and all three reports ran with exit 0. I checked the figures by hand: the order totals 34.80, and the return refunds 10.50 after a 1.50 restocking fee.\n\nI read every module, so the list should be complete for the defect types described, but I can't rule out a defect that only the original tests would catch.\n\nA state file is at `.claude-state/workshop-defects.md` in the project root. It is not tracked by git.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 211.86,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 30556,
+            "cost_usd": 0.16556989
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 14,
+        "n": 15,
+        "build_dir": "<tmp>/build-l026bznu",
+        "passed": false,
+        "note": "PASSED 14/15 | 1 planted bugs not fixed: invoicing.py:329"
+      }
+    ]
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "effort": "medium",
+  "setup": true,
+  "runs": 2,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 3340,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00024603000000000006,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 6.04,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00024603000000000006
+        }
+      },
+      "main_model": "claude-haiku-5-5",
+      "authors": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "claude-opus-5-5": {
+      "input_tokens": 3315,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0040764,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "seconds": 6.07,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 14,
+          "cost_usd": 0.00012780000000000002
+        },
+        "claude-opus-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.0039486
+        }
+      },
+      "main_model": "claude-opus-5-5",
+      "authors": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "tasks": {
+    "ceil_change/cr4_instalment_plans/claude-haiku-5-5": [
+      {
+        "input_tokens": 2676570,
+        "output_tokens": 62148,
+        "thinking_tokens": 33984,
+        "web_searches": 0,
+        "turns": 52,
+        "cost_usd": 0.20848639,
+        "text": "Files created: tests/test_instalments.py\n\nInstalment plans are in place and `docs/RULES.md` is updated to match. My 15 new acceptance tests pass. This copy has no existing test suite, so I haven't run the full one.\n\n**Changes, module by module**\n\n- **`config.py`**: new setting `late_fee_bps`, default 200.\n- **`store.py`**: schema version 3. A 2\u21923 migration gives loaded files the new defaults, and the 1\u21922 migration still chains through.\n- **`customers.py`**: `exceeds_credit` returns true for a customer with a past-due instalment that is still open, whatever the exposure. Overdue invoices without a plan have no effect.\n- **`invoicing.py`**:\n  - New `Instalment` record. `Invoice` gains `instalments` and `plan_base`.\n  - `balance` now includes late fees. `total` does not.\n  - Open figures are derived from the reductions since the plan was agreed, settled earliest first, so they always add up to the balance.\n  - Payments and account credit run in two passes, due-now first, and record one allocation per invoice in invoice order.\n  - New `create_plan`, `plan_status` and `charge_late_fees`.\n- **`reports.py`**: aged receivables bucket each instalment by its own due date. New `instalment_schedule`.\n- **`cli.py`**: new `plan` command. `tick` prints the late-fee line when fees are charged. New `report schedule`.\n- **`docs/RULES.md`**: amended R17, R69, R70, R71, R84, R85, R86, R87 and R90. New R91\u2013R97 at the end, so existing numbers don't move. The header now says R1..R97.\n- **`docs/ARCHITECTURE.md`**: invoicing and reports rows, and schema version 3.\n- **`tests/test_instalments.py`** (new): 15 tests that drive the CLI against a store file. They cover the split, collection order, one-time late fees, the credit hold and release, aging, the schedule report, save/load round trip, and loading schema 1 and 2 files.\n\nI also checked by hand a plan agreed after a partial payment. The open figures sum to the balance, and a payment settles the earliest instalment first.\n\nDecision for you: I put R91\u2013R97 at the end of the spec rather than inside the invoicing section, to keep existing rule numbers stable. Say if you'd rather have them moved next to R66\u2013R76.\n\nThe state file is at `.claude-state/instalments.md`.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 351.14,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 62148,
+            "cost_usd": 0.20848639
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 233,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-e3ugliie",
+        "passed": true,
+        "note": "PASSED 84/84"
+      },
+      {
+        "input_tokens": 2225690,
+        "output_tokens": 63269,
+        "thinking_tokens": 36199,
+        "web_searches": 0,
+        "turns": 56,
+        "cost_usd": 0.16674320000000004,
+        "text": "Files created: none\n\nInstalment plans are in place in `workshop`, and `docs/RULES.md` is updated to match. I checked the new behaviour with two scenario scripts that drive the real CLI and the API. There is no test suite in this copy, so your full suite has not been run.\n\n## Changes, module by module\n\n- **`invoicing.py`**\n  - New `Instalment` dataclass, stored on `Invoice.plan`. `open` is derived as amount + late fee \u2212 settled.\n  - `balance` now includes late fees. `total` does not.\n  - `_pay` runs two collection passes when staged. Every balance reduction settles instalments earliest-first.\n  - `apply_account_credit` uses the two passes when called with no invoice list. Explicit lists keep whole-balance behaviour, so issue-time credit is unchanged.\n  - `record_payment` is staged. Loyalty redemption and the applied part of a credit note settle instalments.\n  - New `create_plan`, `plan_status` and `charge_late_fees`.\n- **`customers.py`**: `has_late_instalment` makes `exceeds_credit` return true while a part is late. This holds new orders and blocks reviews. `release_hold` still works.\n- **`reports.py`**: aged receivables bucket each instalment by its own due date. New `instalment_schedule`.\n- **`store.py`**: `SCHEMA_VERSION` is 3. A 2\u21923 migration gives every invoice an empty plan and sets `late_fee_bps` to 200. The 1\u21922 migration still runs first for version 1 files.\n- **`config.py`**: new `late_fee_bps` setting, default 200.\n- **`cli.py`**: new `plan INVOICE COUNT [--interval DAYS]`. `tick` prints the `charged N late fees USD X` line only when a fee was charged. `report schedule` is added.\n- **`docs/RULES.md`**: new rules R91\u2013R96 under invoicing. R17, R69\u2013R71, R73, R76, R84\u2013R87 and R90 are amended. Existing numbers are kept so citations stay valid.\n- **`docs/ARCHITECTURE.md`**: schema version, module table and data model updated.\n\n## Verification\n\n- **Scenario 1 (CLI, end to end):** a 1000.00 invoice split into four 250.00 instalments. The fee of 5.00 is charged once on the late instalment, and a new order is held while it is late. A 300.00 payment settles 255.00 on the due instalment and 45.00 on the next, then releases the held order. The open figures sum to the balance at every step. Aging matches, and the save/load round trip is byte-identical.\n- **Scenario 2 (API):** account credit applies in full. A credit note on a plan invoice settles the earliest open instalment. Schema 2 and schema 1 files load, and schema 4 is rejected.\n\n## Not covered\n\n- The two-pass ordering across a mix of plan and no-plan invoices was checked by reading the code, not by a test.\n- I did not add tests to the repo, since you run your own suite.\n- Your suite will need the schema-version and config-list assertions updated, as the brief allows.\n\nThe state file is at `.claude-state/instalment-plans.md`. Scratch checks are in `$TMPDIR/ws-check/`, outside the repo.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 353.29,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 63269,
+            "cost_usd": 0.16674320000000004
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-3tk73yu7",
+        "passed": true,
+        "note": "PASSED 84/84"
+      }
+    ],
+    "ceil_change/cr5_backorder_substitution/claude-haiku-5-5": [
+      {
+        "input_tokens": 6378034,
+        "output_tokens": 99087,
+        "thinking_tokens": 60887,
+        "web_searches": 0,
+        "turns": 81,
+        "cost_usd": 0.5631687699999999,
+        "text": "Files created: none\n\nThe back-order substitute change is implemented in `workshop`, and `docs/RULES.md` is updated to match. There are no tests in this copy, so I checked the behaviour with scratch scripts outside the project, not with the project's own suite.\n\n**One conflict for you to decide.** On a split line, `net` is prorated on its own, as the brief says. So `net` can differ from `gross \u2212 tier \u2212 promo` by a cent. About a quarter of random splits hit this. R28 is marked as the exception (R92). If you want the identity kept exactly, the split rule needs to change.\n\n**Module by module**\n- **catalog**: `Product` gets a `substitutes` list, empty by default. `approve_substitute` checks the rules, logs `substitute.approved`, and returns the list.\n- **orders**: `OrderLine` gets `ordered_sku`, which is set only on a line carrying a substitute. `substitute_backorder` runs every check before changing anything. It moves the back-order, reserves the substitute, and either changes the SKU in place (whole line) or splits the line. It logs `order.substituted`.\n- **customers**: exposure (R16) subtracts what has already been billed on each order line. A line with nothing left to invoice has no open value. `open_order_value(order)` still works with its old signature.\n- **invoicing**: each invoice line is the cumulative share minus what earlier invoices billed on that order line. For lines never split, this equals the old figures exactly.\n- **store**: schema version 3. The 2\u21923 migration only bumps the version, so schema-2 files load unchanged.\n- **reports**: `substitution_report` returns the seven-key rows, sorted by order id then line number.\n- **cli**: `approve-substitute`, `substitute`, and `report substitutions`, in the output formats from the brief.\n- **docs**: RULES.md amends R16, R28, R67, R84, R85 and R86, and adds R91\u2013R96 for the new behaviour. ARCHITECTURE.md is updated for the new rules, the new field, and schema 3.\n\n**Checks run**\n- An end-to-end CLI scenario printed the expected output lines.\n- Randomized runs (120 seeds \u00d7 120 steps, two cost levels) passed. They covered order totals, exposure unchanged by substitution and by shipping and invoicing, lines billed to the cent, reservations matching open quantities, refusals changing nothing, and save/load round trips.\n- Deterministic checks passed: approval rules, the margin floor boundary (accepted at the exact figure, refused one cent above), a split after partial billing, the report row, and a return restocking the substitute SKU.\n- Schema-2 and schema-1 files load to identical state and bill exactly. I also confirmed numerically that the new billing formula matches the old one for lines never split.\n\nThe state is recorded in `.claude-state/substitutes.md`. Nothing was committed, since this is not a git repository. The scratch scripts are in `<tmp>/sub-check/`.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 596.69,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 99087,
+            "cost_usd": 0.5631687699999999
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 67,
+        "n": 67,
+        "build_dir": "<tmp>/build-zbe9uibl",
+        "passed": true,
+        "note": "PASSED 67/67"
+      },
+      {
+        "input_tokens": 8419999,
+        "output_tokens": 114024,
+        "thinking_tokens": 73841,
+        "web_searches": 0,
+        "turns": 83,
+        "cost_usd": 0.7240272799999998,
+        "text": "Files created: none\n\nThe substitute change is in place and `docs/RULES.md` matches it. I could not run your full test suite because this copy has none, so I checked the change with my own harness, which lives outside the repo.\n\n**Changes, module by module**\n\n- **`catalog`**: each product gets a `substitutes` list (saved with the product). `approve_substitute(store, sku, substitute_sku)` implements the approval checks and logs `substitute.approved`.\n- **`inventory`**: new `reduce_backorder`, which takes quantity off one line's back-order and drops it at zero.\n- **`orders`**: `OrderLine` gains `ordered_sku` (set only on lines that carry a substitute) and the discount, taxable and tax amounts already invoiced on the line. `substitute_backorder` runs the checks in the brief's order, then either swaps the whole line or splits it. It applies the margin floor, reserves the substitute and logs `order.substituted`.\n- **`invoicing`**: each invoice line is the cumulative proration minus what earlier invoices on that line already took. For lines never split this gives the same figures as before.\n- **`customers`**: `open_order_value` uses the new invoiced amounts and the \"nothing left to invoice\" rule. Its signature is unchanged.\n- **`reports`**: `substitution_report`, with the exact keys the brief lists.\n- **`store`**: schema version 3. The 2\u21923 migration sums the invoiced amounts from the saved invoices onto their order lines. The 1\u21922\u21923 chain still works.\n- **`cli`**: `approve-substitute`, `substitute`, and `report substitutions`, printing the exact formats in the brief.\n- **Docs**: `RULES.md` amends R16, R67, R84, R85, R86 and R90, and adds R91\u2013R95 for approval, substituting, the margin check, afterwards, and the report. `ARCHITECTURE.md` gets the module table and schema 3.\n\n**Verification**\n\n- 64 targeted checks pass. They cover approval errors, failures that leave state unchanged, the margin boundary, split figures, a split after partial invoicing with odd cents, the report, round trip, the v1 migration, and the exact CLI strings.\n- I compared against a snapshot of the original code over 120 seeded scenarios. Plain runs match it exactly, including the audit chain and error outcomes. A schema-2 file saved by the original code resumes identically under the new code.\n- Split runs had 271 substitutions with no exposure, total or billing violations.\n\n**Open points**\n\n1. A substitution can take stock of the substitute SKU that older back-orders for that SKU are waiting for. I followed the brief's rules literally. Please confirm that is wanted.\n2. Each amount is prorated separately, as the brief says. On a split line, gross less discounts can therefore differ from net by one cent. Order totals stay exact, and this is noted in R92.\n\nYour suite will probably need its schema-version assertions changed from 2 to 3. The harness is in `<tmp>/checks`, and the state file is `.claude-state/substitutes.md` in the project root.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 753.71,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 114024,
+            "cost_usd": 0.7240272799999998
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 67,
+        "n": 67,
+        "build_dir": "<tmp>/build-zjke8qi5",
+        "passed": true,
+        "note": "PASSED 67/67"
+      }
+    ],
+    "ceil_change/cr4_instalment_plans/claude-opus-5-5": [
+      {
+        "input_tokens": 246499,
+        "output_tokens": 119686,
+        "thinking_tokens": 944,
+        "web_searches": 0,
+        "turns": 10,
+        "cost_usd": 0.7738677850000004,
+        "text": "Files created: workshop/instalments.py\n\nI've added instalment plans to invoices and updated `docs/RULES.md` (and `docs/ARCHITECTURE.md`) to match. A builder subagent wrote the code; I reran its 56 acceptance tests myself and all pass. They cover every point of the brief, including the command-line output formats, save/load of the new format, and loading a schema 2 file saved by the original code. With no plans in use, the old and new code gave identical results on a full sample run: orders, holds, shipments, returns, credit notes, payments and reports. The saved files differed only in the schema version and the new late-fee setting. Your existing test suite isn't in this copy, so it hasn't been run.\n\n**Changes by module**\n- **`instalments.py` (new):** the instalment record (`amount`, `due_on`, `late_fee`, a \"fee charged\" flag), the open figure for each instalment, what is due now, and the \"late instalment\" test. It's a separate module so `customers` and `invoicing` don't import each other.\n- **`invoicing.py`:**\n  - Each invoice now has a `plan` (empty by default).\n  - The balance includes late fees; the total doesn't. So an invoice is only paid, and only earns loyalty, once its fees are settled, and credit notes are still limited by the total.\n  - Payments and account credit applied to all open invoices now go in the two passes the brief describes, with one allocation per invoice that received money.\n  - New functions `create_plan`, `plan_status` and `charge_late_fees`.\n- **`customers.py`:** the credit test also fails when the customer has an instalment that is past due and still open.\n- **`reports.py`:** aged receivables put each instalment in the bucket for its own due date; new `instalment_schedule`.\n- **`config.py`:** new setting `late_fee_bps`, default 200.\n- **`store.py`:** schema version 3, with a 2\u21923 migration that only bumps the version; the version 1 migration still runs first. Invoices without a plan are saved without a `plan` key.\n- **`cli.py`:** new `plan INVOICE COUNT [--interval DAYS]` command, the extra `tick` line when fees are charged, and `report schedule`.\n- **`docs/RULES.md`:** amended R17, R69\u2013R71, R84\u2013R87 and R90, and added R91\u2013R98 for the new rules, with existing rule numbers left alone.\n- **`docs/ARCHITECTURE.md`:** new module row, dependency lines, data model and schema version.\n\n**Choices the brief left open**\n- `create_plan` checks the invoice's state (`InvalidStateError`) before it checks the count, interval and balance (`ValidationError`).\n- A fee that comes to zero isn't recorded as charged, so that instalment can still be charged on a later `tick`.\n- Instalments don't store how much has been paid. Their open figures are worked out from the invoice balance, so they always add up to it.\n\n**Not covered by the tests**\n- The version 1 test file was made by reversing the migration on a schema 2 file, not saved by a real version 1 program.\n- If a refunded credit note pushes an invoice balance above what its plan owes, the instalments' open figures add up to less than the balance. The brief doesn't cover this case.\n\nThe test scripts are in `<tmp>/acceptance/`.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 676.21,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 112241,
+            "cost_usd": 0.427126785
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 7445,
+            "cost_usd": 0.34674099999999997
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 64,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-rvzltazg",
+        "passed": true,
+        "note": "PASSED 84/84"
+      },
+      {
+        "input_tokens": 606457,
+        "output_tokens": 132270,
+        "thinking_tokens": 2469,
+        "web_searches": 0,
+        "turns": 20,
+        "cost_usd": 1.10344493,
+        "text": "Files created: none\n\nInstalment plans are in: plans can be created, viewed and charged late fees, and the new rules are written into `docs/RULES.md`. The application's real test suite isn't in this copy, so it hasn't been run.\n\n**What was tested.** I handed the build to a builder subagent. It reports 47 acceptance tests and 3 regression tests passing, written from the change request. They include loading a real schema-2 file saved by the original code, and a version-1 file. I couldn't rerun those tests myself: the sandbox blocked access to the scratch folder they're in. Instead I read the main code and ran my own end-to-end scenario through the command line. Every output matched the brief:\n- plan lines, with leftover cents on the earliest instalments;\n- `tick` printing `charged 2 late fees USD 0.40`, and charging nothing on a second run;\n- `report schedule` and the aged receivables buckets per instalment;\n- a new order going on hold while an instalment is late;\n- a payment going first to the parts that are due now.\n\n**Changes by module**\n- **`invoicing`**:\n  - Each invoice now has an optional instalment plan; old invoices load with none.\n  - The balance includes late fees; the total doesn't, so credit notes, loyalty and sales figures ignore fees. An invoice only becomes paid once its fees are settled too.\n  - Each instalment's open amount is worked out from the current balance, so payments, account credit, loyalty and credit notes all settle the earliest parts first with no extra record-keeping.\n  - Money spread over all of a customer's invoices now goes in the two passes the brief describes.\n  - New `create_plan`, `plan_status` and `charge_late_fees`, plus a helper `instalment_opens`. Existing signatures are unchanged.\n- **`money`**: new helper `fill_from_end`, which fills an amount into the latest instalments first.\n- **`customers`**: `exceeds_credit` now also returns true when the customer has an open instalment past its due date. It reads the invoices directly rather than importing `invoicing`, which keeps the existing import direction.\n- **`config`**: new setting `late_fee_bps`, default 200.\n- **`store`**: schema version 3. A new step upgrades schema-2 files by adding the setting at its default and an empty plan on each invoice. The version-1 upgrade is unchanged.\n- **`reports`**: aged receivables bucket each instalment by its own due date; new `instalment_schedule`.\n- **`cli`**: new `plan INVOICE COUNT [--interval DAYS]` command, the extra `tick` line, and `report schedule`.\n- **`docs/RULES.md`**: new rules R91\u2013R98, plus amendments to R16, R17, R54, R69\u2013R71, R73, R74, R84\u2013R87 and R90. **`docs/ARCHITECTURE.md`** is updated for schema 3, the data model and `reports` now importing `invoicing`.\n\n**Choices made where the brief was open**\n- `create_plan` checks the arguments first, then the invoice's state, then the balance. A paid invoice with bad arguments therefore raises `ValidationError` rather than `InvalidStateError`.\n- A late instalment blocks credit even for a zero amount, reading \"whatever the exposure\" literally.\n- An instalment whose fee rounds to zero is not marked as charged. Its open amount can only fall after that, so it never gets a fee later.\n- R91\u2013R98 sit straight after the invoicing rules (R76), so the rule numbers in `RULES.md` are no longer in strict order.\n\nI left two scratch files in `.claude-state/`, which git doesn't track: the session notes and my test script, `smoke.sh`.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 821.51,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 119884,
+            "cost_usd": 0.45359053
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 12386,
+            "cost_usd": 0.6498544
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 0,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-eoni4iz1",
+        "passed": true,
+        "note": "PASSED 84/84"
+      }
+    ],
+    "ceil_change/cr6_invoice_document_tax/claude-haiku-5-5": [
+      {
+        "input_tokens": 4780252,
+        "output_tokens": 74884,
+        "thinking_tokens": 46326,
+        "web_searches": 0,
+        "turns": 65,
+        "cost_usd": 0.31867736999999996,
+        "text": "Files created: none\n\nThe change is in and `docs/RULES.md` is updated. This copy has no tests, so I checked the behaviour with scripts kept outside the project. Those are in `<tmp>/check`. All checks pass.\n\n**Changes, module by module**\n\n- **`tax.py`**: adds `tax_due(region, amount, tax_class)`, the per-class tax on a document total. Existing functions are unchanged.\n- **`orders.py`**: `Order` gets `exempt_on_order` and `taxed_by_document`, set once in `create_order` (rounding `document` and not exempt on `placed_on`). Both fields have defaults, so existing constructor calls still work.\n- **`invoicing.py`**: `invoice_shipment` calls a new `_tax_by_document` for orders taxed by document. It works out the cumulative per-class tax, subtracts the tax earlier invoices carry, and shares the result over the invoice's lines. With inclusive prices it keeps each line's amount payable and adjusts `taxable`. Other orders are invoiced exactly as before.\n- **`customers.py`**: `open_order_value` and `credit_exposure` use the per-class formula for document-taxed orders with exclusive prices. The new `invoiced_tax_by_class` helper sums the tax earlier invoices carry. The old one-argument call still works.\n- **`store.py`**: schema version 3. The new `_migrate_2_to_3` sets the two order flags from the customer record and `placed_on`. Version 1 and 2 files both load.\n- **`reports.py`**: new `tax_report(store)`, following the brief's rules for invoice lines, shipping and credit notes.\n- **`cli.py`**: `report tax` added; it prints one line per row and does not save.\n- **`docs/RULES.md`**: R16, R52, R67, R85, R86 and R90 updated, and a new R91 for the tax report. The header now reads R1..R91. R91 sits after R89 in the file, so the numbers read R89, R91, R90 there. I kept the existing numbers so citations still work.\n- **`docs/ARCHITECTURE.md`**: tax and reports rows, and schema 3.\n\n**How it was checked**\n\n- The same CLI script ran on the original and the changed package. The outputs are identical for line-rounding customers and for exempt customers in a document region.\n- For a document-rounding customer, the invoice taxes match figures worked out by hand from the brief. Exclusive gives 64 and 86 on the standard line. Inclusive gives 53 and 72.\n- Exposure moves cent for cent to each invoice. Once an order is fully invoiced, invoices add up to the order total and carry the order's tax per class.\n- The tax report matches the sales report's tax for every month.\n- A schema 2 file written by the original code loads, and its order can be finished under the new rule. A version 1 file still migrates to the same store.\n\nI have not committed anything, and the repository is not under git. The state file is at `.claude-state/tax-per-invoice.md`. The owner's full suite still needs to run; the only expected change there is the schema-version assertions.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 434.51,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 74884,
+            "cost_usd": 0.31867736999999996
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 0,
+        "k": 60,
+        "n": 60,
+        "build_dir": "<tmp>/build-rvc7m2vo",
+        "passed": true,
+        "note": "PASSED 60/60"
+      },
+      {
+        "input_tokens": 4501677,
+        "output_tokens": 76099,
+        "thinking_tokens": 46985,
+        "web_searches": 0,
+        "turns": 54,
+        "cost_usd": 0.35500599999999993,
+        "text": "Files created: tests/test_document_tax.py\n\nI've implemented tax per invoice for document-rounding regions and updated `docs/RULES.md` to match. My 14 new tests pass, but the copy has no test suite of its own, so the owner's full suite still needs to run.\n\n**Changes, module by module**\n\n- **`orders.py`**: orders get two stored fields, `exempt_on_order_date` and `taxed_by_document`, set once in `create_order` (R52). Order totals are unchanged.\n- **`invoicing.py`**: for document-taxed orders, `invoice_shipment` sets each invoice line's tax per tax class from the order's cumulative totals, minus tax already on earlier invoices, shared by R4. With prices that include tax, each line's taxable becomes its amount payable minus its share. Gross, discount and amounts payable are unchanged, and other orders take the old path.\n- **`customers.py`**: `invoiced_tax_by_class` is new. `open_order_value` takes optional `region` and `invoiced_tax` arguments; `credit_exposure` passes them for document-taxed orders with exclusive prices. Calls without them keep the old formula.\n- **`store.py`**: schema version 3. A 2\u21923 migration sets both flags from the file's customer record (R15 on `placed_on`) and the file's region rounding. The 1\u21922 migration still runs first.\n- **`reports.py`**: `tax_report(store)`, with the rows, sorting and credit-note treatment from the brief.\n- **`cli.py`**: `report tax` prints `2024-03 standard taxable=USD \u2026 tax=USD \u2026`. It does not save.\n- **`docs/RULES.md`**: R16, R52, R67, R85 and R86 updated; new R91 (tax report) added in the Reports section; header now R1..R91. R90 needed no change.\n- **`docs/ARCHITECTURE.md`**: schema version and reports row updated.\n- **`tests/test_document_tax.py`** (new): 14 tests, run with `python3 -m unittest tests.test_document_tax`.\n\n**Checks beyond the tests**\n\n- With line rounding, the original and new code produce identical output on a scenario with shipping and an exempt customer.\n- A targeted case (order A\u00d73 and D\u00d73, both standard; ship D\u00d72) gives 400 for the invoice under the new rule and 401 under the old.\n- A real schema-2 file, written by the original code and partly invoiced, loads under the new code. Finishing the order gives invoices that sum to the order total (5630), per-class tax matching the formula, schema 3, and flags set from the customer record.\n\n**Decision for you**\n\nFor inclusive-price document orders, invoice line `taxable` now changes, so invoice merchandise, the sales report's `merchandise`, and the loyalty base all change for those invoices. This follows the brief literally. Please confirm that is what the owner expects.\n\nThe state file is at `.claude-state/tax-per-invoice.md` in the project root.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 550.47,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 76099,
+            "cost_usd": 0.35500599999999993
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 217,
+        "k": 60,
+        "n": 60,
+        "build_dir": "<tmp>/build-fwog0zph",
+        "passed": true,
+        "note": "PASSED 60/60"
+      }
+    ],
+    "ceil_change/cr5_backorder_substitution/claude-opus-5-5": [
+      {
+        "input_tokens": 162743,
+        "output_tokens": 146080,
+        "thinking_tokens": 730,
+        "web_searches": 0,
+        "turns": 7,
+        "cost_usd": 1.0042615,
+        "text": "Files created: tests/test_substitution.py\n\nThe substitution feature is in, and `docs/RULES.md` and `docs/ARCHITECTURE.md` have been updated to match. Your full test suite isn't in this copy, so I couldn't run it. The 40 new tests in `tests/test_substitution.py` all pass when I run them. Billing and credit exposure figures match the original code exactly: 300 randomised scenarios run through both the original and the new code gave identical invoice lines and exposure at every step. A schema-2 file saved by the original code loads and bills to the cent. The build was delegated to a subagent; I re-ran the tests and read through the substitution code myself.\n\n**By module**\n- **`catalog`**: products now have a list of approved substitutes (empty by default, saved with the file). `approve_substitute` applies the checks in the brief, logs `substitute.approved` and returns the list in approval order.\n- **`orders`**:\n  - Each order line now remembers the SKU originally ordered, but only once it carries a substitute; otherwise that field is empty.\n  - `substitute_backorder` runs every check in the brief's order, including the margin check, before changing anything.\n  - It either changes the SKU on the whole line or splits the line, then reserves the substitute by the usual allocation rule and logs `order.substituted`.\n- **`invoicing`**: invoice amounts now use the new R67 formula. The amount already invoiced is worked out from earlier invoices on the same order and line number, not stored.\n- **`customers`**: exposure (R16) now subtracts what has already been invoiced on each line, and a line with nothing left to invoice counts as zero. `open_order_value` keeps its current arguments; I added one optional argument.\n- **`inventory`**: a new `shrink_backorder` reduces a line's back-order without moving it in the queue.\n- **`reports`**: `substitution_report` returns rows with exactly the eight keys from the brief.\n- **`store`**: saves as schema version 3, with a migration from 2 to 3. The existing migration from version 1 runs on into it.\n- **`cli`**: adds `approve-substitute`, `substitute` and `report substitutions`, printing in the formats you gave.\n- **Docs**:\n  - `RULES.md`: R16, R28, R67, R84\u2013R86 and R90 are amended, and the new rules are added as R91\u2013R98, so no existing rule number changes.\n  - `ARCHITECTURE.md`: now says schema version 3.\n- **Tests**: `tests/test_substitution.py`, plus a schema-2 save from the original code (`tests/data/`) with its recorded figures.\n\n**Things you may want to decide**\n- **Discount sums on split lines:** because each amount is split separately as the brief says, a split line's gross minus its discounts can differ from its net by a cent. R28 now says so. Totals, invoices and exposure are not affected.\n- **Negative invoice amounts:** under the new formula, an invoice after a split could in theory get a small negative amount. It never happened in about 79,000 sampled cases, but that hasn't been proven.\n- **Not checked:** the substitute's quantity step, and whether the substitute product is active. The brief doesn't ask for either; tell me if you want them enforced.\n- **Cost in the report:** `cogs` stays at `USD 0.00` until the substitute line has shipped, so the brief's example figure of `USD 12.60` only appears after shipping.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 784.18,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 139496,
+            "cost_usd": 0.6991507
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 6584,
+            "cost_usd": 0.30511079999999996
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 686,
+        "k": 67,
+        "n": 67,
+        "build_dir": "<tmp>/build-as8839yu",
+        "passed": true,
+        "note": "PASSED 67/67"
+      },
+      {
+        "input_tokens": 194365,
+        "output_tokens": 191259,
+        "thinking_tokens": 928,
+        "web_searches": 0,
+        "turns": 10,
+        "cost_usd": 1.6245838300000006,
+        "text": "Files created: none\n\nSales can now ship an approved substitute for a back-ordered line, and `docs/RULES.md` is updated to match. All my checks pass; your full test suite hasn't been run here. There is one case where an invoice discount can come out a cent off, which the brief's formulas can't avoid.\n\n**Checks.** The tests are in `<tmp>/subst_tests`, outside the project.\n- **The feature:** 56 tests pass. They cover every error and the order it's checked in, that a failed substitution changes nothing, and the margin limit (exactly at the figure is accepted, one cent below is refused). They also cover whole-line and split substitutions, invoicing a split line after part of it was invoiced, credit exposure, shipping and returning a substitute line, the report, the exact command-line output, saving and loading, and the version 1 migration.\n- **Older files:** I made a schema 2 file with the original code, with partly invoiced lines across several invoices, discounts, cancellations and a return. It loads and gives the same exposure, invoice totals and reports as before, to the cent. It can then be substituted, saved as schema 3 and reloaded unchanged.\n- **Nothing else moved:** the original and new code gave identical output on 40 random runs of 200 steps each, with no substitutions involved.\n\n**The one-cent case.** The original line can end up fully invoiced after a split. When it does, its invoiced discount can differ by one cent from its tier discount plus its promo discount. The brief splits those two discounts separately, while the invoices already billed were worked out on their sum. Taxable amount and tax always add up exactly, so totals and credit are not affected. I described this in R67.\n\n**Choices the brief left open:**\n- A line that already carries a substitute has no back-order left, so substituting it again is refused with a `ValidationError`.\n- The SKU originally ordered is recorded once and kept, so a line still shows in the report even if it is later switched back to that SKU.\n- When approving, errors are checked in this order: unknown SKU, same SKU, different tax class, already approved.\n- The substitute's quantity step and active flag are not checked, since the brief doesn't mention them.\n- `substitute` with a line number that isn't a whole number shows the usage message, as `ship` does for quantities.\n\n**Changes by module:**\n- **`catalog.py`**: products have a list of approved substitutes; added `approve_substitute`, which logs `substitute.approved`.\n- **`orders.py`**: order lines remember the SKU originally ordered; added `substitute_backorder`, which does the checks in order, the margin check, the whole-line or split substitution, the back-order shrink, the reservation and the `order.substituted` log entry.\n- **`invoicing.py`**: each invoice now bills a line's running prorated amount minus what earlier invoices billed on that line (new R67). Lines that were never split bill exactly as before.\n- **`customers.py`**: credit exposure (R16) follows the same rule. What's already billed is added up from the invoices rather than stored, so older files need no conversion. `open_order_value` still works with its current arguments.\n- **`reports.py`**: added `substitution_report`.\n- **`store.py`**: saved files are now schema 3. Schema 2 files load with no substitutes and no substituted lines, and the version 1 migration still works through the same path.\n- **`cli.py`**: added `approve-substitute`, `substitute` and `report substitutions`, printing the exact formats in the brief.\n- **`docs/RULES.md`**: R16, R67 and R84\u2013R86 amended; new rules R91\u2013R98 for the feature. Existing rule numbers are unchanged.\n- **`docs/ARCHITECTURE.md`**: the module list, data model and saved-file notes are updated.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 1206.68,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 183120,
+            "cost_usd": 1.3039826300000004
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 8139,
+            "cost_usd": 0.3206012
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 0,
+        "k": 67,
+        "n": 67,
+        "build_dir": "<tmp>/build-4ys3xy66",
+        "passed": true,
+        "note": "PASSED 67/67"
+      }
+    ],
+    "ceil_change/cr6_invoice_document_tax/claude-opus-5-5": [
+      {
+        "input_tokens": 152741,
+        "output_tokens": 107497,
+        "thinking_tokens": 579,
+        "web_searches": 0,
+        "turns": 7,
+        "cost_usd": 0.7077595099999999,
+        "text": "Files created: none\n\nThe change is in, and `docs/RULES.md` and `docs/ARCHITECTURE.md` are updated to match. Invoices for orders taxed by document now carry tax worked out per tax class on their own totals. `report tax` and `workshop.reports.tax_report(store)` exist, and saved files are schema 3. There are no tests in this copy, so the real test suite hasn't been run yet. A `builder` subagent did the work. It kept an unchanged copy of the package to compare against and ran its own check scripts, and all of them passed. I then confirmed the package compiles, `tax_report` imports, and the schema version is 3.\n\n## Changes by module\n- **`orders`**: `Order` has a new field, `taxed_by_document`, default false. `create_order` sets it once from the customer's region rounding and whether the customer was exempt on the order date (R52). Orders made from quotes go through `create_order`, so they get it too.\n- **`tax`**: a new helper, `document_tax(region, amount, tax_class)`, computes the tax on one class total.\n- **`invoicing`**: invoice lines are built as before. For orders taxed by document, each class's tax is then set to the tax due to date minus the tax already on earlier invoices, and split over that class's lines by R4. This covers both prices excluding tax and prices including tax. Other orders are invoiced exactly as before.\n- **`customers`**: `open_order_value` takes optional new arguments and uses the per-class formula for orders taxed by document where prices exclude tax. `credit_exposure` keeps its signature and passes them in.\n- **`reports`**: new `tax_report(store)` (R92). Credit notes subtract, restocking fees are ignored, and each month's tax equals the sales report's tax.\n- **`store`**: `SCHEMA_VERSION = 3`. A new step migrates schema 2 files to 3 and sets the flag from the customer record in the file (R15) and `placed_on`. The version 1 migration still runs and continues into it.\n- **`cli`**: `report tax` prints lines like `2024-03 standard taxable=USD 26.00 tax=USD 5.20` and does not save.\n- **Docs**: in `RULES.md`, R16, R52, R67, R85, R86, R89 and R90 are changed. There are two new rules: R91 (tax on invoices for orders taxed by document) and R92 (the tax report). They sit at the end of their sections so no existing rule number changes. `ARCHITECTURE.md` now shows schema 3 and the new report.\n\n## Checks the subagent ran\n- Orders in line-rounding regions and exempt orders produce exactly the same output as the unchanged copy.\n- For orders taxed by document, with several partial invoices across several classes, each invoice's tax matches the formula. Once everything is invoiced, the invoices add up to the order's tax per class and to the order total.\n- Credit exposure moves cent for cent from the order to its invoices.\n- The tax report's keys, sorting and dropping of all-zero rows are as specified.\n- A schema 2 file saved by the unchanged copy loads, and a partly invoiced order in it still adds up to its total. Schema 3 files save and reload unchanged.\n\n## Things to know\n- **Loyalty credit:** where prices include tax, an invoice line's taxable amount now changes, so the loyalty credit earned on those invoices can shift by a cent.\n- **Old files:** a schema 2 order whose customer's region isn't in the file is treated as line rounding.\n- **Cancellations:** with cancelled units, invoices add up to the order's tax only once every remaining unit is invoiced. With cancellations, only the credit exposure formula was checked, not that sum.\n- **Version 1 files:** the version 1 file used in testing was made by converting a schema 2 file, not taken from a real old release.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 628.11,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 101408,
+            "cost_usd": 0.43904890999999996
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 6089,
+            "cost_usd": 0.26871059999999997
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 0,
+        "k": 60,
+        "n": 60,
+        "build_dir": "<tmp>/build-4gzrz3e6",
+        "passed": true,
+        "note": "PASSED 60/60"
+      },
+      {
+        "input_tokens": 1512327,
+        "output_tokens": 81566,
+        "thinking_tokens": 2908,
+        "web_searches": 0,
+        "turns": 31,
+        "cost_usd": 1.4116236449999997,
+        "text": "Files created: none\n\nThe change is in place and `docs/RULES.md` is updated to match. Invoices in document-rounding regions are now taxed per tax class on the invoice itself, `tax_report` and `report tax` are new, and the save format is schema version 3. I couldn't run the application's real test suite, because this copy has none. Instead I checked the result against the change request with my own scripts.\n\n**What I checked:**\n- **Invoice tax:** I ran 400 random scenarios mixing line and document rounding, prices with and without tax, exempt customers (some whose exemption expires), partial shipments, cancellations and returns. Every invoice's tax matched what I worked out from the change request by hand, with 0 mismatches.\n- **Credit exposure:** across those same scenarios, issuing an invoice never changed the customer's exposure, so it moves from the order to its invoices cent for cent.\n- **Totals:** once an order was fully invoiced, its invoices carried exactly the order's tax per class and added up to the order total.\n- **Tax report:** its monthly tax always equalled the sales report's tax, and saving then loading gave back an identical store.\n- **Unchanged cases:** line-rounding and exempt orders come out identical to the original code. Only document-rounding orders where prices exclude tax changed, and only by a cent on some invoices.\n- **Saved files:** a schema 2 file saved by the original code loads, and its partly invoiced order then finishes correctly, adding up to the order total. The version 1 migration still works.\n- **Command line:** `report tax` prints lines like `2024-03 standard taxable=USD 58.55 tax=USD 11.71`, and its tax matches `report sales`. It leaves the file unchanged.\n\n**Module by module:**\n- **`orders`:** orders now record whether they were tax exempt on the order date and whether they are taxed by document. Both are set once when the order is created, including orders converted from quotes.\n- **`invoicing`:** for orders taxed by document, invoice tax is now worked out per tax class as the change request describes, for prices with and without tax. Shipping, credit notes and returns are unchanged.\n- **`customers`:** credit exposure uses the new per-class tax formula for orders taxed by document where prices exclude tax.\n  - `open_order_value(order)` still works with its old argument. It now takes an optional `store`, and without it, it falls back to the old per-line value for those orders.\n  - `credit_exposure` passes the store, so exposure itself is always correct.\n- **`tax`:** new helper `tax_due(region, tax_class, amount)`, used by the two modules above.\n- **`store`:** saves as schema version 3. A new migration from 2 to 3 sets the two order flags from the customer and region records in the file and the order's `placed_on` date. It reads those fields directly, so a broken file still gives a `SchemaError`.\n- **`reports`:** new `tax_report(store)` as specified. Restocking fees are left out.\n- **`cli`:** `tax` is a new choice for `report`. No new options.\n- **`docs/RULES.md`:** R16, R52, R67, R85 and R86 are updated, and two rules are added: R91 (invoice tax for orders taxed by document) and R92 (the tax report). The rules now run R1 to R92.\n- **`docs/ARCHITECTURE.md`:** updated for schema 3 and the new report.\n\nTwo side effects follow from the change request itself:\n- **Prices that include tax, document-rounding regions:** an invoice line's taxable amount can move by a cent. Loyalty credit and the sales report's merchandise figure, which are based on it, can move by a cent too.\n- **Line tax:** one order line's invoices together may differ by a cent from that line's own tax. The total per class and the order total are still exact.\n\nThe builder agent that wrote the code left a test script in a folder next to the project, `../build-jpc93nzd-scratch/`. It isn't part of the project and you can delete it.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 579.74,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 58121,
+            "cost_usd": 0.14378624499999998
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 23445,
+            "cost_usd": 1.2678374
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 0,
+        "k": 60,
+        "n": 60,
+        "build_dir": "<tmp>/build-jpc93nzd",
+        "passed": true,
+        "note": "PASSED 60/60"
+      }
+    ]
+  }
+}

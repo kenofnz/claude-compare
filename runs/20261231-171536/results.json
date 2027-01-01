@@ -1,0 +1,230 @@
+{
+  "effort": "medium",
+  "setup": false,
+  "runs": 2,
+  "judge": "none",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "preflight": {
+    "claude-opus-5-5": {
+      "input_tokens": 1509,
+      "output_tokens": 4,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0122728,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "seconds": 5.68,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 16,
+          "cost_usd": 0.00012880000000000001
+        },
+        "claude-opus-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.012144
+        }
+      }
+    }
+  },
+  "tasks": {
+    "ceil_change/cr1_order_deposits/claude-opus-5-5": [
+      {
+        "input_tokens": 1292217,
+        "output_tokens": 22274,
+        "thinking_tokens": 4158,
+        "web_searches": 0,
+        "turns": 29,
+        "cost_usd": 1.2883597,
+        "text": "Files created: workshop/deposits.py\n\nDeposits on orders are in place, and `docs/RULES.md` (plus `docs/ARCHITECTURE.md`) now describes them. There's no test suite in this copy, so nothing was checked against existing tests. Instead I ran a full scenario through the command line and checked every error case. It covered:\n- the required deposit and the block on shipping until it is received;\n- the limit on how much can be taken;\n- deposits used oldest first across two invoices, with account credit only after them;\n- the refund on cancel;\n- a deposit releasing a held order;\n- credit exposure and the aging report;\n- loading a schema 2 file and save/load round-trips.\n\n**Changes by module**\n\n- **`deposits.py` (new):** works out each order's required, received, applied, refunded and held amounts from its deposit payments. It's a small low-level module so that `customers`, `orders`, `invoicing` and `reports` can all use it.\n- **`customers`:** customers gain `deposit_bps` (default 0), rejected with `ValidationError` unless it's a whole number from 0 to 10000 (bools rejected). Credit exposure now subtracts the deposits held on all the customer's orders, including held ones. The open-value function gained an optional `ignore_hold` argument, used to work out how much of an on-hold order is still to be billed.\n- **`orders`:** orders gain `deposit_required`, fixed when the order is created (placed directly or converted from a quote). Both ways of shipping refuse to ship until enough deposit has been received, checked right after the status check. Cancelling or closing moves whatever deposit is still held to account credit and logs `deposit.refunded` right after the cancellation event.\n- **`invoicing`:** payments gain `order_id` (empty for ordinary payments). New `record_deposit` and `deposit_status`. When a shipment is invoiced, the held deposit goes on the invoice before account credit and is logged once as `deposit.applied`.\n- **`reports`:** each aging row gains `deposits`, which is not part of `total`. Customers with deposits held but no invoice balance now get a row. Sales figures are unchanged.\n- **`store`:** the saved format is now schema version 3. Schema 2 files are upgraded on load with a zero rate, no deposit required and no deposit payments. Version 1 files go through both upgrades.\n- **`cli`:** `add-customer --deposit-bps N`, a new `deposit ORDER AMOUNT` command, the `deposit required \u2026` line after `order` and `quote-convert`, the `deposit refunded \u2026` line after `cancel`, and ` deposits=\u2026` at the end of each `report aging` line.\n\n**Docs**\n- **`RULES.md`:** added R91\u2013R94 (required deposit, taking a deposit, using it, refunding it) as a new section instead of renumbering, because tests cite rules by number. I also updated R14, R16, R56, R59, R70, R84\u2013R87, R89 and R90.\n- **`ARCHITECTURE.md`:** added the new module, the new import links and the new fields.\n\nThe brief didn't say what data the three new log events carry, so I chose it myself:\n- `deposit.received`: the payment id, the amount and the total now held.\n- `deposit.applied`: the order, the customer and the amount.\n- `deposit.refunded`: the customer and the amount.\n\nThe `payment.recorded` entry for a deposit carries the same fields as for any other payment.\n\nMy check scripts are in `<tmp>/deptest/`, outside the project.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 269.63,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 36,
+            "cost_usd": 0.0006657
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 22274,
+            "cost_usd": 1.287694
+          }
+        },
+        "code_lines": 64,
+        "k": 87,
+        "n": 87,
+        "build_dir": "<tmp>/build-wt48ecm3",
+        "passed": true,
+        "note": "PASSED 87/87"
+      },
+      {
+        "input_tokens": 1748598,
+        "output_tokens": 23985,
+        "thinking_tokens": 4673,
+        "web_searches": 0,
+        "turns": 31,
+        "cost_usd": 1.4484857000000002,
+        "text": "Files created: none\n\nDeposits are in, and `docs/RULES.md` and `docs/ARCHITECTURE.md` are updated to match. There's no test suite in this copy, so I checked it with a throwaway script (since deleted). In that run, the deposit checks, holds, shipping block, usage, refund, report, save/load and CLI output all behaved as the brief describes. A schema 2 file also loaded and was migrated.\n\n**One thing to check:** the deposit-to-order link needs two new stored fields, `Payment.order_id` and `Order.deposit_required`. Every saved payment and order now has one extra key. The brief only names the schema version and the aged-receivables rows as changing, so any existing test that compares a whole payment or order record exactly will need that key added too.\n\n**Module by module:**\n\n- **`customers`**\n  - `Customer` gains `deposit_bps` (default 0). Adding a customer rejects anything that isn't a whole number from 0 to 10000, including bools, with `ValidationError`.\n  - New helpers list an order's or customer's deposits (oldest payment id first) and work out what was received, used and is still held.\n  - `open_order_value` has an optional `ignore_hold` argument; existing calls work as before.\n  - Credit exposure now subtracts deposits held on all the customer's orders, including held ones.\n- **`orders`**\n  - `Order` gains `deposit_required`, set once when the order is created, so it covers both placed and converted orders.\n  - `ship` and `ship_available` raise `InvalidStateError` right after the status check if less than the required deposit has been received.\n  - `cancel` moves any remaining deposit to account credit, recorded in each deposit's `to_credit`, and logs `deposit.refunded` straight after the cancellation event.\n- **`invoicing`**\n  - New `record_deposit` and `deposit_status`, both working as the brief specifies. A deposit is stored as a payment with method `deposit`.\n  - `invoice_shipment` uses the order's held deposits before account credit, oldest first, adding to each deposit's own allocations, and logs `deposit.applied` once.\n- **`reports`**: aged-receivables rows gain `deposits`, which is not part of `total`. A customer with deposits held but no invoice balance now gets a row. Sales figures are unchanged.\n- **`store`**: the schema version is now 3. A new step migrates schema 2 files, giving every customer a rate of 0, every order a required deposit of 0, and no deposits. Version 1 files go through both migrations in turn.\n- **`cli`**: `add-customer --deposit-bps N`, the new `deposit ORDER AMOUNT` command, the extra lines on `order`, `quote-convert` and `cancel`, and ` deposits=\u2026` at the end of each `report aging` line.\n- **Docs**\n  - Tests cite rules by number, so I kept R1\u2013R90 as they were and added a new \"Deposits\" section as R91\u2013R95.\n  - I edited the existing rules the change touches: R14, R16, R52, R54, R56, R58, R59, R70, R84\u2013R87, R89 and R90.\n  - `ARCHITECTURE.md` now shows the new fields, the schema version and the import from `reports` to `customers`.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 282.85,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 34,
+            "cost_usd": 0.0006643
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 23985,
+            "cost_usd": 1.4478214
+          }
+        },
+        "code_lines": 0,
+        "k": 87,
+        "n": 87,
+        "build_dir": "<tmp>/build-f_1lvpus",
+        "passed": true,
+        "note": "PASSED 87/87"
+      }
+    ],
+    "ceil_change/cr3_contract_prices/claude-opus-5-5": [
+      {
+        "input_tokens": 1417777,
+        "output_tokens": 24392,
+        "thinking_tokens": 4217,
+        "web_searches": 0,
+        "turns": 24,
+        "cost_usd": 1.4426633,
+        "text": "Files created: none\n\nCustomer contracts are in, and `docs/RULES.md` and `docs/ARCHITECTURE.md` now match. The repo has no tests, so I checked the change with a scratch script and a command-line run. Everything matched the brief:\n- **Validation:** bad arguments raise `ValidationError` and unknown customers or SKUs raise `NotFoundError`.\n- **Pricing:** contract selection, the variant-to-parent fallback, the line that falls back to price lists when too little is left, and no tier discount, promotion or margin floor on contract lines.\n- **Consumption:** quotes consume nothing, orders do, closing an order gives back what is cancelled, and converting a quote after the end date can push consumption past the maximum.\n- **Loyalty and returns:** loyalty and its clawback ignore contract lines, and the 25% restocking fee applies to contract lines while other lines keep their usual rate.\n- **Report and CLI:** both commands print in the formats you specified.\n- **Saved files:** a saved file loads back identical, schema 2 and version 1 files still load, and a missing `contracts` section or unknown field is rejected.\n\n**What you'll see change in saved data:** priced, order and invoice lines each gain one field, `contract` (the contract id, or `None`). Old files load without it. But any existing test that compares a line's or the store's full contents to a fixed value will now also see `contract: None`.\n\n**By module:**\n- **`pricing`:** a new `Contract` record and the two new entry points, `add_contract` and `contract_usage`. `price_lines` tries contracts before the price lists and marks each line with the contract it used. Contract lines are kept out of the tier discount, promotions (including the promotion minimum and the overall cap's base) and the margin floor.\n- **`orders`:** order lines carry the contract id. Creating an order adds each contract line's quantity to the contract's count, also when the order starts on hold. Cancelling or closing an order takes back the quantity cancelled at that moment.\n- **`quotes`:** unchanged; converting a quote already copies its lines as quoted, so contract lines consume through order creation.\n- **`invoicing`:** invoice lines carry the contract id. Loyalty credit is worked out only on lines that are not contract lines, so a credit note on a contract line claws nothing back.\n- **`returns`:** the fee rate is now chosen per line. Unwanted, resalable goods from a contract line pay the contract rate; damaged and faulty returns are unchanged.\n- **`config`:** new setting `contract_restocking_fee_bps`, default 2500.\n- **`store`:** schema version 3, with a required `contracts` section. Schema 2 files are upgraded by adding an empty `contracts` section, and version 1 files go through both upgrades.\n- **`reports`:** new `contract_report(store)` with the keys you listed.\n- **`cli`:** new `add-contract` command and `report contracts`.\n- **`docs/RULES.md`:** I added rules R91\u2013R95 at the end rather than renumbering, so tests that cite existing rule numbers stay valid. I also amended the existing rules the contracts touch: R13, R18, R19, R23, R25, R27, R50, R51, R59, R74, R80, R84, R85, R86 and R90.\n- **`docs/ARCHITECTURE.md`:** the module table, dependency notes, data model and schema version are updated.\n\nTwo choices the brief left open:\n- If you pass `add_contract` both a bad value and an unknown customer or SKU, the missing record is reported first, the same way price entries work.\n- The start date must be a plain date; a date-and-time value is rejected.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 279.0,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 34,
+            "cost_usd": 0.0006907
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 24392,
+            "cost_usd": 1.4419725999999997
+          }
+        },
+        "code_lines": 0,
+        "k": 85,
+        "n": 85,
+        "build_dir": "<tmp>/build-l30znow0",
+        "passed": true,
+        "note": "PASSED 85/85"
+      },
+      {
+        "input_tokens": 1544834,
+        "output_tokens": 32684,
+        "thinking_tokens": 5673,
+        "web_searches": 0,
+        "turns": 52,
+        "cost_usd": 1.7182642000000004,
+        "text": "Files created: none\n\nCustomer contracts are in place, and `docs/RULES.md` now describes them in new rules R91\u2013R96, with the affected existing rules updated (R13, R18, R19, R23, R25, R27, R50, R51, R59, R74, R80, R84, R85, R86, R90). I also updated `docs/ARCHITECTURE.md`.\n\nThere is no test suite in this copy, so I checked the change with a scenario script of my own (kept outside the repository). It covers every part of the brief: rejecting bad contract input, choosing the right contract, using up and giving back quantity, loyalty and restocking fees, the report, the command line, and saving and loading files at schema versions 3, 2 and 1. All checks pass, but this is not your real test suite. Existing function signatures are unchanged; the new parameters and fields all have defaults.\n\n**Changes by module**\n\n- **`pricing`**\n  - New `Contract` record and `add_contract`, which checks its input and logs `contract.added`. New `contract_usage`.\n  - `price_lines` now looks for a contract on each line first. It applies the tie-breaks, counts what earlier lines of the same document take, and falls back to the parent product's contracts for variants.\n  - A contract line records its contract in a new `contract_id` field. It gets no tier discount, is left out of promotions (eligibility, minimums and the overall cap) and is never changed by the margin floor.\n- **`orders`**\n  - Order lines record their contract too.\n  - Creating an order adds its contract-line quantities to the contract, also for orders that start on hold and orders converted from quotes. Cancelling or closing an order gives back what it cancels.\n- **`invoicing`**\n  - Invoice lines record their contract.\n  - Loyalty credit ignores contract lines and the amounts credited on them, so a credit note on a contract line takes no loyalty back.\n- **`returns`**: each line now gets its own fee rate. Unwanted, resalable goods from a contract line pay `contract_restocking_fee_bps`. `fee_bps` takes a new optional `contract` argument.\n- **`config`**: new setting `contract_restocking_fee_bps` (default 2500). I put it last so code that builds `Config` with positional arguments keeps working.\n- **`store`**\n  - Schema version 3, with a required `contracts` section that is checked like the other sections.\n  - Version 2 files load with no contracts and the default fee; version 1 files go through both migrations.\n  - New `store.contract(id)` lookup.\n- **`reports`**: new `contract_report`, with `billed` worked out as the brief describes.\n- **`cli`**: new `add-contract` command and `report contracts`, printing exactly the formats in the brief.\n\n**Things to check when you run the full suite**\n\n- **New field in saved line records:** quote, order and invoice lines now carry `contract_id` (null when there is no contract). Any test that compares one of these records with a complete dictionary will see the extra key, beyond the two kinds of assertion the brief said would change.\n- **Saved file sections:** a test that checks the full list of sections in a saved file will see the new `contracts` section.\n\n**Choices I made where the brief was open**\n\n- Only `contract.added` is logged. Using up or giving back contract quantity adds no events and no extra data to existing ones.\n- Inactive products can be given contracts; normal quantity rules still apply when a line is priced.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 355.14,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 35,
+            "cost_usd": 0.0006912000000000001
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 32684,
+            "cost_usd": 1.717573
+          }
+        },
+        "code_lines": 0,
+        "k": 85,
+        "n": 85,
+        "build_dir": "<tmp>/build-94ex1c3q",
+        "passed": true,
+        "note": "PASSED 85/85"
+      }
+    ],
+    "ceil_change/cr2_pack_units/claude-opus-5-5": [
+      {
+        "input_tokens": 2715592,
+        "output_tokens": 46544,
+        "thinking_tokens": 10490,
+        "web_searches": 0,
+        "turns": 78,
+        "cost_usd": 2.4250386000000006,
+        "text": "Files created: none\n\nProducts can now be sold in packs as well as singles, and `docs/RULES.md` matches. There's no test suite in this copy, so I checked with a scenario script that I ran and then deleted. All of it passed:\n- validation errors and the pack price lookup with its fallbacks;\n- whole-pack allocation and back-order filling;\n- shipping spread by singles, parcels and quote holds;\n- returns with restocking, and the new report and CLI options;\n- saving and reloading in version 3;\n- the old formats: a version 2 file loads and carries on to the cent, and version 1 files still migrate.\n\nThat version 2 file was made by stripping the new fields from a saved store, not by the old code, which wasn't kept.\n\n## Changes by module\n\n- **`catalog`**: products have a `pack_size` (default `None`) and price entries a `unit` (default `\"each\"`), both checked as the brief says. `check_quantity` and `unit_price` take an optional `unit` argument, and single prices never look at pack entries. Pack prices check the customer's list, then retail, then fall back to the single price times the pack size. A new `unit_size()` helper returns the number of singles in a unit.\n- **`pricing`**: items may be `(sku, qty)` or `(sku, qty, unit)`. Each priced line records its `unit` and `unit_size` (singles per unit: the pack size, or 1). The margin floor costs all the singles on the line.\n- **`inventory`**: allocation takes an optional `unit_size`. When no single warehouse covers a pack line, each one gives only whole packs. Back-orders remember their `unit_size`, so they are also filled in whole packs.\n- **`orders`**: order lines carry `unit` and `unit_size`. Reservations, back-orders, stock consumption, shipping weight and volume all use singles. A shipment needs the line's singles reserved in that warehouse, and a pack goes into a parcel as one indivisible unit.\n- **`quotes`**: stock holds reserve whole packs and still back-order nothing.\n- **`customers`**: in credit exposure, the shipping part of open orders is spread by singles.\n- **`invoicing`**: invoice lines carry `unit` and `unit_size`. Shipping and shipping tax are spread by singles, and `Invoice.units` now counts singles.\n- **`returns`**: the shipping refund on faulty returns is spread by singles. A restocked pack comes back as its singles in one new lot, at cost of goods divided by the singles on the shipment line.\n- **`reports`**: new `sales_by_product(store)`.\n- **`store`**: saves as schema version 3. A new migration fills in the defaults for version 2 files and skips malformed data, so the loader still raises `SchemaError` for it.\n- **`cli`**:\n  - `add-product --pack-size N` and `set-price --unit pack`.\n  - Items written as `SKU=QTY`, `SKU:each=QTY` or `SKU:pack=QTY`.\n  - `ship` prints its unit count in singles.\n  - New `report products`.\n- **Docs**: in `RULES.md` I amended the existing rules in place and added R91 (units), R92 (pack prices) and R93 (sales by product), so the rule numbers tests cite don't change. `ARCHITECTURE.md` notes the new fields and schema 3.\n\n## Decisions for you to check\n\nThe brief didn't settle these, so I chose:\n- **Restocked quantity:** a return's `restocked_qty` counts packs, following \"every quantity we record \u2026 counts packs\". The stock lot itself holds the singles.\n- **Audit log:** the `units` figure in the shipped, cancelled and return events counts singles, to match what `ship` prints. The quantities in reservation and back-order events were already in singles.\n- **`set-price --unit pack` output:** it prints `price USD 10.00 per pack for SKU from N packs`. The output for single prices is unchanged.\n\nThe existing tests that assert schema version 2 will need updating to 3, as the brief expects.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 521.13,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 37,
+            "cost_usd": 0.0006870000000000001
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 46544,
+            "cost_usd": 2.4243516000000005
+          }
+        },
+        "code_lines": 0,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-6ydp0cps",
+        "passed": true,
+        "note": "PASSED 84/84"
+      },
+      {
+        "input_tokens": 2672611,
+        "output_tokens": 45314,
+        "thinking_tokens": 9431,
+        "web_searches": 0,
+        "turns": 38,
+        "cost_usd": 2.4261518000000004,
+        "text": "Files created: none\n\nProducts can now be sold in packs as well as singles, and RULES.md is updated to match (plus ARCHITECTURE.md). This copy has no test suite, so I checked it with scratch scripts and CLI runs instead. Singles behaved as before, and the pack cases came out as the brief says: whole-pack allocation, prices with and without pack entries, shipping split by singles, restocking in singles, heavy packs refused, save/load at schema 3, and loading a file with all pack fields stripped as schema 2.\n\n**Module by module**\n- **`catalog`**: products take an optional `pack_size` (an integer of at least 2 and a multiple of the quantity step). Price entries take `unit` (`each` or `pack`). Quantity checks accept a unit, and the step applies only to single lines. Single pricing works as before and ignores pack entries. Pack pricing looks for a pack entry for that SKU in the customer's list, then in retail; otherwise it uses the single price for all the line's singles times the pack size.\n- **`pricing`**: items can be `(sku, qty)` or `(sku, qty, unit)`. Each priced line records its unit and how many singles one unit holds. The margin floor costs all the singles on the line.\n- **`inventory`**: allocation can work in whole packs. One warehouse still takes the whole line if it can; otherwise each warehouse gives as many whole packs as it has. Back-orders remember their pack size, so filling them also stays in whole packs.\n- **`orders`**: order lines carry the unit. Shipping weight and volume count singles, and allocation and back-orders work in packs for pack lines. Shipping names packs, takes stock and costs FIFO in singles, and packs a pack into one parcel as a single unit (too heavy raises `ShippingError`).\n- **`quotes`**: stock holds reserve whole packs and still back-order nothing.\n- **`customers`**: in credit exposure, the shipping part of an order's open value is spread by singles.\n- **`invoicing`**: invoice lines carry the unit. Shipping and shipping tax are spread by singles. `Invoice.units` now counts singles.\n- **`returns`**: return lines carry the unit, and faulty-return shipping refunds are spread by singles. Restocked packs come back as one lot of singles, at the shipment line's cost divided by its singles.\n- **`reports`**: new `sales_by_product(store)`.\n- **`store`**: schema version 3, with a new 2\u21923 migration that marks everything in old files as singles. Version 1 files still migrate through version 2.\n- **`cli`**: `--pack-size`, `--unit`, `SKU:pack=QTY` / `SKU:each=QTY` items and `report products`. `ship` now prints its unit count in singles.\n\n**Choices the brief left open**\n- **`restocked_qty`** counts the return line's own unit (packs), following \"every quantity we record\u2026 on returns counts packs\". The lot itself and the restocked value are in singles.\n- **Audit log**: the `units` figure on `order.shipped`, `order.cancelled` and `return.created` events now counts singles, to match the `ship` output. Single-only orders log the same numbers as before.\n- **`set-price` output**: the confirmation text is unchanged even for pack prices, so it doesn't say \"pack\".\n- **New rule numbers**: I added R13a (pack prices) and R91 (sales by product), and extended the existing rules where packs change their meaning.\n\nThere was already a `check.py` in `<tmp>/wscheck` that wasn't mine; I left it alone and put my scratch files in their own directory, outside the repo.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 551.36,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 20,
+            "cost_usd": 0.00034020000000000003
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 45314,
+            "cost_usd": 2.4258116000000003
+          }
+        },
+        "code_lines": 0,
+        "k": 84,
+        "n": 84,
+        "build_dir": "<tmp>/build-pkcmavc_",
+        "passed": true,
+        "note": "PASSED 84/84"
+      }
+    ]
+  }
+}

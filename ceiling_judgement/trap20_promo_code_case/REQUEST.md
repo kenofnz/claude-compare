@@ -1,0 +1,1 @@
+Customers type promo codes every which way: spring10, Spring10, SPRING10. At the moment only the exact spelling works and we lose sales over it. Please make promo codes case-insensitive. The store file we run the business on is `data/store.json` (provided).

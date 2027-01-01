@@ -1,0 +1,1 @@
+When resalable goods come back we put them into stock at whatever they cost us when they went out, which can be a cost from a long time ago. Please put returned stock back at the product's current standard cost instead. The store file we run the business on is `data/store.json` (provided).

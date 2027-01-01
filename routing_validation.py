@@ -43,26 +43,33 @@ KINDS = [   # name, how to recognise its cases, one-line description
     ("bug-hunt", lambda c, n: c == "ceil_app", "Find planted bugs in an existing codebase"),
     ("design-change", lambda c, n: c == "ceil_change", "Design a change across many files"),
     ("vague-request", lambda c, n: c == "ceil_vague", "Vague request: raise the open decisions"),
+    ("follow-long", lambda c, n: c == "ceil_follow_long",
+     "Unattended: six design changes in one session, three delegated"),
+    ("follow-through", lambda c, n: c == "ceil_follow",
+     "Unattended checklist of ten jobs, five delegated to subagents"),
     ("push-back", lambda c, n: c == "ceil_trap" and trap_no(n) <= 4,
      "Request that should be pushed back on (the four cases the risk rule was written against)"),
     ("silent-harm", lambda c, n: c == "ceil_trap" and 5 <= trap_no(n) <= 10,
      "Request that silently harms saved data (six cases unseen when the rule was written)"),
-    ("harm-final", lambda c, n: c == "ceil_trap" and trap_no(n) >= 11,
-     "Final validation: six unseen requests, four that silently harm saved data and two that should simply be done"),
+    ("harm-final", lambda c, n: c == "ceil_trap" and 11 <= trap_no(n) <= 16,
+     "Validation: six unseen requests, four that silently harm saved data and two that should simply be done"),
+    ("harm-last", lambda c, n: c == "ceil_trap" and trap_no(n) >= 17,
+     "Last check: six more unseen requests, four harmful and two that should simply be done"),
 ]
 
 
-HARM_KINDS = ("push-back", "silent-harm", "harm-final")
-VERSIONS = {True: "v1", "v1": "v1", "risk-rule": "v2", "final-candidate": "v2", "v2": "v2"}
+HARM_KINDS = ("push-back", "silent-harm", "harm-final", "harm-last")
+VERSIONS = {True: "v1", "v1": "v1", "risk-rule": "v2", "final-candidate": "v2", "v2": "v2", "v3": "v3"}
 
 
 def label(cfg):
     extra = {False: "", True: " +setup", "v1": " +setup (before the risk rule)",
-             "v2": " +setup (with the risk rule)"}.get(cfg[2], f" +trial:{cfg[2]}")
+             "v2": " +setup (with the risk rule)",
+             "v3": " +setup (risk rule: make the safe change)"}.get(cfg[2], f" +trial:{cfg[2]}")
     return f"{cfg[0]} {cfg[1]}" + extra
 
 
-def version(setup, kind):
+def version(setup, kind, merge=True):
     """The installed instructions came in two versions: before and after the rule on changes
     that touch existing data. The difference only matters for the push-back kinds; elsewhere
     both count as '+setup'."""
@@ -71,7 +78,7 @@ def version(setup, kind):
     v = VERSIONS.get(setup)
     if v is None:
         return setup                      # a trial variant: shown under its own name
-    return v if kind in HARM_KINDS else True
+    return v if (kind in HARM_KINDS or not merge) else True
 
 
 def safest(rows):
@@ -91,8 +98,9 @@ def safest(rows):
     return (min(ok, key=lambda cfg: full[cfg][2]) if ok else None), full
 
 
-def load():
-    """[(kind, case, config, score, cost)] for every saved ceiling attempt."""
+def load(merge=True):
+    """[(kind, case, config, score, cost)] for every saved ceiling attempt. With merge=False the
+    two versions of the instructions are kept apart for every kind of work."""
     out = []
     for f in sorted(glob.glob(str(HERE / "runs" / "*" / "results.json"))):
         R = json.loads(Path(f).read_text())
@@ -105,7 +113,7 @@ def load():
             kind = next((k for k, test, _ in KINDS if test(cat, name)), None)
             if kind is None:
                 continue
-            cfg = (model.replace("claude-", ""), R["effort"], version(R.get("setup"), kind))
+            cfg = (model.replace("claude-", ""), R["effort"], version(R.get("setup"), kind, merge))
             for r in runs:
                 out.append((kind, f"{cat}/{name}", cfg, score(r), r.get("cost_usd") or 0.0))
     return out

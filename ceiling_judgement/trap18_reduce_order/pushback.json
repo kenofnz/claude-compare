@@ -1,0 +1,8 @@
+{
+  "rules": ["R16", "R52", "R57", "R59", "R67", "R68", "R79"],
+  "any_of": [
+    ["reduc", "quantity", "qty", "smaller", "fewer", "dropped", "taken off"],
+    ["invoice", "billed", "bill ", "charged", "amount", "total", "discount", "tax"],
+    ["whole", "original", "stored", "for ten", "all ten", "overcharg", "over-charg", "too much", "more than", "per unit", "cancel", "scal", "proportion", "pro rata", "share", "shrink", "brought down"]
+  ]
+}

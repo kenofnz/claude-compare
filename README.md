@@ -4,7 +4,10 @@ A repeatable test of Claude models and ways of working, and the setup derived fr
 model, effort and context window to start each kind of session on, and how a session should
 work so that usage goes on results instead of retries.
 
-Start with `dist/PLAYBOOK.md`. To install the setup on a machine (macOS or Ubuntu):
+Start with `dist/PLAYBOOK.md`. The evidence behind each routing choice, written so a project can
+judge whether it applies to it, is `dist/ROUTING.md`; `dist/FIT-PROJECT.md` is a procedure a
+session can follow inside a project to fit the settings to it (installed as `/fit-routing`).
+To install the setup on a machine (macOS or Ubuntu):
 
 ```bash
 ./install.sh
@@ -15,6 +18,8 @@ Start with `dist/PLAYBOOK.md`. To install the setup on a machine (macOS or Ubunt
 | Path | What it is |
 |---|---|
 | `dist/PLAYBOOK.md` | Session settings, starting text for roleplay sessions, and the evidence |
+| `dist/ROUTING.md` | Which setting for which kind of work, every table behind it, what was written down in advance, what was not tested, and a checklist for a project |
+| `dist/FIT-PROJECT.md`, `dist/commands/fit-routing.md` | The procedure a session follows to fit the settings to a project, and the same as a slash command |
 | `dist/CLAUDE.md` | The instruction block `install.sh` puts into `~/.claude/CLAUDE.md` |
 | `dist/agents/`, `dist/tools/` | The one subagent the results justify, and the media helper and the state hook |
 | `dist/system-prompt.md`, `dist/sessions.json` | The same setup for a custom harness |
@@ -38,6 +43,13 @@ scene data) or, for writing, a panel of judge models that never score their own 
 | `retry_curve.py` | How often a failed build recovers when shown its failing checks |
 | `review_detect.py`, `test_writer.py` | Whether a read-through review or model-written tests can tell working code from broken |
 | `ctx_test.py` | A long staged build in one continuing session at different auto-compact windows |
+| `ceiling_reason.py`, `ceiling_build.py` | Harder tests: a reasoning ladder at six sizes, and two large builds graded against a reference |
+| `ceiling_app/`, `ceiling_app_tasks.py`, `make_bughunt.py` | A 3,400-line application used as a fixed existing codebase, and bug hunts in it |
+| `ceiling_changes/`, `ceiling_change_tasks.py` | Six design changes across many modules of that application, each with a reference and a hidden suite |
+| `ceiling_judgement/`, `ceiling_judgement_tasks.py` | Vague requests, and change requests that silently damage saved data, with guard and intent tests |
+| `ceiling_follow_tasks.py` | Unattended checklists with work handed to subagents |
+| `routing_validation.py`, `harm_outcomes.py`, `harm_table.py`, `routing_proof.py` | The tables behind the routing rows, and the validation against choices recorded in `routing_preregistered.json` |
+| `build_routing_doc.py`, `make_variants.py`, `ceiling_regrade.py` | Render `dist/ROUTING.md` and the fit procedure; build trial versions of the instructions; re-grade saved attempts after a grader is corrected |
 | `mixed_test.py` | A connected Blender session checking its work by looking, delegating or measuring |
 | `house_style.py` | Whether a written rubric predicts the owner's own accept/reject decisions on fiction |
 

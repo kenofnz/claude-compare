@@ -6,6 +6,8 @@
 #   - the media helper into ~/.claude/tools/
 #   - the state hook into ~/.claude/tools/, registered in ~/.claude/settings.json with
 #     a lower idle compaction threshold (other settings and hooks are left alone)
+#   - the /fit-routing command into ~/.claude/commands/ and the routing evidence into
+#     ~/.claude/routing/ (run /fit-routing in a project to fit the settings to it)
 #   - .claude-state/ into your global git ignore file
 # Run `python3 build_prompt.py` first if dist/ is missing or stale.
 set -e
@@ -41,6 +43,13 @@ if entry not in lines:
 PY
 cp "$DIST"/agents/*.md "$CLAUDE_DIR/agents/"
 cp "$DIST"/tools/mediakit.py "$DIST"/tools/state_hook.py "$CLAUDE_DIR/tools/"
+# The routing evidence, and the command that fits the routing to a project (/fit-routing).
+if [ -f "$DIST/ROUTING.md" ] && [ -f "$DIST/commands/fit-routing.md" ]; then
+  mkdir -p "$CLAUDE_DIR/commands" "$CLAUDE_DIR/routing"
+  cp "$DIST/commands/fit-routing.md" "$CLAUDE_DIR/commands/"
+  cp "$DIST/ROUTING.md" "$CLAUDE_DIR/routing/ROUTING.md"
+  echo "Installed /fit-routing into $CLAUDE_DIR/commands/ and the evidence into $CLAUDE_DIR/routing/"
+fi
 python3 "$DIST/tools/register_hook.py" "$CLAUDE_DIR"
 echo "Installed the instruction block into $TARGET"
 [ -f "$TARGET.bak" ] && echo "  (previous version saved as CLAUDE.md.bak)"

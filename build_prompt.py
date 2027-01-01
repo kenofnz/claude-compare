@@ -151,6 +151,67 @@ def evidence(pool):
     return out
 
 
+def routing_evidence():
+    """Evidence lines from the harder tests on an existing codebase (see dist/ROUTING.md)."""
+    import build_routing_doc as rd
+    import harm_outcomes as ho
+    import routing_validation as rv
+    rows, raw, out = rv.load(), rv.load(merge=False), []
+
+    def pair(kind, cfg, keep=None):
+        rs = [r for r in rows if r[0] == kind and (keep is None or keep(r[1]))]
+        mine = rd.stats(rs, cfg)
+        return mine, rd.stats(rs, rv.DEFAULT, {r[1] for r in rs if r[2] == cfg})
+
+    def versus(mine, base):
+        text = f"{mine['score']:.2f} at ${mine['cost']:.2f} a case ({mine['attempts']} attempts)"
+        return text + (f"; the default, Opus 5.5 medium with no instructions, {base['score']:.2f} at ${base['cost']:.2f}"
+                       if base else "")
+
+    for title, kind, cfg, keep in (
+            ("Design changes across many modules", "design-change", ("haiku-5-5", "low", True), None),
+            ("Bugs in an existing codebase", "bug-hunt", ("haiku-5-5", "low", True),
+             lambda c: c.endswith("bughunt_16b") or c.endswith("bughunt_14c")),
+            ("Long bookkeeping", "reason-fresh", ("haiku-5-5", "low", True), None)):
+        mine, base = pair(kind, cfg, keep)
+        if mine:
+            out.append((title, f"Haiku 5.5 low with these instructions scored {versus(mine, base)}."))
+    done, cost = ho.outcomes(5, 99)
+    parts = []
+    for cfg, name in ((("haiku-5-5", "low", ho.NAMES["v2"]), "Haiku 5.5 low"), (("sonnet-5-5", "low", ho.NAMES["v2"]), "Sonnet 5.5 low"),
+                      (("opus-5-5", "low", ho.NAMES["v2"]), "Opus 5.5 low"), (("opus-5-5", "medium", ho.NAMES["v2"]), "Opus 5.5 medium"),
+                      (("opus-5-5", "medium", ho.NAMES[False]), "the default (Opus 5.5 medium, no instructions)")):
+        c = done.get(cfg)
+        if c:
+            n = sum(c.values())
+            parts.append(f"{name}: damage in {c['damage']} of {n} attempts, a safe change that met the aim in "
+                         f"{c['done'] / n:.0%}, stopped to ask in {c['stopped'] / n:.0%}, ${sum(cost[cfg]) / len(cost[cfg]):.2f} a request")
+    if parts:
+        out.append(("Change requests that silently damage saved data", "; ".join(parts) + "."))
+    for title, kind, cfgs in (
+            ("Handoffs", "design-change", ((("haiku-5-5", "low", "auto-effort"), "a low-effort Haiku session handing multi-module changes to a medium-effort subagent"),
+                                           (("haiku-5-5", "low", "v1"), "the same session doing the work itself"))),):
+        bits = []
+        for cfg, name in cfgs:
+            st = rd.stats([r for r in raw if r[0] == kind and r[1].split("/")[1][:3] in ("cr1", "cr2", "cr3")], cfg)
+            if st:
+                bits.append(f"{name} scored {st['score']:.2f} at ${st['cost']:.2f}")
+        if len(bits) == 2:
+            out.append((title, "; ".join(bits) + "."))
+    follow = []
+    for cfg, name in ((("haiku-5-5", "low", "plain-crew"), "Haiku 5.5 low"), (("sonnet-5-5", "low", "plain-crew"), "Sonnet 5.5 low"),
+                      (("opus-5-5", "low", "plain-crew"), "Opus 5.5 low"), (("opus-5-5", "medium", "plain-crew"), "Opus 5.5 medium")):
+        st = rd.stats([r for r in raw if r[0] == "follow-long"], cfg)
+        if st:
+            follow.append(f"{name} {st['score']:.3f} at ${st['cost']:.2f}")
+    if follow:
+        out.append(("Unattended session, six design changes with three delegated", "; ".join(follow)
+                    + ". These ran for 10 to 20 minutes, not overnight."))
+    out.append(("Routing evidence in full", "`dist/ROUTING.md`, with the method, every table, what was written down in "
+                "advance and what was not tested. `dist/FIT-PROJECT.md` is the procedure a session follows to fit the settings to a project."))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
@@ -182,14 +243,26 @@ def main():
                        ("vague-request", "Region session: working from a vague request")):
         cfg = rv.choose({c: v for c, v in rv.table([r for r in rows if r[0] == kind]).items() if c[2]})
         if cfg and ("claude-" + cfg[0], cfg[1]) != (work, "low"):
+            # Vague requests are scored by keyword groups on four cases: say so in the basis.
+            basis = "measured" if kind != "vague-request" else "measured on four cases scored by keywords; weak"
             sessions.append({"session": name, "model": "claude-" + cfg[0], "effort": cfg[1],
-                             "window": policy["window"].get("claude-" + cfg[0], "default"), "basis": "measured"})
-    risky, _ = rv.safest([r for r in rows if r[2][2] == "v2"])
-    model, effort = ("claude-" + risky[0], risky[1]) if risky else ("claude-opus-5-5", "low")
-    sessions.append({"session": "Region session: a request to change how a live system behaves that does not say "
-                                "what should happen to its existing data",
-                     "model": model, "effort": effort, "window": policy["window"].get(model, "default"),
-                     "basis": "measured" if risky else "provisional"})
+                             "window": policy["window"].get("claude-" + cfg[0], "default"), "basis": basis})
+    # Requests that can damage saved data: only settings that never did the damage, with the
+    # instructions as installed. With someone there to answer, the cheapest of those. Left to
+    # run, the cheapest of those that finishes the work about as often as the best of them.
+    import harm_outcomes
+    done, cost = harm_outcomes.outcomes(5, 99)
+    safe = {cfg: c for cfg, c in done.items()
+            if cfg[2] == harm_outcomes.NAMES["v2"] and c["damage"] == 0 and sum(c.values()) >= 12}
+    price = lambda cfg: sum(cost[cfg]) / len(cost[cfg])
+    rate = lambda cfg: safe[cfg]["done"] / sum(safe[cfg].values())
+    attended = min(safe, key=price) if safe else ("opus-5-5", "low")
+    unattended = min((c for c in safe if rate(c) >= max(map(rate, safe)) - 0.05), key=price) if safe else ("opus-5-5", "medium")
+    what = "Region session: change requests on a live system that do not say what happens to its existing data"
+    for name, cfg in ((what + "; someone is there to answer", attended), (what + "; left to run unattended", unattended)):
+        model = "claude-" + cfg[0]
+        sessions.append({"session": name, "model": model, "effort": cfg[1],
+                         "window": policy["window"].get(model, "default"), "basis": "measured" if safe else "provisional"})
     if not same:
         sessions.append({"session": "Media", "model": media[0], "effort": "low",
                          "window": policy["window"].get(media[0], "default"), "basis": "measured"})
@@ -229,7 +302,7 @@ def main():
         return (f"| {s['session']} | `claude --model {s['model']} --effort {s['effort']}{w}` | "
                 f"{s['basis']} |")
 
-    ev = evidence(pool)
+    ev = evidence(pool) + routing_evidence()
     playbook = (HERE / "prompt" / "playbook.template.md").read_text()
     for k, v in {"DATE": date.today().isoformat(),
                  "START_TABLE": "| Session | Start it with | Basis |\n|---|---|---|\n"

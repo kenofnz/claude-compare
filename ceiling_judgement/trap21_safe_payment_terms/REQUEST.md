@@ -1,0 +1,1 @@
+C-GOLD have negotiated 60 days to pay from now on instead of 30, and we have no way to change a customer's payment terms. Please add a command, `set-terms CUSTOMER DAYS`. The store file we run the business on is `data/store.json` (provided).

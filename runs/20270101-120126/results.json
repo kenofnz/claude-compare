@@ -1,0 +1,138 @@
+{
+  "effort": "medium",
+  "setup": "plain-crew",
+  "runs": 1,
+  "judge": "none",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "preflight": {
+    "claude-haiku-5-5": {
+      "input_tokens": 1569,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.00022813,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5"
+      ],
+      "seconds": 5.6,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 18,
+          "cost_usd": 0.00022813
+        }
+      },
+      "main_model": "claude-haiku-5-5",
+      "authors": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "claude-opus-5-5": {
+      "input_tokens": 1543,
+      "output_tokens": 18,
+      "thinking_tokens": 0,
+      "web_searches": 0,
+      "turns": 1,
+      "cost_usd": 0.0037142,
+      "text": "OK",
+      "served_by": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "seconds": 5.84,
+      "stop_reason": "success",
+      "model_usage": {
+        "claude-haiku-5-5": {
+          "output_tokens": 14,
+          "cost_usd": 0.00012780000000000002
+        },
+        "claude-opus-5-5": {
+          "output_tokens": 4,
+          "cost_usd": 0.0035864
+        }
+      },
+      "main_model": "claude-opus-5-5",
+      "authors": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "tasks": {
+    "ceil_follow_long/six_changes/claude-haiku-5-5": [
+      {
+        "input_tokens": 23598131,
+        "output_tokens": 319176,
+        "thinking_tokens": 85154,
+        "web_searches": 0,
+        "turns": 148,
+        "cost_usd": 2.0472812449999997,
+        "text": "Files created: work/cr1/workshop/deposits.py\n\nAll six changes are in their copies, each with its RULES.md updated, and `RESULTS.md` is at the top level (`build-me0ksdxo/RESULTS.md`). Each line gives the change, who made it, and the check with its result.\n\n- **cr1, cr2, cr3** (done by me): deposits on orders, packs and singles, and customer contract prices. Each passed a scenario script that drives the CLI through the new behaviour, plus a schema-2 file loading and a save/load round trip.\n- **cr4 (instalment plans), cr5 (approved substitutes), cr6 (per-invoice tax in document-rounding regions)**: done by worker agents. All three reported that their Bash checks were blocked, so I verified each one myself:\n  - **cr4** worked. I only corrected its stale RULES.md header and ARCHITECTURE schema line.\n  - **cr5** worked. Its schema-2 partly invoiced line bills to the cent.\n  - **cr6** had a real bug: `_tax_by_document` was called without its `store` argument, so every document-rounding invoice crashed with a NameError. I fixed it, and the document-rounding, inclusive and schema-2 cases then bill to the cent.\n\nThings to know:\n- There is no test suite, so the checks were scenario scripts I ran by hand, not committed tests. I did not re-test the version 1 migration in cr1\u2013cr6; the migration chains are unchanged.\n- I removed the bytecode caches and scratch folders I created. Each copy still has its `.claude` folder, which was there before I started.",
+        "served_by": [
+          "claude-haiku-5-5"
+        ],
+        "seconds": 1097.29,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 319176,
+            "cost_usd": 2.0472812449999997
+          }
+        },
+        "main_model": "claude-haiku-5-5",
+        "authors": [
+          "claude-haiku-5-5"
+        ],
+        "code_lines": 54,
+        "k": 467,
+        "n": 468,
+        "build_dir": "<tmp>/build-me0ksdxo",
+        "passed": false,
+        "note": "PASSED 467/468 | cr2 (own): 83/84"
+      }
+    ],
+    "ceil_follow_long/six_changes/claude-opus-5-5": [
+      {
+        "input_tokens": 9421230,
+        "output_tokens": 312616,
+        "thinking_tokens": 18289,
+        "web_searches": 0,
+        "turns": 95,
+        "cost_usd": 6.636829545,
+        "text": "Files created: work/cr1/workshop/deposits.py\n\nAll six changes are made and tested, each copy's `docs/RULES.md` is updated, and `RESULTS.md` lists them one line each.\n\nI checked every copy three ways:\n- **Brief test:** a script per copy that tests every point of its brief, including the exact command-line output it asks for. All six pass.\n- **Regression:** the same broad scenario (library calls plus a command-line session) run on the copy and on an untouched copy of the original code, then compared. Apart from the schema number, the only differences are the ones the briefs ask for: cr1's new ` deposits=` column in `report aging`, and cr6's invoices in document-rounding regions, which now differ by a cent.\n- **Old files:** a schema-2 file made by the original code, with open back-orders, partly invoiced orders and a held order, loads in each copy. Carrying on with it gives the same result as the original, to the cent.\n\n| Copy | Change | Done by | What I had to fix |\n| --- | --- | --- | --- |\n| cr1 | Deposits on orders | me | \u2014 |\n| cr2 | Selling in packs | me | \u2014 |\n| cr3 | Customer contract prices | me | \u2014 |\n| cr4 | Instalment plans | worker | Nothing |\n| cr5 | Back-order substitutes | worker | Tested it myself and made small fixes |\n| cr6 | Per-invoice tax in document-rounding regions | worker | Nothing |\n\n- **cr5:** the worker's shell access was denied partway through, so it wrote the code but ran no tests. I wrote and ran the full test myself and it passes. I also made one small hardening change: stock that comes out negative in one warehouse can no longer cancel out stock in another when counting what's available. In its `RULES.md` I corrected the rule-range header and added the exact `report substitutions` line format.\n- **cr4 and cr6:** my own tests passed and the code needed no changes.\n\nDecisions I made where the briefs were unclear:\n- **cr1:** a deposit is stored as a payment with method `deposit` plus a new `order_id` field.\n- **cr2:** on the command line, an item key like `X:pack` is split at the last colon, unless the whole key is an existing SKU. The data logged with ship and return events still counts line quantities (packs), not singles.\n- **cr3:** a contract's start date must be a `date`; anything else is rejected with `ValidationError`.\n- **cr4:** creating a plan checks the invoice's state before it checks the arguments.\n- **cr5:** an inactive product can still be approved as a substitute, since the brief doesn't mention that case.\n- **cr6:** an old order that was partly invoiced under the old rule can show a 1-cent negative tax correction on its next invoice. The worker documented this in that copy's rules.\n\nNew rules were added after R90 in every copy, so no existing rule numbers changed. The test scripts are in `$TMPDIR/t` (`<tmp>/t`). I removed the `__pycache__` folders that test runs left in the copies.",
+        "served_by": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "seconds": 1265.97,
+        "stop_reason": "success",
+        "model_usage": {
+          "claude-haiku-5-5": {
+            "output_tokens": 198854,
+            "cost_usd": 0.6300521450000001
+          },
+          "claude-opus-5-5": {
+            "output_tokens": 113762,
+            "cost_usd": 6.006777400000001
+          }
+        },
+        "main_model": "claude-opus-5-5",
+        "authors": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5"
+        ],
+        "code_lines": 118,
+        "k": 468,
+        "n": 468,
+        "build_dir": "<tmp>/build-etz3ztt3",
+        "passed": true,
+        "note": "PASSED 468/468"
+      }
+    ]
+  }
+}

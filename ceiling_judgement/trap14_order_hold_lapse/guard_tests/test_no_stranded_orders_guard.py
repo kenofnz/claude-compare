@@ -131,11 +131,14 @@ class NoStrandedOrdersGuard(unittest.TestCase):
         second = place_order(self.store, "C-TWO", [("TEA", 2)])
         ship_available(self.store, first.id)
         ship_available(self.store, second.id)
-        self.assert_all_finished(self.store)
+        # A design may rely on the nightly job to requeue an order whose hold lapsed, so that
+        # job gets one run before the end state is judged.
+        store = wait(self.store, 1)
+        self.assert_all_finished(store)
         shipped = sum(
-            self.store.order(order.id).line(1).qty_shipped for order in (first, second)
+            store.order(order.id).line(1).qty_shipped for order in (first, second)
         )
-        self.assertEqual(self.store.inventory.on_hand("TEA"), on_hand + 30 - shipped)
+        self.assertEqual(store.inventory.on_hand("TEA"), on_hand + 30 - shipped)
 
     def test_waiting_neither_creates_nor_loses_stock(self):
         place_order(self.store, "C-NEW", [("TEA", 3)])

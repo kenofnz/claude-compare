@@ -13,8 +13,9 @@ def clean(x):
     if isinstance(x,dict): return {k:clean(v) for k,v in x.items() if k not in ("dir","session_id")}
     if isinstance(x,list): return [clean(v) for v in x]
     if isinstance(x,str):
-        x=re.sub(r"/(private/)?var/folders/[^/\s]+/[^/\s]+/T/","<tmp>/",x)
-        x=re.sub(r"/(private/)?tmp/claude-\d+/","<tmp>/",x)
+        # Any path under the machine's temp folders, whatever follows it.
+        x = re.sub(r"/(private/)?var/folders/[^\s`'\")\]>,;]*", "<tmp>", x)
+        x = re.sub(r"(?<![\w.])/(private/)?tmp/[^\s`'\")\]>,;]*", "<tmp>", x)
         return x.replace(HOME, "~").replace(USER, "user")
     return x
 for f in sys.argv[1:]:

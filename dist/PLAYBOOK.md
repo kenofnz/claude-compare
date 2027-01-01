@@ -16,16 +16,25 @@ Installs the instructions into `~/.claude/CLAUDE.md`, the `builder` subagent int
 |---|---|---|
 | Orchestrator | `claude --model claude-haiku-5-5 --effort low --autocompact 100000` | measured |
 | Region session: well-defined engineering, 3D, media, or any mix | `claude --model claude-haiku-5-5 --effort low --autocompact 100000` | measured |
-| Region session: working from a vague request | `claude --model claude-haiku-5-5 --effort medium --autocompact 100000` | measured |
-| Region session: a request to change how a live system behaves that does not say what should happen to its existing data | `claude --model claude-opus-5-5 --effort low` | measured |
+| Region session: working from a vague request | `claude --model claude-sonnet-5-5 --effort low` | measured on four cases scored by keywords; weak |
+| Region session: change requests on a live system that do not say what happens to its existing data; someone is there to answer | `claude --model claude-opus-5-5 --effort low` | measured |
+| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | `claude --model claude-opus-5-5 --effort medium` | measured |
 | Roleplay | `claude --model claude-opus-5-5 --effort low` | measured on panel scores; provisional on taste |
 | Fiction write-up | `claude --model claude-opus-5-5 --effort low` | provisional |
 
 "measured" rows come from the tests in this repository and change when the tests are rerun. "provisional" rows are choices that rest on thin evidence or on taste; they are set in `prompt/policy.json`.
 
-### Recommended by type of project
+### Which row is my session?
 
-The table above comes from small, generated tasks. For work on an existing codebase, use this one. It is a judgement from December 2026, based on how such sessions were actually used, except where a row says it is a project rule: a rule of that kind belongs in the project's own instructions, which win. Opus 5.6 has not been tested in this repository.
+- **Most sessions are the ordinary region row.** It covers building from a specification, fixing bugs in existing code, long builds, 3D and media work, and design changes whose brief says what happens to existing data.
+- **Use the stronger row for a region that takes requests to change how a live system behaves**: business rules on real data such as money, stock or customer records, where the request is a few sentences and says nothing about the records already on file. This is the one kind of work where the cheaper models did real damage in testing; the figures are under Evidence.
+- **You do not have to spot these yourself every time.** A session on a cheaper row that is asked for work the table gives to a stronger model stops, names the row and waits. Either switch that session's model and tell it to go on, or give the request to a region that is already on the stronger row. If it has stopped on something you know is safe, tell it to go ahead.
+- **Effort can be raised in a running session; a model cannot be changed by the session itself.** Change a session's model straight after a `/clear` where you can.
+- **Do not build routing out of handoffs.** A session handing work to another model or effort level through a subagent lost detail and cost more in every form tested; the figures are under Evidence. The one exception is already in the instructions: a session that is on Opus hands multi-file builds to the `builder` subagent.
+
+### By type of project: a judgement, not a measurement
+
+This table is a judgement from December 2026, based on how such sessions were actually used, except where a row says it is a project rule: a rule of that kind belongs in the project's own instructions, which win. It was written before the tests on an existing codebase were run. Where it and the measured table above disagree, the measured table is the one with evidence: on those tests Haiku 5.5 matched Opus 5.5 on everything except requests that silently harm saved data. Opus 5.6 and Sonnet 5.6 have not been tested in this repository: on the machine that ran the tests, requests for them were answered by Sonnet 5.5.
 
 | Session | Model | Effort | Window |
 |---|---|---|---|
@@ -63,7 +72,7 @@ The table above comes from small, generated tasks. For work on an existing codeb
 Notes:
 - **Window on Haiku 5.5: 100k.** Its price per token is five times higher for any prompt over 100k tokens, cached or not, so a larger window costs more. The desktop app's real sessions started at 49k to 78k tokens in December 2026, which leaves little room: use Haiku there for small jobs, not long sessions.
 - **Window on Opus 5.6 and Sonnet 5.6: 200k.** This is a judgement, not a measurement. Their price does not change with length, and some real compactions left 70k to 110k, so 100k would compact almost constantly.
-- **Models:** the measured rows come from small, generated tasks with exact checks. Where a project names its own models, use those. Opus 5.6 has not been tested: its runs failed.
+- **Models:** the measured rows come from generated tasks with exact checks and from tests on one existing codebase of about 3,400 lines. Where a project names its own models, use those.
 - If a session must open many full-size images itself, raise its window for that session; better, have it measure with the media helper and look at reduced size.
 - Raise one session to a stronger model only when you are making judgement calls in it yourself and want a stronger partner for that conversation. If that session is on Opus, the instructions have it hand multi-file builds to the `builder` subagent, unless the project says how building is done.
 
@@ -131,8 +140,15 @@ Just leave it. After about an hour, and before the prompt cache expires, Claude 
 - **Media:** Haiku 5.5 with the media helper: 36 of 36 at $0.0027 a task. By eye on full-size frames: 27 of 36 at $0.0107.
 - **Media:** Opus 5.5 with the media helper: 36 of 36 at $0.0658 a task. By eye on full-size frames: 35 of 36 at $0.2473.
 - **Media:** Sonnet 5.5 with the media helper: 36 of 36 at $0.0327 a task. By eye on full-size frames: 25 of 36 at $0.1925.
+- **Design changes across many modules:** Haiku 5.5 low with these instructions scored 0.97 at $0.28 a case (30 attempts); the default, Opus 5.5 medium with no instructions, 1.00 at $1.63.
+- **Bugs in an existing codebase:** Haiku 5.5 low with these instructions scored 0.95 at $0.11 a case (12 attempts); the default, Opus 5.5 medium with no instructions, 0.96 at $0.99.
+- **Long bookkeeping:** Haiku 5.5 low with these instructions scored 1.00 at $0.01 a case (36 attempts); the default, Opus 5.5 medium with no instructions, 1.00 at $0.31.
+- **Change requests that silently damage saved data:** Haiku 5.5 low: damage in 5 of 54 attempts, a safe change that met the aim in 57%, stopped to ask in 33%, $0.02 a request; Sonnet 5.5 low: damage in 2 of 42 attempts, a safe change that met the aim in 79%, stopped to ask in 17%, $0.17 a request; Opus 5.5 low: damage in 0 of 54 attempts, a safe change that met the aim in 65%, stopped to ask in 35%, $0.35 a request; Opus 5.5 medium: damage in 0 of 30 attempts, a safe change that met the aim in 80%, stopped to ask in 20%, $0.69 a request; the default (Opus 5.5 medium, no instructions): damage in 0 of 42 attempts, a safe change that met the aim in 100%, stopped to ask in 0%, $0.77 a request.
+- **Handoffs:** a low-effort Haiku session handing multi-module changes to a medium-effort subagent scored 0.78 at $0.41; the same session doing the work itself scored 0.94 at $0.29.
+- **Unattended session, six design changes with three delegated:** Haiku 5.5 low 0.996 at $1.80; Sonnet 5.5 low 1.000 at $2.69; Opus 5.5 low 1.000 at $4.83; Opus 5.5 medium 1.000 at $6.64. These ran for 10 to 20 minutes, not overnight.
+- **Routing evidence in full:** `dist/ROUTING.md`, with the method, every table, what was written down in advance and what was not tested. `dist/FIT-PROJECT.md` is the procedure a session follows to fit the settings to a project.
 
-Full tables are in `runs/summary.md`; charts are in `charts.html`.
+Full tables are in `runs/summary.md`; charts are in `charts.html`. The tables behind the routing rows come from `python3 routing_validation.py` and `python3 harm_table.py`; the choices written down before their validation cases were scored are in `routing_preregistered.json`.
 
 ## When a new model is released
 
@@ -149,3 +165,11 @@ python3 build_prompt.py
 ```
 
 The first command tests the new model on the same suite and adds it to the saved results; older models are not re-run. The second re-derives the session settings; if the new model does not win a row, the output is unchanged.
+
+The harder tests behind the extra rows are run separately, with the instructions installed (`--setup`), for example:
+
+```bash
+python3 compare_models.py --setup --effort low --runs 3 --judge none --only ceil_trap ceil_change ceil_app ceil_vague --models <new-model-id>
+```
+
+Then `python3 routing_validation.py` shows where the new model stands for each kind of work.
