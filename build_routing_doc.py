@@ -200,6 +200,7 @@ def main():
         "T_DESIGN_SEEN": design_seen, "T_DESIGN_NEW": design_new, "T_DESIGN_ALL": design,
         "T_VAGUE": vague, "T_REASON": reasoning_table(rows),
         "T_RISKY_ALL": harm_outcomes.table(5, 99), "T_RISKY_UNSEEN": harm_outcomes.table(11, 99),
+        "T_RISKY_TOLD": harm_outcomes.table(5, 99, "ceil_trap_unattended"),
         "T_SAFE_REQUESTS": safe_requests(raw), "T_VALIDATION": valid, "T_TOTALS": totals,
         "T_FOLLOW": follow_table(raw), "T_TRIAL_HANDOFF": trials, "PREREGISTERED": prereg_text,
     }

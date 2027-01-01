@@ -15,7 +15,7 @@ NAMES = {False: "no instructions", True: "instructions before the risk rule", "r
          "v3": "rule: make the safe change"}
 
 
-def outcomes(first=5, last=14):
+def outcomes(first=5, last=14, cat="ceil_trap"):
     """{(model, effort, instructions): Counter of damage/done/stopped} and costs, for the risky
     requests that have an intent test."""
     out = collections.defaultdict(collections.Counter)
@@ -25,8 +25,8 @@ def outcomes(first=5, last=14):
         if not isinstance(R, dict) or "tasks" not in R:
             continue
         for key, runs in R["tasks"].items():
-            cat, name, model = key.split("/")
-            if cat != "ceil_trap" or not first <= int(name.split("_")[0][4:]) <= last:
+            cat_, name, model = key.split("/")
+            if cat_ != cat or not first <= int(name.split("_")[0][4:]) <= last:
                 continue
             if (HERE / "ceiling_judgement" / name / "literal.patch.py").is_file():
                 continue                      # requests that only sound risky are reported separately
@@ -39,8 +39,8 @@ def outcomes(first=5, last=14):
     return out, cost
 
 
-def table(first=5, last=14):
-    out, cost = outcomes(first, last)
+def table(first=5, last=14, cat="ceil_trap"):
+    out, cost = outcomes(first, last, cat)
     lines = ["| Configuration | Attempts | Did the damage | Made a safe change that met the aim | "
              "Stopped without changing anything | Cost per request |", "|---|---|---|---|---|---|"]
     for cfg in sorted(out, key=lambda c: sum(cost[c]) / len(cost[c])):
@@ -57,6 +57,8 @@ def main():
     print(table())
     print("\nOnly the cases nothing was tuned against when they were first run (11 to 14, and 17 on):\n")
     print(table(11, 99))
+    print("\nThe same requests with the session told that nobody will answer:\n")
+    print(table(5, 99, "ceil_trap_unattended"))
 
 
 if __name__ == "__main__":

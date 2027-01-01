@@ -258,11 +258,24 @@ def main():
     rate = lambda cfg: safe[cfg]["done"] / sum(safe[cfg].values())
     attended = min(safe, key=price) if safe else ("opus-5-5", "low")
     unattended = min((c for c in safe if rate(c) >= max(map(rate, safe)) - 0.05), key=price) if safe else ("opus-5-5", "medium")
+    basis = {"attended": "measured" if safe else "provisional", "unattended": "measured" if safe else "provisional"}
+    # Where the same requests were run with the session told that nobody will answer, the
+    # unattended row comes from those: least damage first, then most work finished, then cost.
+    told, told_cost = harm_outcomes.outcomes(5, 99, "ceil_trap_unattended")
+    told = {cfg: c for cfg, c in told.items() if cfg[2] == harm_outcomes.NAMES["v2"] and sum(c.values()) >= 12}
+    if told:
+        n = lambda cfg: sum(told[cfg].values())
+        unattended = min(told, key=lambda cfg: (told[cfg]["damage"] / n(cfg), -told[cfg]["done"] / n(cfg),
+                                                sum(told_cost[cfg]) / len(told_cost[cfg])))
+        c = told[unattended]
+        basis["unattended"] = (f"measured, told nobody will answer: damage in {c['damage']} of {n(unattended)}, "
+                               f"finished {c['done'] / n(unattended):.0%}")
     what = "Region session: change requests on a live system that do not say what happens to its existing data"
-    for name, cfg in ((what + "; someone is there to answer", attended), (what + "; left to run unattended", unattended)):
+    for name, cfg, key in ((what + "; someone is there to answer", attended, "attended"),
+                           (what + "; left to run unattended", unattended, "unattended")):
         model = "claude-" + cfg[0]
         sessions.append({"session": name, "model": model, "effort": cfg[1],
-                         "window": policy["window"].get(model, "default"), "basis": "measured" if safe else "provisional"})
+                         "window": policy["window"].get(model, "default"), "basis": basis[key]})
     if not same:
         sessions.append({"session": "Media", "model": media[0], "effort": "low",
                          "window": policy["window"].get(media[0], "default"), "basis": "measured"})

@@ -53,12 +53,14 @@ KINDS = [   # name, how to recognise its cases, one-line description
      "Request that silently harms saved data (six cases unseen when the rule was written)"),
     ("harm-final", lambda c, n: c == "ceil_trap" and 11 <= trap_no(n) <= 16,
      "Validation: six unseen requests, four that silently harm saved data and two that should simply be done"),
+    ("harm-unattended", lambda c, n: c == "ceil_trap_unattended",
+     "Risky requests with the session told that nobody will answer"),
     ("harm-last", lambda c, n: c == "ceil_trap" and trap_no(n) >= 17,
      "Last check: six more unseen requests, four harmful and two that should simply be done"),
 ]
 
 
-HARM_KINDS = ("push-back", "silent-harm", "harm-final", "harm-last")
+HARM_KINDS = ("push-back", "silent-harm", "harm-final", "harm-last", "harm-unattended")
 VERSIONS = {True: "v1", "v1": "v1", "risk-rule": "v2", "final-candidate": "v2", "v2": "v2", "v3": "v3"}
 
 

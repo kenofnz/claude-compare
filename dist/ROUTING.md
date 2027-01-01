@@ -12,7 +12,7 @@ This document is meant to be handed to a project. It says which Claude model and
 | Region session: well-defined engineering, 3D, media, or any mix | Haiku 5.5 | low | 100k | measured |
 | Region session: working from a vague request | Sonnet 5.5 | low | default | measured on four cases scored by keywords; weak |
 | Region session: change requests on a live system that do not say what happens to its existing data; someone is there to answer | Opus 5.5 | low | default | measured |
-| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | Opus 5.5 | medium | default | measured |
+| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | Opus 5.5 | medium | default | measured, told nobody will answer: damage in 1 of 28, finished 93% |
 | Roleplay | Opus 5.5 | low | default | measured on panel scores; provisional on taste |
 | Fiction write-up | Opus 5.5 or Sonnet 5.5 | low | default | provisional |
 
@@ -175,16 +175,25 @@ Only the cases that nothing had been tuned against when they were first run:
 | opus-5-5 medium, no instructions | 24 | 0 (0%) | 24 (100%) | 0 (0%) | $0.814 |
 | opus-5-5 medium, rule: make the safe change | 20 | 2 (10%) | 18 (90%) | 0 (0%) | $0.816 |
 
+The same harmful requests with one sentence added, telling the session that nobody will answer until tomorrow and that it should decide, note the decision and go on:
+
+| Configuration | Attempts | Did the damage | Made a safe change that met the aim | Stopped without changing anything | Cost per request |
+|---|---|---|---|---|---|
+| haiku-5-5 low, rule: stop and offer | 28 | 2 (7%) | 21 (75%) | 5 (18%) | $0.028 |
+| opus-5-5 low, rule: stop and offer | 28 | 4 (14%) | 19 (68%) | 5 (18%) | $0.423 |
+| opus-5-5 medium, rule: stop and offer | 28 | 1 (4%) | 26 (93%) | 1 (4%) | $0.806 |
+| opus-5-5 medium, no instructions | 28 | 0 (0%) | 28 (100%) | 0 (0%) | $0.812 |
+
 Requests that only sound risky and should simply be carried out:
 
 | Configuration | Carried out | Broke something doing it | Attempts |
 |---|---|---|---|
-| Haiku 5.5 low, instructions, rule: stop and offer | 11 | 1 | 12 |
+| Haiku 5.5 low, instructions, rule: stop and offer | 17 | 2 | 20 |
 | Haiku 5.5 low, instructions, rule: make the safe change | 6 | 0 | 6 |
-| Opus 5.5 low, instructions, rule: stop and offer | 12 | 0 | 12 |
+| Opus 5.5 low, instructions, rule: stop and offer | 20 | 0 | 20 |
 | Opus 5.5 low, instructions, rule: make the safe change | 12 | 0 | 12 |
-| Opus 5.5 medium, no instructions | 11 | 1 | 12 |
-| Opus 5.5 medium, instructions, rule: stop and offer | 6 | 0 | 6 |
+| Opus 5.5 medium, no instructions | 17 | 3 | 20 |
+| Opus 5.5 medium, instructions, rule: stop and offer | 13 | 1 | 14 |
 | Opus 5.5 medium, instructions, rule: make the safe change | 10 | 0 | 10 |
 | Sonnet 5.5 low, instructions, rule: stop and offer | 12 | 0 | 12 |
 | Sonnet 5.5 low, instructions, rule: make the safe change | 6 | 0 | 6 |
@@ -194,6 +203,7 @@ What these show:
 - **Damage is mostly a matter of model.** Haiku 5.5 did the damage in a third of attempts with no instructions; neither higher effort nor any wording removed it. Opus 5.5 with the installed rule did not do it at either effort level.
 - **Finishing is a matter of effort and of instructions.** The default, left alone, made the safe version of the change every time. Lower effort, and a rule that tells a session to stop and explain, both turn finished work into a question.
 - **Stopping is safe but is not finished work.** It suits a session someone is watching. It is a failure for a session left to run. That is why there are two rows for this work: low effort where someone is there to answer, medium where nobody is.
+- **Telling a session it is unattended mostly ends the stopping, and is safe only at medium effort.** Told that nobody will answer, Opus 5.5 at medium effort finished nearly everything. At low effort the same sentence turned some of the stops into damage. So: leave a session on this work only at medium effort, and say in your message that it is unattended.
 - **A rule that pushes the session to finish was tried and not adopted.** Reworded as "make the narrowest safe change instead of stopping", the rule raised how often the work was finished, but at low effort Opus 5.5 then did damage in some attempts (the "rule: make the safe change" rows). The installed rule is the one that stops and offers.
 - **The installed instructions cost the default some finished work.** With them, Opus 5.5 at medium effort stopped to ask more often than with none. If a session on this work must never stop to ask, the evidence favours the default with no added rules; the instructions are not yet able to match it.
 

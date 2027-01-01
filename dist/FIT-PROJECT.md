@@ -17,7 +17,7 @@ Ground rules:
 | Region session: well-defined engineering, 3D, media, or any mix | Haiku 5.5 | low | 100k | measured |
 | Region session: working from a vague request | Sonnet 5.5 | low | default | measured on four cases scored by keywords; weak |
 | Region session: change requests on a live system that do not say what happens to its existing data; someone is there to answer | Opus 5.5 | low | default | measured |
-| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | Opus 5.5 | medium | default | measured |
+| Region session: change requests on a live system that do not say what happens to its existing data; left to run unattended | Opus 5.5 | medium | default | measured, told nobody will answer: damage in 1 of 28, finished 93% |
 | Roleplay | Opus 5.5 | low | default | measured on panel scores; provisional on taste |
 | Fiction write-up | Opus 5.5 or Sonnet 5.5 | low | default | provisional |
 
